@@ -1,0 +1,48 @@
+# Despliegue de evohumanscience.com (hosting cPanel de GoDaddy) por FTPS.
+# Cada push a main que toque web/ sube solo los archivos que cambiaron. También se lanza a mano (Run workflow).
+#
+# Configuración (una vez, GitHub → Settings):
+#   Environments → crea "produccion" (puedes exigir tu aprobación antes de cada despliegue).
+#   Secrets and variables → Actions:
+#     Secrets:   FTP_SERVIDOR, FTP_USUARIO, FTP_CLAVE   (cuenta FTP limitada a la carpeta de evohumanscience.com)
+#     Variables: FTP_CARPETA  (./ si la cuenta FTP entra directo en esa carpeta)
+#                WEB_LISTO = si   solo cuando Rolando apruebe publicar
+name: Desplegar evohumanscience.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/desplegar.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: desplegar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Publicación aprobada
+        if: ${{ vars.WEB_LISTO != 'si' }}
+        run: |
+          echo "::error::Falta la variable WEB_LISTO = si. No se publica nada."; exit 1
+      - uses: actions/checkout@v5
+      - name: Sin cifras de resultados ni testimonios sin respaldo
+        run: |
+          if grep -nE 'Generación Rewire I|\+30%|-40%' web/index.html; then echo "::error::Vuelven a aparecer cifras o testimonios sin medir."; exit 1; fi
+      - name: Subir (FTPS, solo lo que cambió)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          protocol: ftps
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_CARPETA }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/error_log
+            **/.env

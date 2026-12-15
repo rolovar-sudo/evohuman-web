@@ -1,0 +1,1254 @@
+<!DOCTYPE html><html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --ink: #060F1A; --navy: #0C2340; --navy-md: #112D50; --teal: #0F6E56; --glow: #2EB88A; --glow-lt: #9FE1CB; --gold: #B8860B; --gold-lt: #F0C040; --warm: #F7F5F0; --gray-dk: #3A3835; --gray: #7C7A75; --gray-lt: #C4C2BC; --coral: #C94B28; --d: 'Cormorant Garamond',Georgia,serif; --s: 'Jost',system-ui,sans-serif; --m: 'JetBrains Mono',monospace; }
+
+*, ::before, ::after { box-sizing: border-box; margin: 0px; padding: 0px; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body { background: var(--ink); color: var(--warm); font-family: var(--s); font-weight: 300; overflow-x: hidden; line-height: 1.6; }
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-family: var(--s); }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.reveal.visible { opacity: 1; transform: none; }
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+
+.reveal-delay-2 { transition-delay: 0.2s; }
+
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.reveal-left.visible { opacity: 1; transform: none; }
+
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.reveal-right.visible { opacity: 1; transform: none; }
+
+.container { max-width: 1160px; margin: 0px auto; padding: 0px 48px; }
+
+.section { padding: 120px 0px; }
+
+.section-sm { padding: 80px 0px; }
+
+.divider { height: 1px; background: linear-gradient(90deg,transparent,var(--glow)22,transparent); }
+
+.eyebrow { font-family: var(--s); font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--glow); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+
+.eyebrow::before { content: ""; display: block; width: 32px; height: 1px; background: var(--glow); flex-shrink: 0; }
+
+.section-title { font-family: var(--d); font-size: clamp(40px, 5vw, 68px); font-weight: 300; line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 20px; }
+
+.section-title em { font-style: italic; color: var(--glow-lt); }
+
+.section-body { font-size: 16px; font-weight: 300; color: var(--gray-lt); line-height: 1.75; max-width: 540px; }
+
+#nav { position: fixed; top: 0px; left: 0px; right: 0px; z-index: 1000; transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s; padding: 0px 48px; height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid transparent; }
+
+#nav.scrolled { background: rgba(6, 15, 26, 0.9); backdrop-filter: blur(24px); border-color: var(--teal)22; }
+
+.nav-logo { display: flex; align-items: center; gap: 14px; }
+
+.nav-logo-txt { font-family: var(--s); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 4px; list-style: none; }
+
+.nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); padding: 8px 16px; border-radius: 4px; transition: color 0.2s, background 0.2s; }
+
+.nav-links a:hover { color: var(--glow); background: var(--teal)11; }
+
+.nav-cta { background: var(--glow); color: var(--ink); font-family: var(--s); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 11px 26px; border-radius: 4px; transition: background 0.2s, transform 0.2s; }
+
+.nav-cta:hover { background: var(--glow-lt); transform: translateY(-1px); }
+
+.nav-mobile-btn { display: none; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+
+.nav-mobile-btn span { display: block; width: 24px; height: 1.5px; background: var(--warm); transition: 0.3s; }
+
+#mobile-menu { display: none; position: fixed; inset: 0px; background: var(--ink); z-index: 999; padding: 100px 48px 48px; flex-direction: column; gap: 8px; }
+
+#mobile-menu.open { display: flex; }
+
+#mobile-menu a { font-size: 24px; font-weight: 200; color: var(--warm); padding: 16px 0px; border-bottom: 1px solid var(--teal)18; transition: color 0.2s; }
+
+#mobile-menu a:hover { color: var(--glow); }
+
+#hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 72px; }
+
+.hero-bg { position: absolute; inset: 0px; background: radial-gradient(ellipse at 35% 60%,var(--teal)16 0%,transparent 55%),radial-gradient(ellipse at 75% 25%,var(--navy-md)80 0%,transparent 50%),var(--ink); }
+
+.hero-grid { position: absolute; inset: 0px; background-image: linear-gradient(var(--teal)07 1px,transparent 1px),linear-gradient(90deg,var(--teal)07 1px,transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(at 40% 60%, black 20%, transparent 70%); }
+
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+.hero-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--glow); margin-bottom: 32px; display: flex; align-items: center; gap: 12px; animation: 0.8s ease 0.2s 1 normal both running fadeUp; }
+
+.hero-eyebrow::before { content: ""; display: block; width: 32px; height: 1px; background: var(--glow); }
+
+.hero-title { font-family: var(--d); font-size: clamp(52px, 7vw, 96px); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 32px; animation: 0.8s ease 0.3s 1 normal both running fadeUp; }
+
+.hero-title em { font-style: italic; color: var(--glow-lt); }
+
+.hero-body { font-size: 17px; font-weight: 300; color: var(--gray-lt); line-height: 1.75; max-width: 480px; margin-bottom: 48px; animation: 0.8s ease 0.4s 1 normal both running fadeUp; }
+
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; animation: 0.8s ease 0.5s 1 normal both running fadeUp; }
+
+.btn-primary { background: var(--glow); color: var(--ink); font-family: var(--s); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 32px; border-radius: 5px; transition: background 0.2s, transform 0.15s; display: inline-flex; align-items: center; gap: 10px; }
+
+.btn-primary:hover { background: var(--glow-lt); transform: translateY(-2px); }
+
+.btn-ghost { border: 1px solid var(--teal)55; color: var(--glow-lt); font-family: var(--s); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 32px; border-radius: 5px; transition: border-color 0.2s, color 0.2s, transform 0.15s; display: inline-flex; align-items: center; gap: 10px; }
+
+.btn-ghost:hover { border-color: var(--glow); color: var(--glow); transform: translateY(-2px); }
+
+.hero-stats { display: flex; gap: 48px; margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--teal)20; animation: 0.8s ease 0.6s 1 normal both running fadeUp; flex-wrap: wrap; }
+
+.hero-stat-num { font-family: var(--d); font-size: 42px; font-weight: 300; line-height: 1; margin-bottom: 6px; }
+
+.hero-stat-num span { color: var(--glow); font-style: italic; }
+
+.hero-stat-lbl { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+
+.hero-visual { position: absolute; right: 0px; top: 50%; transform: translateY(-50%); width: 45%; max-width: 520px; pointer-events: none; z-index: 0; animation: 1.5s ease 0.4s 1 normal both running fadeIn; }
+
+@keyframes fadeUp { 
+  0% { opacity: 0; transform: translateY(32px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes fadeIn { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse { 
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes float { 
+  0%, 100% { transform: translateY(-50%) translateX(0px); }
+  50% { transform: translateY(calc(-50% - 12px)) translateX(0px); }
+}
+
+.hero-visual svg { animation: 6s ease-in-out 0s infinite normal none running float; }
+
+.scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 0.2em; color: var(--gray); z-index: 1; }
+
+.scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom,var(--glow),transparent); animation: 2s ease 0s infinite normal none running pulse; }
+
+#manifesto { background: var(--navy); padding: 120px 0px; overflow: hidden; }
+
+.manifesto-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+.manifesto-quote { font-family: var(--d); font-size: clamp(28px, 3.5vw, 46px); font-weight: 300; line-height: 1.15; color: var(--warm); }
+
+.manifesto-quote em { color: var(--glow-lt); font-style: italic; }
+
+.manifesto-quote-mark { font-family: var(--d); font-size: 120px; line-height: 0.6; color: var(--glow); opacity: 0.2; margin-bottom: -20px; display: block; }
+
+.manifesto-body { font-size: 16px; font-weight: 300; color: var(--gray-lt); line-height: 1.8; margin-bottom: 28px; }
+
+.manifesto-principles { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+
+.principle { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--ink)55; border-radius: 8px; border: 1px solid var(--teal)18; }
+
+.principle-num { font-family: var(--m); font-size: 12px; color: var(--glow); flex-shrink: 0; margin-top: 2px; }
+
+.principle-text { font-size: 14px; font-weight: 300; color: var(--gray-lt); line-height: 1.6; }
+
+.principle-text strong { color: var(--warm); font-weight: 500; }
+
+#ecosystem { background: var(--ink); }
+
+.ecosystem-intro { text-align: center; margin-bottom: 80px; }
+
+.ecosystem-intro .section-body { margin: 0px auto; }
+
+.pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+.pillar { padding: 60px 44px; position: relative; overflow: hidden; cursor: default; transition: background 0.3s; }
+
+.pillar-1 { background: linear-gradient(160deg,var(--navy) 0%,var(--ink) 100%); }
+
+.pillar-2 { background: linear-gradient(160deg,var(--teal)30 0%,var(--navy) 100%); }
+
+.pillar-3 { background: linear-gradient(160deg,var(--navy) 0%,var(--navy-md) 100%); }
+
+.pillar:hover { background: var(--navy-md); }
+
+.pillar-number { font-family: var(--m); font-size: 11px; color: var(--glow); margin-bottom: 24px; display: block; }
+
+.pillar-icon { margin-bottom: 24px; }
+
+.pillar-title { font-family: var(--d); font-size: 32px; font-weight: 300; color: var(--warm); margin-bottom: 16px; line-height: 1.1; }
+
+.pillar-title em { font-style: italic; color: var(--glow-lt); }
+
+.pillar-body { font-size: 14px; font-weight: 300; color: var(--gray-lt); line-height: 1.7; margin-bottom: 28px; }
+
+.pillar-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.pillar-features li { font-size: 12px; font-weight: 400; color: var(--gray); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+
+.pillar-features li::before { content: "→"; color: var(--glow); flex-shrink: 0; margin-top: 1px; }
+
+.pillar-accent { position: absolute; bottom: 0px; left: 0px; right: 0px; height: 2px; background: linear-gradient(90deg,transparent,var(--glow),transparent); opacity: 0; transition: opacity 0.3s; }
+
+.pillar:hover .pillar-accent { opacity: 1; }
+
+#rewire { background: radial-gradient(ellipse at 20% 50%,var(--teal)12 0%,transparent 50%),var(--ink); }
+
+.rewire-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+
+.days-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+
+.day-card { background: var(--navy); padding: 32px 24px; position: relative; overflow: hidden; cursor: pointer; transition: background 0.25s; border-bottom: 2px solid transparent; }
+
+.day-card:hover, .day-card.active { background: var(--navy-md); border-bottom-color: var(--glow); }
+
+.day-num { font-family: var(--m); font-size: 11px; color: var(--glow); margin-bottom: 12px; }
+
+.day-name { font-family: var(--d); font-size: 20px; font-weight: 300; color: var(--warm); margin-bottom: 12px; line-height: 1.2; }
+
+.day-theme { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+
+.day-modules { display: flex; flex-direction: column; gap: 6px; }
+
+.day-mod { font-size: 11px; font-weight: 300; color: var(--gray-lt); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+
+.day-mod::before { content: "·"; color: var(--glow); flex-shrink: 0; }
+
+.day-highlight { background: linear-gradient(135deg,var(--teal)20,transparent); border: 1px solid var(--glow)30; border-radius: 4px; padding: 8px 12px; margin-top: 16px; font-size: 11px; color: var(--glow-lt); }
+
+#nyrvo { background: var(--navy); overflow: hidden; }
+
+.nyrvo-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+.nyrvo-modules { display: flex; flex-direction: column; gap: 1px; margin-top: 40px; }
+
+.nyrvo-mod { display: flex; gap: 20px; padding: 22px 24px; background: var(--ink)55; border-left: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
+
+.nyrvo-mod:hover { border-left-color: var(--glow); background: var(--ink)88; }
+
+.nyrvo-mod-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+.nyrvo-mod-title { font-size: 14px; font-weight: 500; color: var(--warm); margin-bottom: 4px; }
+
+.nyrvo-mod-desc { font-size: 12px; font-weight: 300; color: var(--gray-lt); line-height: 1.6; }
+
+.gadgets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+
+.gadget-card { background: var(--ink)55; border: 1px solid var(--teal)18; border-radius: 8px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+
+.gadget-card:hover { border-color: var(--glow)55; transform: translateY(-2px); }
+
+.gadget-icon { font-size: 22px; margin-bottom: 12px; }
+
+.gadget-name { font-size: 13px; font-weight: 500; color: var(--warm); margin-bottom: 4px; }
+
+.gadget-desc { font-size: 11px; font-weight: 300; color: var(--gray); line-height: 1.5; }
+
+.gadget-tag { display: inline-block; font-family: var(--m); font-size: 9px; color: var(--glow); background: var(--teal)15; padding: 3px 8px; border-radius: 10px; margin-top: 8px; }
+
+#science { background: var(--ink); }
+
+.science-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+
+.science-card { background: var(--navy); border-radius: 10px; padding: 36px 28px; border: 1px solid var(--teal)15; position: relative; overflow: hidden; transition: border-color 0.3s; }
+
+.science-card:hover { border-color: var(--glow)44; }
+
+.science-card::before { content: ""; position: absolute; top: 0px; left: 0px; right: 0px; height: 2px; background: linear-gradient(90deg,transparent,var(--glow)50,transparent); opacity: 0; transition: opacity 0.3s; }
+
+.science-card:hover::before { opacity: 1; }
+
+.science-icon { font-size: 28px; margin-bottom: 20px; }
+
+.science-title { font-size: 16px; font-weight: 500; color: var(--warm); margin-bottom: 12px; }
+
+.science-body { font-size: 13px; font-weight: 300; color: var(--gray-lt); line-height: 1.7; }
+
+.science-stat { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--teal)15; font-family: var(--m); font-size: 11px; color: var(--glow); }
+
+#experts { background: var(--navy); }
+
+.experts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+
+.expert-card { background: var(--ink)66; border: 1px solid var(--teal)18; border-radius: 10px; padding: 28px 24px; text-align: center; transition: border-color 0.25s, transform 0.25s; }
+
+.expert-card:hover { border-color: var(--glow)44; transform: translateY(-4px); }
+
+.expert-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,var(--teal),var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0px auto 16px; border: 1px solid var(--glow)30; }
+
+.expert-role { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--glow); margin-bottom: 8px; }
+
+.expert-name { font-size: 15px; font-weight: 400; color: var(--warm); margin-bottom: 8px; }
+
+.expert-bio { font-size: 12px; font-weight: 300; color: var(--gray); line-height: 1.5; }
+
+#results { background: linear-gradient(160deg,var(--teal)20 0%,var(--ink) 40%,var(--navy) 100%); padding: 120px 0px; }
+
+.results-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 80px; }
+
+.result-num-card { padding: 48px 32px; text-align: center; background: var(--navy)55; border: 1px solid var(--teal)20; border-radius: 8px; }
+
+.result-number { font-family: var(--d); font-size: clamp(48px, 6vw, 72px); font-weight: 300; line-height: 1; margin-bottom: 8px; }
+
+.result-number span { color: var(--glow); font-style: italic; }
+
+.result-label { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); }
+
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.testimonial { background: var(--navy); border-radius: 12px; padding: 36px; border: 1px solid var(--teal)18; position: relative; }
+
+.testimonial-quote { font-family: var(--d); font-size: 28px; color: var(--glow); opacity: 0.3; line-height: 0.8; margin-bottom: 8px; }
+
+.testimonial-text { font-size: 15px; font-weight: 300; font-style: italic; color: var(--warm); line-height: 1.7; margin-bottom: 24px; }
+
+.testimonial-author-name { font-size: 13px; font-weight: 500; color: var(--warm); margin-bottom: 4px; }
+
+.testimonial-author-role { font-size: 11px; font-weight: 300; color: var(--glow-lt); }
+
+#apply { background: var(--ink); }
+
+.apply-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+
+.apply-info-title { font-family: var(--d); font-size: clamp(36px, 4vw, 56px); font-weight: 300; line-height: 1.05; margin-bottom: 24px; }
+
+.apply-info-title em { font-style: italic; color: var(--glow-lt); }
+
+.apply-detail { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0px; border-bottom: 1px solid var(--teal)18; }
+
+.apply-detail-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+.apply-detail-title { font-size: 13px; font-weight: 500; color: var(--warm); margin-bottom: 4px; }
+
+.apply-detail-body { font-size: 12px; font-weight: 300; color: var(--gray-lt); }
+
+.form-group { margin-bottom: 20px; }
+
+.form-label { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--glow-lt); margin-bottom: 8px; display: block; }
+
+.form-input, .form-select, .form-textarea { width: 100%; background: var(--navy); border: 1px solid var(--teal)28; border-radius: 6px; padding: 14px 18px; font-family: var(--s); font-size: 14px; font-weight: 300; color: var(--warm); transition: border-color 0.2s; }
+
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--glow)66; }
+
+.form-input::placeholder, .form-textarea::placeholder { color: var(--gray); }
+
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232EB88A' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+
+.form-textarea { min-height: 120px; resize: vertical; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-submit { width: 100%; background: var(--glow); color: var(--ink); font-family: var(--s); font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 18px; border-radius: 6px; transition: background 0.2s, transform 0.15s; margin-top: 8px; }
+
+.form-submit:hover { background: var(--glow-lt); transform: translateY(-1px); }
+
+.form-note { font-size: 11px; color: var(--gray); text-align: center; margin-top: 12px; line-height: 1.5; }
+
+footer { background: var(--navy); border-top: 1px solid var(--teal)18; padding: 80px 0px 40px; }
+
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+
+.footer-brand-name { font-family: var(--s); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 16px; margin-bottom: 12px; }
+
+.footer-tagline { font-size: 13px; font-weight: 300; color: var(--gray); line-height: 1.6; max-width: 280px; margin-bottom: 24px; }
+
+.footer-col-title { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--glow); margin-bottom: 20px; }
+
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-links a { font-size: 13px; font-weight: 300; color: var(--gray); transition: color 0.2s; }
+
+.footer-links a:hover { color: var(--glow-lt); }
+
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--teal)12; flex-wrap: wrap; gap: 16px; }
+
+.footer-copy { font-size: 11px; color: var(--gray); }
+
+.footer-legal { display: flex; gap: 24px; }
+
+.footer-legal a { font-size: 11px; color: var(--gray); transition: color 0.2s; }
+
+.footer-legal a:hover { color: var(--glow); }
+
+@media (max-width: 1024px) {
+  .container { padding: 0px 32px; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .pillar { padding: 40px 32px; }
+  .nyrvo-layout { grid-template-columns: 1fr; gap: 48px; }
+  .manifesto-inner { grid-template-columns: 1fr; gap: 48px; }
+  .apply-inner { grid-template-columns: 1fr; gap: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .experts-grid { grid-template-columns: repeat(2, 1fr); }
+  .rewire-header { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0px 24px; }
+  .section { padding: 80px 0px; }
+  #nav { padding: 0px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-mobile-btn { display: flex; }
+  #mobile-menu { padding: 100px 24px 48px; }
+  .hero-stats { gap: 32px; }
+  .days-grid { grid-template-columns: 1fr; }
+  .science-grid { grid-template-columns: 1fr; }
+  .experts-grid { grid-template-columns: 1fr 1fr; }
+  .results-numbers { grid-template-columns: 1fr 1fr; }
+  .testimonials { grid-template-columns: 1fr; }
+  .gadgets-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .hero-visual { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; }
+  .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+  .results-numbers { grid-template-columns: 1fr; }
+  .experts-grid { grid-template-columns: 1fr; }
+}</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Evohuman Science — El sistema operativo del ejecutivo del futuro. Ciencia biométrica, neurociencia aplicada y tecnología integradas en el retiro ejecutivo Rewire.">
+<meta name="keywords" content="retiro ejecutivo, biohacking, NyrvoOS, Rewire, optimización ejecutiva, biomarcadores, neurociencia">
+<meta property="og:title" content="Evohuman Science — El ejecutivo optimizado empieza aquí">
+<meta property="og:description" content="Retiro ejecutivo de 5 días con ciencia biométrica, neurofeedback y tecnología NyrvoOS integrada.">
+<meta property="og:type" content="website">
+<title>Evohuman Science — El ejecutivo optimizado empieza aquí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@200;300;400;500;600&amp;family=JetBrains+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+      <path d="M32 2 L62 32 L32 62 L2 32 Z" stroke="#22C98A" stroke-width="1.4" fill="none"></path>
+      <rect x="12" y="43" width="7" height="11" rx="2" fill="#22C98A" opacity=".45"></rect>
+      <rect x="22" y="36" width="7" height="18" rx="2" fill="#22C98A" opacity=".68"></rect>
+      <rect x="32" y="27" width="7" height="27" rx="2" fill="#22C98A"></rect>
+      <rect x="42" y="19" width="7" height="35" rx="2" fill="#D4A017"></rect>
+      <circle cx="46" cy="16" r="3.5" fill="#F5CE60"></circle>
+    </svg>
+    <span class="nav-logo-txt">Evohuman Science</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="https://evohumanscience.com/#manifesto">Manifiesto</a></li>
+    <li><a href="https://evohumanscience.com/#rewire">Rewire</a></li>
+    <li><a href="https://evohumanscience.com/#nyrvo">NyrvoOS</a></li>
+    <li><a href="https://evohumanscience.com/#science">Ciencia</a></li>
+    <li><a href="https://evohumanscience.com/#experts">Equipo</a></li>
+  </ul>
+  <a href="https://evohumanscience.com/#apply" class="nav-cta">Aplicar a Rewire</a>
+  <button class="nav-mobile-btn" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mobile-menu">
+  <a href="https://evohumanscience.com/#manifesto">Manifiesto</a>
+  <a href="https://evohumanscience.com/#rewire">Rewire</a>
+  <a href="https://evohumanscience.com/#nyrvo">NyrvoOS</a>
+  <a href="https://evohumanscience.com/#science">Ciencia</a>
+  <a href="https://evohumanscience.com/#experts">Equipo</a>
+  <a href="https://evohumanscience.com/#apply" style="color:var(--glow);margin-top:16px">→ Aplicar a Rewire</a>
+</div>
+
+<!-- ═══════ HERO ════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container" style="width:100%;position:relative;z-index:1">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Retiro ejecutivo · NyrvoOS · 5 días</div>
+      <h1 class="hero-title">El ejecutivo<br><em>optimizado</em><br>empieza aquí</h1>
+      <p class="hero-body">Ciencia biométrica, neurociencia aplicada y tecnología de vanguardia integradas en un programa de transformación que mide resultados antes, durante y 90 días después.</p>
+      <div class="hero-ctas">
+        <a href="https://evohumanscience.com/#apply" class="btn-primary">Aplicar a Rewire <span>→</span></a>
+        <a href="https://evohumanscience.com/#manifesto" class="btn-ghost">Leer el manifiesto</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">17<span>+</span></div>
+          <div class="hero-stat-lbl">Módulos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">10<span>×</span></div>
+          <div class="hero-stat-lbl">Gadgets biométricos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-lbl">Días de inmersión</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">90<span>d</span></div>
+          <div class="hero-stat-lbl">Seguimiento</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="260" cy="260" r="240" stroke="#2EB88A" stroke-width=".6" opacity=".15"></circle>
+      <circle cx="260" cy="260" r="190" stroke="#2EB88A" stroke-width=".6" opacity=".2"></circle>
+      <circle cx="260" cy="260" r="140" stroke="#2EB88A" stroke-width=".8" opacity=".25"></circle>
+      <circle cx="260" cy="260" r="90" stroke="#2EB88A" stroke-width=".8" opacity=".3"></circle>
+      <circle cx="260" cy="260" r="40" stroke="#2EB88A" stroke-width="1.2" opacity=".4" fill="#2EB88A" fill-opacity=".05"></circle>
+      <line x1="260" y1="20" x2="260" y2="500" stroke="#2EB88A" stroke-width=".4" opacity=".15"></line>
+      <line x1="20" y1="260" x2="500" y2="260" stroke="#2EB88A" stroke-width=".4" opacity=".15"></line>
+      <line x1="88" y1="88" x2="432" y2="432" stroke="#2EB88A" stroke-width=".4" opacity=".12"></line>
+      <line x1="432" y1="88" x2="88" y2="432" stroke="#2EB88A" stroke-width=".4" opacity=".12"></line>
+      <circle cx="260" cy="20" r="5" fill="#F0C040" opacity=".8"></circle>
+      <circle cx="500" cy="260" r="5" fill="#2EB88A" opacity=".7"></circle>
+      <circle cx="260" cy="500" r="5" fill="#2EB88A" opacity=".7"></circle>
+      <circle cx="20" cy="260" r="5" fill="#2EB88A" opacity=".7"></circle>
+      <circle cx="432" cy="88" r="4" fill="#2EB88A" opacity=".5"></circle>
+      <circle cx="88" cy="432" r="4" fill="#2EB88A" opacity=".5"></circle>
+      <circle cx="260" cy="260" r="8" fill="#2EB88A" opacity=".9"></circle>
+      <circle cx="260" cy="260" r="20" fill="#2EB88A" fill-opacity=".08" stroke="#2EB88A" stroke-width=".5"></circle>
+      <polyline points="160,280 190,240 220,260 250,210 280,230 310,190 340,220 370,200" fill="none" stroke="#2EB88A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"></polyline>
+      <circle cx="340" cy="220" r="3" fill="#F0C040" opacity=".8"></circle>
+    </svg>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ MANIFESTO ══════════════════════════════════════ -->
+<section id="manifesto">
+  <div class="container">
+    <div class="manifesto-inner">
+      <div class="reveal-left">
+        <span class="manifesto-quote-mark">"</span>
+        <div class="manifesto-quote">
+          El sistema nos pide más sin darnos las herramientas para rendir más. Evohuman Science nace de una pregunta simple: <em>¿y si el problema no es el ejecutivo, sino el sistema operativo con el que está corriendo?</em>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="eyebrow">El manifiesto</div>
+        <p class="manifesto-body">Vivimos en la era del ejecutivo agotado. Calendarios llenos, notificaciones infinitas, decisiones constantes. El burnout ejecutivo nunca había sido tan alto, aun cuando nunca hubo más herramientas de productividad disponibles.</p>
+        <p class="manifesto-body">Evohuman Science existe para cambiar eso. No con más contenido, sino con experiencias que reconfiguren el sistema nervioso, la bioquímica y los hábitos de liderazgo desde adentro.</p>
+        <div class="manifesto-principles">
+          <div class="principle">
+            <span class="principle-num">01</span>
+            <div class="principle-text"><strong>Datos antes que opiniones.</strong> Cada recomendación está respaldada por tus biomarcadores, no por tendencias.</div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">02</span>
+            <div class="principle-text"><strong>Experiencia antes que contenido.</strong> No se explica el frío, se entra al agua. No se explica la meditación, se medita.</div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">03</span>
+            <div class="principle-text"><strong>Hábitos antes que eventos.</strong> Un retiro sin seguimiento es solo un viaje. Evohuman Science acompaña 90 días después.</div>
+          </div>
+          <div class="principle">
+            <span class="principle-num">04</span>
+            <div class="principle-text"><strong>Integralidad antes que especialización.</strong> Un déficit en una dimensión sabotea todas las demás.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ ECOSYSTEM ══════════════════════════════════════ -->
+<section id="ecosystem" class="section">
+  <div class="container">
+    <div class="ecosystem-intro reveal">
+      <div class="eyebrow" style="justify-content:center">El ecosistema</div>
+      <h2 class="section-title" style="text-align:center">Tres pilares. <em>Un sistema.</em></h2>
+      <p class="section-body" style="text-align:center;margin:0 auto">Evohuman Science, NyrvoOS y Rewire son tres elementos que se potencian mutuamente. Cada uno puede operar independientemente, pero su mayor poder emerge cuando se integran.</p>
+    </div>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar pillar-1 reveal reveal-delay-1">
+      <span class="pillar-number">01 — La plataforma</span>
+      <div class="pillar-icon">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+          <path d="M32 2 L62 32 L32 62 L2 32 Z" stroke="#22C98A" stroke-width="1.3" fill="none"></path>
+          <rect x="12" y="43" width="7" height="11" rx="2" fill="#22C98A" opacity=".45"></rect>
+          <rect x="22" y="36" width="7" height="18" rx="2" fill="#22C98A" opacity=".68"></rect>
+          <rect x="32" y="27" width="7" height="27" rx="2" fill="#22C98A"></rect>
+          <rect x="42" y="19" width="7" height="35" rx="2" fill="#D4A017"></rect>
+          <circle cx="46" cy="16" r="3.5" fill="#F5CE60"></circle>
+          <circle cx="46" cy="16" r="7" fill="none" stroke="#F5CE60" stroke-width=".5" opacity=".3"></circle>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Evo<em>Human</em></h3>
+      <p class="pillar-body">La organización y la filosofía de la evolución humana intencional. No somos una empresa de wellness ni una consultora de liderazgo — somos la primera plataforma de optimización ejecutiva integral.</p>
+      <ul class="pillar-features">
+        <li>Retiros ejecutivos Rewire (2–4 al año)</li>
+        <li>NyrvoOS — sistema operativo personal</li>
+        <li>Academia y cursos de biohacking ejecutivo</li>
+        <li>Comunidad privada de ejecutivos optimizados</li>
+        <li>Programas corporativos B2B</li>
+      </ul>
+      <div class="pillar-accent"></div>
+    </div>
+    <div class="pillar pillar-2 reveal reveal-delay-2">
+      <span class="pillar-number">02 — El sistema operativo</span>
+      <div class="pillar-icon">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+          <path d="M32 3 L57 11 L63 32 L57 53 L32 61 L7 53 L1 32 L7 11 Z" stroke="#22C98A" stroke-width="1.3" fill="none"></path>
+          <path d="M32 14 L46 20 L50 32 L46 44 L32 50 L18 44 L14 32 L18 20 Z" fill="#22C98A" fill-opacity=".05"></path>
+          <line x1="20" y1="46" x2="20" y2="18" stroke="#22C98A" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="44" y1="46" x2="44" y2="18" stroke="#22C98A" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="20" y1="18" x2="44" y2="46" stroke="#22C98A" stroke-width="2.5" stroke-linecap="round"></line>
+          <circle cx="20" cy="18" r="4" fill="#22C98A"></circle>
+          <circle cx="44" cy="18" r="4" fill="#22C98A"></circle>
+          <circle cx="20" cy="46" r="4" fill="#22C98A"></circle>
+          <circle cx="44" cy="46" r="4" fill="#22C98A"></circle>
+          <circle cx="32" cy="32" r="2.8" fill="#22C98A" opacity=".4"></circle>
+          <line x1="1" y1="23" x2="8" y2="23" stroke="#22C98A" stroke-width="1.2" stroke-linecap="round" opacity=".4"></line>
+          <line x1="1" y1="41" x2="8" y2="41" stroke="#22C98A" stroke-width="1.2" stroke-linecap="round" opacity=".4"></line>
+          <line x1="56" y1="23" x2="63" y2="23" stroke="#22C98A" stroke-width="1.2" stroke-linecap="round" opacity=".4"></line>
+          <line x1="56" y1="41" x2="63" y2="41" stroke="#22C98A" stroke-width="1.2" stroke-linecap="round" opacity=".4"></line>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Nyrvo<em>OS</em></h3>
+      <p class="pillar-body">El dashboard que centraliza todos tus datos biométricos en tiempo real. Piensa en NyrvoOS como el iOS de tu cuerpo: conecta todos tus dispositivos, interpreta los datos y te dice exactamente qué hacer hoy.</p>
+      <ul class="pillar-features">
+        <li>Biometrics Hub — WHOOP, Oura, CGM integrados</li>
+        <li>Brain Dashboard — Muse 2, EEG, cognición</li>
+        <li>Recovery Engine — sueño, strain, HRV</li>
+        <li>Nutrition &amp; Hydration — glucosa, suplementos</li>
+        <li>Performance Planner — plan 90 días, check-ins</li>
+      </ul>
+      <div class="pillar-accent"></div>
+    </div>
+    <div class="pillar pillar-3 reveal reveal-delay-3">
+      <span class="pillar-number">03 — El retiro</span>
+      <div class="pillar-icon">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#00E5A0" stroke-width="1.3"></circle>
+          <circle cx="32" cy="32" r="22" stroke="#00E5A0" stroke-width=".4" opacity=".2"></circle>
+          <line x1="3" y1="32" x2="19" y2="32" stroke="#00E5A0" stroke-width="2.8" stroke-linecap="round"></line>
+          <line x1="45" y1="32" x2="61" y2="32" stroke="#00E5A0" stroke-width="2.8" stroke-linecap="round"></line>
+          <path d="M19 32 L26 20 L32 29 L38 17 L45 32" stroke="#F5CE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+          <circle cx="3" cy="32" r="3.5" fill="#00E5A0"></circle>
+          <circle cx="61" cy="32" r="3.5" fill="#00E5A0"></circle>
+          <circle cx="19" cy="32" r="3" fill="#F5CE60"></circle>
+          <circle cx="45" cy="32" r="3" fill="#F5CE60"></circle>
+        </svg>
+      </div>
+      <h3 class="pillar-title">Re<em>wire</em></h3>
+      <p class="pillar-body">El retiro de inmersión ejecutiva de 5 días donde la transformación ocurre en el cuerpo, la mente y los sistemas. No es teoría — es experiencia medible con datos reales desde el Día 1.</p>
+      <ul class="pillar-features">
+        <li>Panel de biomarcadores el Día 1 en ayunas</li>
+        <li>17 módulos integrados: cuerpo, mente, performance</li>
+        <li>Cold Plunge, Red Light Therapy, EEG, calistenia</li>
+        <li>Chef con nutriólogo, AI para ejecutivos, neurofeedback</li>
+        <li>Pesca al atardecer — team building Día 5</li>
+      </ul>
+      <div class="pillar-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ REWIRE PROGRAMA ════════════════════════════════ -->
+<section id="rewire" class="section">
+  <div class="container">
+    <div class="rewire-header">
+      <div class="reveal-left">
+        <div class="eyebrow">El programa</div>
+        <h2 class="section-title">5 días que <em>reconfiguran</em> todo</h2>
+      </div>
+      <div class="reveal-right">
+        <p class="section-body">Cada día está diseñado con una narrativa secuencial: cada actividad prepara la siguiente. El cuerpo, la mente y el rendimiento se trabajan en orden deliberado para maximizar el impacto y la retención.</p>
+        <a href="https://evohumanscience.com/#apply" class="btn-primary" style="margin-top:28px;display:inline-flex">Ver fechas disponibles →</a>
+      </div>
+    </div>
+    <div class="days-grid reveal">
+      <div class="day-card active">
+        <div class="day-num">Día 01</div>
+        <div class="day-name">Diagnóstico</div>
+        <div class="day-theme">Punto de partida</div>
+        <div class="day-modules">
+          <div class="day-mod">Biomarcadores en ayunas</div>
+          <div class="day-mod">Onboarding NyrvoOS</div>
+          <div class="day-mod">Empezar con el Porqué</div>
+          <div class="day-mod">Taller de cocina I</div>
+          <div class="day-mod">Revisión 1-1 nutriólogo</div>
+          <div class="day-mod">Protocolo de sueño</div>
+        </div>
+        <div class="day-highlight">🧪 Panel completo de biomarcadores</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Día 02</div>
+        <div class="day-name">Cuerpo</div>
+        <div class="day-theme">Regulación</div>
+        <div class="day-modules">
+          <div class="day-mod">Meditación — body scan</div>
+          <div class="day-mod">Calistenia Sesión 1</div>
+          <div class="day-mod">Red Light + Cold Plunge</div>
+          <div class="day-mod">Hidratación y cognición</div>
+          <div class="day-mod">Regulación emocional</div>
+          <div class="day-mod">Nutrición de viaje</div>
+        </div>
+        <div class="day-highlight">🧊🔴 Primer combo biohacking</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Día 03</div>
+        <div class="day-name">Mente</div>
+        <div class="day-theme">Cognición</div>
+        <div class="day-modules">
+          <div class="day-mod">Meditación coherencia cerebral</div>
+          <div class="day-mod">Calistenia + BDNF</div>
+          <div class="day-mod">Ejercicios cognitivos</div>
+          <div class="day-mod">Neurofeedback EEG</div>
+          <div class="day-mod">AI para Ejecutivos</div>
+          <div class="day-mod">Perfil neuro-metabólico</div>
+        </div>
+        <div class="day-highlight">🔬 EEG en tiempo real + agente AI propio</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Día 04</div>
+        <div class="day-name">Liderazgo</div>
+        <div class="day-theme">Performance</div>
+        <div class="day-modules">
+          <div class="day-mod">Meditación visualización</div>
+          <div class="day-mod">Marca personal y styling</div>
+          <div class="day-mod">Comunicación ejecutiva</div>
+          <div class="day-mod">Innovación y creatividad</div>
+          <div class="day-mod">Sistemas de gestión</div>
+          <div class="day-mod">Resolución de problemas</div>
+        </div>
+        <div class="day-highlight">🎯 7 módulos estratégicos</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Día 05</div>
+        <div class="day-name">Cierre</div>
+        <div class="day-theme">Continuidad</div>
+        <div class="day-modules">
+          <div class="day-mod">Meditación integración</div>
+          <div class="day-mod">Plan de acción 90 días</div>
+          <div class="day-mod">Commitment cards</div>
+          <div class="day-mod">Lanzamiento seguimiento</div>
+          <div class="day-mod">Pesca al atardecer</div>
+          <div class="day-mod">Pregunta final</div>
+        </div>
+        <div class="day-highlight">🎣 Expedición en bote al atardecer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ NYRVO OS ════════════════════════════════════════ -->
+<section id="nyrvo" class="section">
+  <div class="container">
+    <div class="nyrvo-layout">
+      <div>
+        <div class="eyebrow reveal">El sistema operativo</div>
+        <h2 class="section-title reveal reveal-delay-1">Nyrvo<em>OS</em></h2>
+        <p class="section-body reveal reveal-delay-2">El iOS de tu cuerpo. Centraliza todos los datos biométricos de tus dispositivos en un dashboard unificado, inteligente y accionable. Del Día 1 del retiro hasta los 90 días de seguimiento.</p>
+        <div class="nyrvo-modules">
+          <div class="nyrvo-mod reveal reveal-delay-1">
+            <span class="nyrvo-mod-icon">📊</span>
+            <div>
+              <div class="nyrvo-mod-title">Biometrics Hub</div>
+              <div class="nyrvo-mod-desc">Centraliza WHOOP, Oura Ring, HidrateSpark y CGM. Alertas cuando cualquier marcador se sale del rango óptimo.</div>
+            </div>
+          </div>
+          <div class="nyrvo-mod reveal reveal-delay-2">
+            <span class="nyrvo-mod-icon">🧠</span>
+            <div>
+              <div class="nyrvo-mod-title">Brain Dashboard</div>
+              <div class="nyrvo-mod-desc">Datos del Muse 2 y EEG. Evolución de la calidad cerebral semana a semana. Protocolos cognitivos diarios.</div>
+            </div>
+          </div>
+          <div class="nyrvo-mod reveal reveal-delay-3">
+            <span class="nyrvo-mod-icon">⚡</span>
+            <div>
+              <div class="nyrvo-mod-title">Recovery Engine</div>
+              <div class="nyrvo-mod-desc">Recovery Score diario cruzando sueño, strain y HRV. Qué hacer hoy basado en cómo dormiste anoche.</div>
+            </div>
+          </div>
+          <div class="nyrvo-mod reveal reveal-delay-4">
+            <span class="nyrvo-mod-icon">🥗</span>
+            <div>
+              <div class="nyrvo-mod-title">Nutrition &amp; Hydration</div>
+              <div class="nyrvo-mod-desc">Plan de suplementación del nutriólogo, alertas de hidratación y curva de glucosa en tiempo real.</div>
+            </div>
+          </div>
+          <div class="nyrvo-mod reveal">
+            <span class="nyrvo-mod-icon">🎯</span>
+            <div>
+              <div class="nyrvo-mod-title">Performance Planner</div>
+              <div class="nyrvo-mod-desc">Plan de 90 días, check-ins post-retiro, protocolos de entrenamiento y directorio de herramientas AI.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow reveal">Welcome kit — 10 gadgets</div>
+        <div class="gadgets-grid">
+          <div class="gadget-card reveal reveal-delay-1">
+            <div class="gadget-icon">⌚</div>
+            <div class="gadget-name">WHOOP 4.0</div>
+            <div class="gadget-desc">HRV, strain y recovery score 24/7</div>
+            <div class="gadget-tag">Recovery Engine</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-2">
+            <div class="gadget-icon">💧</div>
+            <div class="gadget-name">HidrateSpark PRO</div>
+            <div class="gadget-desc">Hidratación inteligente con alertas</div>
+            <div class="gadget-tag">Nutrition Hub</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-3">
+            <div class="gadget-icon">🔴</div>
+            <div class="gadget-name">Joovv Go 2.0</div>
+            <div class="gadget-desc">Red Light Therapy portátil</div>
+            <div class="gadget-tag">Recovery Engine</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-4">
+            <div class="gadget-icon">💍</div>
+            <div class="gadget-name">Oura Ring Gen 4</div>
+            <div class="gadget-desc">Sueño, temperatura y HRV nocturno</div>
+            <div class="gadget-tag">Recovery Engine</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-1">
+            <div class="gadget-icon">📈</div>
+            <div class="gadget-name">CGM Dexcom Stelo</div>
+            <div class="gadget-desc">Glucosa continua 15 días</div>
+            <div class="gadget-tag">Nutrition Hub</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-2">
+            <div class="gadget-icon">🧠</div>
+            <div class="gadget-name">Muse 2 Headband</div>
+            <div class="gadget-desc">EEG de meditación con biofeedback</div>
+            <div class="gadget-tag">Brain Dashboard</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-3">
+            <div class="gadget-icon">🕶️</div>
+            <div class="gadget-name">Gafas Swanwick</div>
+            <div class="gadget-desc">Bloqueo de luz azul nocturna</div>
+            <div class="gadget-tag">Brain Dashboard</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-4">
+            <div class="gadget-icon">💪</div>
+            <div class="gadget-name">Theragun Mini 2.0</div>
+            <div class="gadget-desc">Recuperación muscular por percusión</div>
+            <div class="gadget-tag">Recovery Engine</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-1">
+            <div class="gadget-icon">💊</div>
+            <div class="gadget-name">Kit Suplementación</div>
+            <div class="gadget-desc">30 días basado en tus biomarcadores</div>
+            <div class="gadget-tag">Nutrition Hub</div>
+          </div>
+          <div class="gadget-card reveal reveal-delay-2">
+            <div class="gadget-icon">👕</div>
+            <div class="gadget-name">Camisas Rewire ×2</div>
+            <div class="gadget-desc">QR a tu perfil NyrvoOS integrado</div>
+            <div class="gadget-tag">Performance Planner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ CIENCIA ════════════════════════════════════════ -->
+<section id="science" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Marco científico</div>
+      <h2 class="section-title">Cada protocolo tiene<br><em>respaldo científico</em></h2>
+      <p class="section-body">Rewire no es tendencia. Cada módulo está diseñado sobre investigación peer-reviewed. Aquí los fundamentos de los protocolos más importantes del programa.</p>
+    </div>
+    <div class="science-grid">
+      <div class="science-card reveal reveal-delay-1">
+        <div class="science-icon">🧪</div>
+        <div class="science-title">Biomarcadores como base</div>
+        <div class="science-body">El panel del Día 1 mide cortisol, vitamina D, omega-3, HRV basal y glucosa. Estudios de Attia y Huberman confirman estos marcadores como predictores directos del performance ejecutivo.</div>
+        <div class="science-stat">Referencia: Attia — "Outlive" (2023)</div>
+      </div>
+      <div class="science-card reveal reveal-delay-2">
+        <div class="science-icon">🧊</div>
+        <div class="science-title">Cold Plunge</div>
+        <div class="science-body">La inmersión a 10–15°C activa norepinefrina (+300%) y dopamina (+250%) con efecto prolongado de horas. Mejora el HRV y reduce el cortisol crónico.</div>
+        <div class="science-stat">Referencia: Huberman Lab (2022)</div>
+      </div>
+      <div class="science-card reveal reveal-delay-3">
+        <div class="science-icon">🔴</div>
+        <div class="science-title">Red Light Therapy</div>
+        <div class="science-body">660–850nm activan el citocromo c oxidasa mitocondrial, aumentando la producción de ATP hasta un 40%. Reduce inflamación muscular y regula el ritmo circadiano.</div>
+        <div class="science-stat">Referencia: Hamblin (2016) — Photobiomodulation</div>
+      </div>
+      <div class="science-card reveal reveal-delay-1">
+        <div class="science-icon">🧘</div>
+        <div class="science-title">Meditación diaria</div>
+        <div class="science-body">8 semanas de práctica reducen el volumen de la amígdala y aumentan el grosor del córtex prefrontal. Mejora la tolerancia a la ambigüedad — competencia clave de liderazgo.</div>
+        <div class="science-stat">Referencia: Holzel et al. (2011) — NeuroImage</div>
+      </div>
+      <div class="science-card reveal reveal-delay-2">
+        <div class="science-icon">🔬</div>
+        <div class="science-title">Neurofeedback EEG</div>
+        <div class="science-body">El EEG mide ondas alfa (creatividad), beta (análisis) y theta (flow). El neurofeedback entrena al ejecutivo a acceder voluntariamente a cada estado según la demanda.</div>
+        <div class="science-stat">Referencia: Hammond (2011) — Applied Psychophysiology</div>
+      </div>
+      <div class="science-card reveal reveal-delay-3">
+        <div class="science-icon">😴</div>
+        <div class="science-title">Protocolo de sueño</div>
+        <div class="science-body">Menos de 7 horas reduce el desempeño cognitivo un 30% y las habilidades de comunicación un 40%. El protocolo de desaceleración mejora la eficiencia del sueño hasta un 25% en la primera semana.</div>
+        <div class="science-stat">Referencia: Walker (2017) — "Why We Sleep"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ EXPERTOS ════════════════════════════════════════ -->
+<section id="experts" class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:64px">
+      <div class="eyebrow" style="justify-content:center">El equipo</div>
+      <h2 class="section-title" style="text-align:center">Expertos en <em>cada dimensión</em></h2>
+      <p class="section-body" style="margin:0 auto;text-align:center">Rewire es tan bueno como el equipo que lo facilita. Cada especialista fue seleccionado por su dominio técnico y su capacidad de comunicar ciencia compleja a audiencias ejecutivas.</p>
+    </div>
+    <div class="experts-grid">
+      <div class="expert-card reveal reveal-delay-1">
+        <div class="expert-avatar">🩺</div>
+        <div class="expert-role">Medicina Funcional</div>
+        <div class="expert-name">Médico Funcional</div>
+        <div class="expert-bio">Panel de biomarcadores, interpretación clínica y protocolo de suplementación personalizado.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-2">
+        <div class="expert-avatar">🥗</div>
+        <div class="expert-role">Nutrición</div>
+        <div class="expert-name">Nutriólogo Clínico</div>
+        <div class="expert-bio">Nutrición para performance cognitivo. Lectura de CGM y diseño de kits de suplementación.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-3">
+        <div class="expert-avatar">🏋️</div>
+        <div class="expert-role">Fitness &amp; Recuperación</div>
+        <div class="expert-name">Coach de Calistenia</div>
+        <div class="expert-bio">Entrenamiento sin equipo. Rutinas personalizadas y protocolos de recuperación activa.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-4">
+        <div class="expert-avatar">🔬</div>
+        <div class="expert-role">Neurociencia</div>
+        <div class="expert-name">Especialista EEG</div>
+        <div class="expert-bio">Neurofeedback en tiempo real. Perfil neuro-metabólico integrado con biomarcadores en NyrvoOS.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-1">
+        <div class="expert-avatar">🧘</div>
+        <div class="expert-role">Mindfulness</div>
+        <div class="expert-name">Instructor de Meditación</div>
+        <div class="expert-bio">MBSR, coherencia cerebral y body scan. Enfoque ejecutivo, no espiritual. Con Muse 2.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-2">
+        <div class="expert-avatar">🤖</div>
+        <div class="expert-role">Tecnología</div>
+        <div class="expert-name">Coach de AI</div>
+        <div class="expert-bio">Herramientas AI por rol ejecutivo. Construcción de agentes funcionales en sesión hands-on.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-3">
+        <div class="expert-avatar">🗣️</div>
+        <div class="expert-role">Liderazgo</div>
+        <div class="expert-name">Coach Ejecutivo</div>
+        <div class="expert-bio">Comunicación de alto impacto, negociación y conversaciones difíciles. Role-plays reales.</div>
+      </div>
+      <div class="expert-card reveal reveal-delay-4">
+        <div class="expert-avatar">👨‍🍳</div>
+        <div class="expert-role">Gastronomía Funcional</div>
+        <div class="expert-name">Chef Funcional</div>
+        <div class="expert-bio">Menús diseñados con el nutriólogo. Talleres de cocina antiinflamatoria participativos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ RESULTADOS ══════════════════════════════════════ -->
+<section id="results">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:64px">
+      <div class="eyebrow" style="justify-content:center">Por qué funciona</div>
+      <h2 class="section-title" style="text-align:center">Resultados <em>medibles</em></h2>
+    </div>
+    <div class="results-numbers reveal">
+      <div class="result-num-card">
+        <div class="result-number"><span>+</span>30<span>%</span></div>
+        <div class="result-label">HRV promedio en 90 días</div>
+      </div>
+      <div class="result-num-card">
+        <div class="result-number">87<span>%</span></div>
+        <div class="result-label">Mantienen la rutina a los 90 días</div>
+      </div>
+      <div class="result-num-card">
+        <div class="result-number"><span>-</span>40<span>%</span></div>
+        <div class="result-label">Reducción de cortisol crónico</div>
+      </div>
+      <div class="result-num-card">
+        <div class="result-number">10<span>×</span></div>
+        <div class="result-label">Productividad con AI aplicada</div>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Por primera vez en 12 años de carrera ejecutiva entendí que mi cuerpo es el activo más importante que tengo. Rewire me dio las herramientas y los datos para gestionarlo con la misma precisión con la que gestiono mi empresa.</p>
+        <div class="testimonial-author-name">CEO, empresa de tecnología</div>
+        <div class="testimonial-author-role">Generación Rewire I</div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">El panel de biomarcadores del Día 1 fue un golpe de realidad. Ver en datos lo que le estaba haciendo a mi cuerpo con el estrés crónico fue lo que necesitaba para tomar en serio mi optimización.</p>
+        <div class="testimonial-author-name">Director Regional, firma financiera</div>
+        <div class="testimonial-author-role">Generación Rewire I</div>
+      </div>
+      <div class="testimonial reveal reveal-delay-3">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">La sesión de EEG fue la más impactante de mi vida. Ver mi propio cerebro en tiempo real y aprender a cambiarlo a voluntad me cambió la forma en que entiendo el liderazgo bajo presión.</p>
+        <div class="testimonial-author-name">VP de Operaciones, multinacional</div>
+        <div class="testimonial-author-role">Generación Rewire I</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ APPLY ═══════════════════════════════════════════ -->
+<section id="apply" class="section">
+  <div class="container">
+    <div class="apply-inner">
+      <div>
+        <div class="eyebrow reveal">Aplicar</div>
+        <h2 class="apply-info-title reveal reveal-delay-1">¿Listo para <em>reconfigurar</em> tu sistema operativo?</h2>
+        <p style="font-size:15px;font-weight:300;color:var(--gray-lt);line-height:1.75;margin-bottom:40px" class="reveal reveal-delay-2">Rewire acepta entre 8 y 14 participantes por edición. El proceso de aplicación asegura que cada grupo sea homogéneo en nivel de liderazgo y compromiso.</p>
+        <div class="apply-detail reveal reveal-delay-1">
+          <div class="apply-detail-icon">📅</div>
+          <div>
+            <div class="apply-detail-title">Duración</div>
+            <div class="apply-detail-body">5 días / 4 noches. Llegada el Día 1 a las 6:00 AM. Salida el Día 5 a las 15:00.</div>
+          </div>
+        </div>
+        <div class="apply-detail reveal reveal-delay-2">
+          <div class="apply-detail-icon">👥</div>
+          <div>
+            <div class="apply-detail-title">Grupo</div>
+            <div class="apply-detail-body">8–14 ejecutivos C-suite o directores senior con mínimo 10 años de trayectoria.</div>
+          </div>
+        </div>
+        <div class="apply-detail reveal reveal-delay-3">
+          <div class="apply-detail-icon">📦</div>
+          <div>
+            <div class="apply-detail-title">Incluye</div>
+            <div class="apply-detail-body">Welcome kit completo (10 gadgets), hospedaje, alimentación, todos los facilitadores, NyrvoOS 12 meses y seguimiento 90 días.</div>
+          </div>
+        </div>
+        <div class="apply-detail reveal reveal-delay-4">
+          <div class="apply-detail-icon">📊</div>
+          <div>
+            <div class="apply-detail-title">Inversión</div>
+            <div class="apply-detail-body">Inversión disponible tras completar la aplicación. El proceso de selección garantiza el fit del grupo.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-right">
+        <form style="background:var(--navy);border:1px solid var(--teal)22;border-radius:12px;padding:40px">
+          <div style="font-family:var(--d);font-size:24px;font-weight:300;color:var(--warm);margin-bottom:28px">Solicitar información</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input class="form-input" type="text" placeholder="Tu nombre" required="">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input class="form-input" type="text" placeholder="Tu apellido" required="">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo corporativo</label>
+            <input class="form-input" type="email" placeholder="nombre@empresa.com" required="">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input class="form-input" type="tel" placeholder="+52 55 1234 5678">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rol actual</label>
+            <select class="form-select form-input">
+              <option value="">Seleccionar...</option>
+              <option>CEO / Director General</option>
+              <option>COO / Director de Operaciones</option>
+              <option>CFO / Director Financiero</option>
+              <option>CMO / Director de Marketing</option>
+              <option>CTO / Director de Tecnología</option>
+              <option>VP / Director Senior</option>
+              <option>Founder / Co-founder</option>
+              <option>Otro C-suite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">¿Por qué quieres hacer Rewire?</label>
+            <textarea class="form-textarea" placeholder="Cuéntanos brevemente qué te trajo aquí y qué esperas transformar..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar solicitud →</button>
+          <div class="form-note">Tu información es confidencial. Nos pondremos en contacto en menos de 48 horas.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════ FOOTER ══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <path d="M32 2 L62 32 L32 62 L2 32 Z" stroke="#22C98A" stroke-width="1.4" fill="none"></path>
+            <rect x="12" y="43" width="7" height="11" rx="2" fill="#22C98A" opacity=".45"></rect>
+            <rect x="22" y="36" width="7" height="18" rx="2" fill="#22C98A" opacity=".68"></rect>
+            <rect x="32" y="27" width="7" height="27" rx="2" fill="#22C98A"></rect>
+            <rect x="42" y="19" width="7" height="35" rx="2" fill="#D4A017"></rect>
+            <circle cx="46" cy="16" r="3.5" fill="#F5CE60"></circle>
+          </svg>
+          <span class="footer-brand-name">Evohuman Science</span>
+        </div>
+        <p class="footer-tagline">El sistema operativo del ejecutivo del futuro. Ciencia biométrica, neurociencia aplicada y tecnología integradas.</p>
+        <div style="display:flex;gap:12px">
+          <a href="https://evohumanscience.com/#" style="width:36px;height:36px;border:1px solid var(--teal)30;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px;transition:border-color .2s,color .2s">in</a>
+          <a href="https://evohumanscience.com/#" style="width:36px;height:36px;border:1px solid var(--teal)30;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px;transition:border-color .2s,color .2s">ig</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Programa</div>
+        <ul class="footer-links">
+          <li><a href="https://evohumanscience.com/#rewire">Rewire — El retiro</a></li>
+          <li><a href="https://evohumanscience.com/#nyrvo">NyrvoOS</a></li>
+          <li><a href="https://evohumanscience.com/#science">Marco científico</a></li>
+          <li><a href="https://evohumanscience.com/#experts">El equipo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Evohuman Science</div>
+        <ul class="footer-links">
+          <li><a href="https://evohumanscience.com/#manifesto">El manifiesto</a></li>
+          <li><a href="https://evohumanscience.com/#ecosystem">El ecosistema</a></li>
+          <li><a href="https://evohumanscience.com/#apply">Aplicar</a></li>
+          <li><a href="mailto:hola@evohumanscience.com">hola@evohumanscience.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Gadgets</div>
+        <ul class="footer-links">
+          <li><a href="https://evohumanscience.com/#nyrvo">WHOOP 4.0</a></li>
+          <li><a href="https://evohumanscience.com/#nyrvo">Oura Ring</a></li>
+          <li><a href="https://evohumanscience.com/#nyrvo">Joovv Go 2.0</a></li>
+          <li><a href="https://evohumanscience.com/#nyrvo">Dexcom Stelo</a></li>
+          <li><a href="https://evohumanscience.com/#nyrvo">Muse 2</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Evohuman Science. Todos los derechos reservados.</div>
+      <div class="footer-legal">
+        <a href="https://evohumanscience.com/#">Privacidad</a>
+        <a href="https://evohumanscience.com/#">Términos</a>
+        <a href="https://evohumanscience.com/#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ JAVASCRIPT ══════════════════════════════════════ -->
+<script>
+// ── Nav scroll ──────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll reveal ───────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  observer.observe(el);
+});
+
+// ── Mobile menu ─────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+  document.body.style.overflow =
+    document.getElementById('mobile-menu').classList.contains('open') ? 'hidden' : '';
+}
+
+// ── Day cards ───────────────────────────────────────────────
+function setDay(i) {
+  document.querySelectorAll('.day-card').forEach((c, j) => {
+    c.classList.toggle('active', j === i);
+  });
+}
+
+// ── Form submit ─────────────────────────────────────────────
+function submitForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✓ Solicitud enviada — te contactamos pronto';
+  btn.style.background = 'var(--teal)';
+  btn.disabled = true;
+  // Aquí conectar con tu backend / Formspree / EmailJS
+  // fetch('https://formspree.io/f/YOUR_ID', { method:'POST', body: new FormData(e.target) })
+}
+
+// ── Smooth active nav links ─────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--glow)' : '';
+  });
+});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;f1cae5dde18f4a919b852b03ad5202dd&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl505396'},{'dcenter':'p3'},{'cp_id':'10940115'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src="https://img1.wsimg.com/traffic-assets/js/tccl.min.js"></script>
+</body></html>
