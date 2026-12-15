@@ -1,0 +1,21 @@
+# Prueba de conexión FTPS en modo simulación: se conecta y calcula qué subiría, sin subir nada.
+name: Probar conexión FTP (simulación)
+on:
+  push:
+    branches: [claude/probar-ftp]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Conectar por FTPS sin subir nada
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          protocol: ftps
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_CARPETA }}
+          dry-run: true
+          log-level: standard
