@@ -3,521 +3,450 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvoHuman — Comunidad de líderes que invierten en su sistema</title>
-<meta name="description" content="EvoHuman es una comunidad de líderes que delegan lo rutinario a la IA e invierten en su sistema biológico y cognitivo. Línea base medida, círculos de pares, encuentros en Costa Rica y nueva medición a los 90 días.">
+<title>EvoHuman · Rolando Vargas</title>
+<meta name="claude:search" content="Sitio web de EvoHuman, una comunidad de desarrollo de líderes en Costa Rica que trabaja el cerebro y el cuerpo que toman las decisiones. Presenta el método, la medición con HRV, cuestionarios y EEG, los programas, la oferta para empresas, al fundador y un formulario de solicitud. Diseño editorial en blanco y verde bosque con una ilustración del árbol de Guanacaste al amanecer.">
+<meta name="description" content="EvoHuman trabaja con líderes de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Medición al inicio y a los 90 días, cohortes pequeñas y encuentros en Guanacaste, Costa Rica.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EvoHuman — Lo rutinario, para la IA. Lo humano, para ti.">
-<meta property="og:description" content="Comunidad de líderes que se miden, se reúnen en persona y se sostienen entre pares.">
+<meta property="og:title" content="EvoHuman · Tu estrategia depende del sistema nervioso de quien la ejecuta">
+<meta property="og:description" content="Desarrollo de líderes con medición real, en cohortes pequeñas y con encuentros en Guanacaste, Costa Rica.">
 <meta name="theme-color" content="#0E3B30">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#0E3B30; --verde-2:#14503F; --salvia:#DCE7DE; --salvia-2:#EEF3EE;
-  --sol:#FF7A45; --sol-osc:#D9531F; --tinta:#13201B; --gris:#55625C; --linea:#D5DDD7; --blanco:#FFFFFF; --fondo:#FBFBF8;
-  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ancho:1240px;
+  color-scheme:light;
+  --verde:#0E3B30; --verde2:#174D3F; --hoja:#E7EFE9; --sol:#FF7A45; --solosc:#C4501F;
+  --tinta:#14211C; --gris:#4F5D57; --linea:#D3DCD6; --blanco:#FFFFFF;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:max(5vw,16px);
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--fondo);color:var(--tinta);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--blanco);color:var(--tinta);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
-h1{font-size:clamp(42px,6.2vw,80px)}
-h2{font-size:clamp(34px,4.4vw,52px)}
-h3{font-size:22px;line-height:1.2;font-weight:600}
-em{font-style:italic}
-p{max-width:64ch}
-.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 24px}
-.banda{padding:112px 0}
-.etiqueta{font-size:15px;font-weight:600;color:var(--sol-osc);margin-bottom:18px}
-.intro{font-size:19px;color:var(--gris);margin-top:20px}
-.boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--sol);color:var(--tinta);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
-.boton:hover{background:#ff8c5e;transform:translateY(-1px)}
-.boton:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em}
+h1{font-size:clamp(36px,4.6vw,58px)}
+h2{font-size:clamp(30px,3.4vw,46px)}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+p{max-width:62ch}
+.dentro{max-width:1240px;margin:0 auto}
+.banda{padding:clamp(64px,9vw,120px) var(--pad)}
+.verde{background:var(--verde);color:#EDF3EF}
+.verde p,.verde li{color:#C8D8CF}
+.hoja{background:var(--hoja)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--gris);margin-top:22px}
+.verde .lead{color:#C8D8CF}
+.boton{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--sol);color:var(--tinta);font:600 16px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.boton:hover{background:#FF8E61}
 .enlace{font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.nota{font-size:14px;color:var(--gris);margin-top:12px}
+.verde .nota{color:#9DB5A8}
+.borrador{display:inline-block;font-size:13px;background:#FFF1E9;color:#8A3A14;border-radius:6px;padding:3px 8px;margin-top:10px}
 
-/* Navegación */
-header{position:sticky;top:0;z-index:20;background:rgba(251,251,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.con-borde{border-color:var(--linea)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:23px;font-weight:600;color:var(--verde)}
-.nav ul{display:flex;gap:30px;list-style:none}
-.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--gris)}
+/* Cabecera */
+header{position:sticky;top:0;z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px;padding:0 var(--pad);max-width:calc(1240px + 2*var(--pad));margin:0 auto}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px var(--serif);color:var(--verde)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--gris)}
 .nav ul a:hover{color:var(--tinta)}
 .nav .boton{min-height:44px;padding:0 20px;font-size:15px}
-.menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
-.menu-btn span{display:block;width:22px;height:2px;background:var(--tinta);margin:5px auto;transition:.3s}
+.menu{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;font:600 15px var(--sans);color:var(--tinta)}
 
 /* Portada */
-.portada{padding:56px 0 88px;position:relative}
-.portada .rejilla{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-.portada h1 em{color:var(--verde-2)}
-.portada .intro{font-size:20px;max-width:34ch;color:#3b4842}
-.acciones{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:36px}
-.hechos{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
-.hecho{background:var(--salvia-2);border:1px solid var(--salvia);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--verde);font-weight:500}
-.ilustracion{width:100%;max-width:600px;justify-self:end}
-.ilustracion svg{width:100%;height:auto;aspect-ratio:1/1}
-.pie-ilus{text-align:center;font-size:13px;color:var(--gris);margin-top:10px}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--verde);color:#fff;min-height:min(86vh,760px)}
+.portada .texto{padding:clamp(48px,7vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center;max-width:680px;margin-left:auto}
+.lugar{font-size:15px;color:#FFB08F;margin-bottom:22px}
+.portada h1{color:#fff}
+.portada .lead{color:#D2E0D8;max-width:40ch}
+.acciones{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:34px}
+.portada .enlace{color:#fff}
+.arte{position:relative;overflow:hidden;background:#F6D7B5}
+.arte svg{position:absolute;inset:0;width:100%;height:100%}
+.pie-arte{position:absolute;left:16px;bottom:12px;font-size:13px;color:#E7EFE9}
 
-/* Manifiesto */
-.manifiesto{background:var(--verde);color:#F3F6F2}
-.manifiesto .rejilla{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:end}
-.manifiesto blockquote{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.15}
-.manifiesto blockquote em{color:#FFB08F}
-.manifiesto p{color:#C9D8CF;font-size:18px}
-.manifiesto p+p{margin-top:18px}
-.manifiesto .etiqueta{color:#FFB08F}
+/* Tesis */
+.tesis .cabeza{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.tesis h2{font-size:clamp(32px,3.8vw,52px)}
+.pruebas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--tinta)}
+.pruebas li{padding-top:22px}
+.pruebas b{display:block;font:400 clamp(40px,4vw,56px)/1 var(--serif);color:var(--verde);margin-bottom:14px}
+.pruebas p{font-size:16px}
+.pruebas cite{display:block;font-style:normal;font-size:14px;color:var(--gris);margin-top:12px}
 
-/* Ser parte */
-.cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
-.cabeza .intro{margin-top:0}
-.tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;gap:14px}
-.tarjeta svg{width:52px;height:52px}
-.tarjeta p{font-size:16px;color:var(--gris)}
-.pacto{margin-top:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:40px;background:var(--salvia);border-radius:26px;padding:44px}
-.pacto h3{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1}
-.pacto h3+p{margin-top:12px;color:#3b4842;font-size:16px}
-.pacto ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
-.pacto li{display:flex;gap:14px;font-size:16px;color:#2c3933}
-.pacto li b{display:block;color:var(--tinta)}
-.pacto li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--sol);margin-top:7px}
-
-/* Recorrido */
-.recorrido{background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.pasos{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:8px}
-.pasos::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--verde) 0 60%,var(--salvia) 60%)}
-.paso{position:relative;padding:44px 18px 0 0}
-.paso::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;background:var(--blanco);border:4px solid var(--verde)}
-.paso.medida::before{background:var(--sol);border-color:var(--sol)}
-.paso small{display:block;font-size:13px;color:var(--gris);font-weight:600;margin-bottom:6px}
-.paso h3{font-size:19px}
-.paso p{font-size:15px;color:var(--gris);margin-top:8px}
+/* Método */
+.metodo .cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.nivel{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);border-top:1px solid rgba(255,255,255,.22);padding:28px 0}
+.nivel:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.nivel h3{font:400 30px/1.1 var(--serif);color:#fff}
+.nivel h3 small{display:block;font:400 15px/1.4 var(--sans);color:#9DB5A8;margin-top:8px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,3vw,40px)}
+.dims div{border-left:3px solid #2F6B58;padding-left:16px}
+.nivel.motor .dims div{border-color:var(--sol)}
+.dims strong{display:block;color:#fff;font-weight:600;font-size:17px}
+.dims span{display:block;font-size:15px;color:#C8D8CF;margin-top:4px}
 
 /* Medición */
-.medicion .rejilla{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px}
-.instrumentos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.instrumento{border-radius:20px;padding:26px;background:var(--blanco);border:1px solid var(--linea)}
-.instrumento.experiencia{grid-column:1/-1;background:var(--verde);color:#EEF3EF;border-color:var(--verde)}
-.instrumento.experiencia p{color:#C9D8CF}
-.instrumento strong{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
-.instrumento span{display:block;font-size:13px;font-weight:600;color:var(--sol-osc);margin:6px 0 10px}
-.instrumento.experiencia span{color:#FFB08F}
-.instrumento p{font-size:15px;color:var(--gris)}
-.momentos{margin-top:36px;display:grid;gap:12px}
-.momento{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;font-size:15px}
-.momento b{font-size:14px}
-.barra{height:12px;border-radius:999px;background:var(--salvia);position:relative;overflow:hidden}
-.barra i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--verde)}
-.nota{font-size:14px;color:var(--gris);margin-top:14px}
+.medicion .rejilla{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px)}
+.linea{list-style:none;margin-top:40px;position:relative}
+.linea li{position:relative;padding:0 0 30px 34px}
+.linea li::before{content:"";position:absolute;left:5px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--blanco);border:3px solid var(--verde)}
+.linea li.mide::before{background:var(--sol);border-color:var(--sol)}
+.linea li::after{content:"";position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:var(--linea)}
+.linea li:last-child::after{display:none}
+.linea small{display:block;font-size:14px;color:var(--gris)}
+.linea strong{display:block;font-size:17px}
+.linea span{display:block;font-size:15px;color:var(--gris)}
+.inst{width:100%;border-collapse:collapse;font-size:16px}
+.inst th{text-align:left;font:600 14px var(--sans);color:var(--gris);padding:0 12px 12px 0;border-bottom:1px solid var(--tinta)}
+.inst td{padding:16px 12px 16px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+.inst td:first-child{font-weight:600;white-space:nowrap}
+.inst tr.eeg td{background:var(--hoja)}
+.inst tr.eeg td:first-child{padding-left:12px}
 
-/* Rewire */
-.rewire{background:var(--salvia-2)}
-.dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.dia{background:var(--blanco);border-radius:20px;padding:24px 22px;border:1px solid var(--linea);display:flex;flex-direction:column;gap:6px}
-.dia small{font-size:13px;color:var(--gris);font-weight:600}
-.dia h3{font-family:var(--serif);font-weight:400;font-size:30px}
-.dia ul{list-style:none;margin-top:10px;display:grid;gap:7px;font-size:14px;color:#3b4842}
-.dia li{padding-left:16px;position:relative}
-.dia li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sol)}
-.sello{display:inline-block;margin-top:24px;font-size:14px;color:var(--verde);background:var(--blanco);border:1px dashed var(--verde-2);border-radius:999px;padding:8px 16px}
+/* Programas */
+.progs{list-style:none;margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--tinta)}
+.progs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(16px,3vw,48px);padding:30px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.progs h3{font:400 30px/1.1 var(--serif);color:var(--verde)}
+.progs p{font-size:16px;color:var(--gris)}
+.progs .estado{font-size:15px;font-weight:600;color:var(--tinta);text-align:right}
+.progs .estado.abre{color:var(--solosc)}
 
-/* Ciencia */
-.ciencia ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--linea)}
-.ciencia li{padding:28px 0;border-bottom:1px solid var(--linea)}
-.ciencia li h3{font-size:19px}
-.ciencia li p{font-size:15px;color:var(--gris);margin-top:8px}
-.ciencia li cite{display:block;font-style:normal;font-size:13px;color:var(--verde-2);margin-top:10px;font-weight:500}
+/* Empresas */
+.empresas .rejilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:start}
+.cifra{border-top:1px solid rgba(255,255,255,.22);padding-top:22px;margin-top:40px}
+.cifra b{display:block;font:400 clamp(48px,5vw,68px)/1 var(--serif);color:#FFB08F}
+.cifra p{margin-top:10px;font-size:16px}
+.ofrece{list-style:none;display:grid;gap:0}
+.ofrece li{padding:22px 0;border-top:1px solid rgba(255,255,255,.22)}
+.ofrece li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.ofrece strong{display:block;color:#fff;font:400 24px/1.2 var(--serif)}
+.ofrece span{display:block;margin-top:6px;font-size:16px;color:#C8D8CF}
 
-/* Personas */
-.personas{background:var(--verde);color:#EEF3EF}
-.personas .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
-.personas .etiqueta{color:#FFB08F}
-.personas .intro{color:#C9D8CF}
-.anfitrion{background:var(--verde-2);border-radius:24px;padding:36px}
-.anfitrion h3{font-family:var(--serif);font-weight:400;font-size:34px}
-.anfitrion .rol{color:#FFB08F;font-size:14px;font-weight:600;margin:6px 0 16px}
-.anfitrion p{color:#D5E2DA;font-size:16px}
-.perfiles{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.perfiles li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-size:14px}
+/* Lugar */
+.lugar-sec .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.lugar-sec blockquote{font:400 clamp(26px,2.6vw,34px)/1.25 var(--serif);color:var(--verde)}
 
-/* Compromiso */
-.compromiso .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
-.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cifra{border-radius:20px;background:var(--blanco);border:1px solid var(--linea);padding:28px}
-.cifra b{display:block;font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;color:var(--verde)}
-.cifra.cero b{color:var(--sol-osc)}
-.cifra p{font-size:15px;color:var(--gris);margin-top:10px}
+/* Fundador */
+.fundador .rejilla{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.retrato{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#E3EAE5 0 14px,#EDF2EE 14px 28px);border-radius:4px;display:flex;align-items:flex-end;padding:18px;font-size:14px;color:var(--gris)}
+.rol{color:var(--solosc);font-weight:600;font-size:15px;margin:8px 0 22px}
+.fundador p+p{margin-top:16px}
+.cita{font:italic 400 clamp(24px,2.4vw,30px)/1.3 var(--serif);color:var(--verde);margin-top:30px;max-width:30ch}
+.trayectoria{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--linea)}
+.trayectoria li{padding:14px 0;border-bottom:1px solid var(--linea);font-size:15px}
 
-/* Únete */
-.unete{background:var(--verde);color:#EEF3EF;position:relative;overflow:hidden}
-.unete .rejilla{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start;position:relative}
-.unete .etiqueta{color:#FFB08F}
-.unete .intro{color:#C9D8CF}
-.para{list-style:none;margin-top:32px;display:grid;gap:18px}
-.para li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:16px;color:#D5E2DA;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
-.para li b{color:#fff;font-weight:600}
-form{background:var(--fondo);color:var(--tinta);border-radius:26px;padding:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-form h3{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:30px}
+/* Compromisos */
+.no{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
+.no li{padding:24px 0;border-top:1px solid rgba(255,255,255,.22);font-size:17px;color:#DCE7E0}
+.no strong{display:block;color:#fff;font:400 24px/1.2 var(--serif);margin-bottom:6px}
+
+/* Solicitud */
+.unete .rejilla{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
+.datos{list-style:none;margin-top:32px}
+.datos li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--linea);font-size:16px;color:var(--gris)}
+.datos b{color:var(--tinta)}
+form{background:var(--hoja);border-radius:6px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form h3{grid-column:1/-1;font:400 28px var(--serif)}
 .campo{display:grid;gap:6px}
-.campo.ancho{grid-column:1/-1}
+.ancho{grid-column:1/-1}
 label{font-size:14px;font-weight:600}
-input,select,textarea{width:100%;font:16px var(--sans);color:var(--tinta);background:var(--blanco);border:1px solid #C4CEC7;border-radius:12px;padding:13px 14px;min-height:50px}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--tinta);background:var(--blanco);border:1px solid #BFCBC3;border-radius:6px;padding:12px 14px;min-height:50px}
 textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--verde)}
-form .boton{grid-column:1/-1;justify-content:center;width:100%}
+form .boton{grid-column:1/-1;justify-content:center}
 .estado{grid-column:1/-1;font-size:15px;min-height:1.5em}
-.estado.ok{color:var(--verde-2);font-weight:600}
+.estado.ok{color:var(--verde2);font-weight:600}
 .estado.error{color:#B3261E;font-weight:600}
-.privado{grid-column:1/-1;font-size:13px;color:var(--gris)}
+.privado{grid-column:1/-1;font-size:14px;color:var(--gris)}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-/* Pie */
-footer{background:#0A2C24;color:#A9BDB2;padding:56px 0 40px;font-size:15px}
-footer .rejilla{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+footer{background:#0A2C24;color:#A9BDB2;padding:56px var(--pad) 36px;font-size:15px}
+footer .rejilla{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
 footer .marca{color:#fff}
-footer p{margin-top:10px;max-width:40ch}
+footer p{margin-top:10px;max-width:42ch}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 28px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
-footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-/* Aparición suave */
-.aparece{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.aparece.visto{opacity:1;transform:none}
-@keyframes respira{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
-@keyframes gira{to{transform:rotate(360deg)}}
-.centro{transform-origin:300px 300px;animation:respira 6s ease-in-out infinite}
-.anillo-lento{transform-origin:300px 300px;animation:gira 120s linear infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* Adaptación */
-@media (max-width:1080px){
-  .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dias{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pasos{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
-  .pasos::before{display:none}
-  .ciencia ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:900px){
-  .banda{padding:80px 0}
+@media (max-width:980px){
   .nav ul,.nav .boton{display:none}
-  .menu-btn{display:block}
-  header.abierto .nav ul{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--fondo);border-bottom:1px solid var(--linea);padding:8px 24px 20px}
-  header.abierto .nav ul a{display:block;padding:14px 0;font-size:18px;color:var(--tinta)}
-  header.abierto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  header.abierto .menu-btn span:nth-child(2){opacity:0}
-  header.abierto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .portada .rejilla,.manifiesto .rejilla,.cabeza,.pacto,.medicion .rejilla,.personas .rejilla,.compromiso .rejilla,.unete .rejilla{grid-template-columns:minmax(0,1fr);gap:40px}
-  .ilustracion{justify-self:center;max-width:460px;order:-1}
-  .portada{padding-top:24px}
-  .pacto{padding:32px 26px}
+  .menu{display:block}
+  header.abierto .nav ul{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:var(--blanco);border-bottom:1px solid var(--linea);padding:8px var(--pad) 16px}
+  header.abierto .nav ul a{display:block;padding:12px 0;font-size:17px}
+  .portada{grid-template-columns:minmax(0,1fr);min-height:0}
+  .portada .texto{margin:0;max-width:none}
+  .arte{min-height:340px}
+  .tesis .cabeza,.metodo .cabeza,.medicion .rejilla,.empresas .rejilla,.lugar-sec .rejilla,.fundador .rejilla,.unete .rejilla{grid-template-columns:minmax(0,1fr)}
+  .pruebas{grid-template-columns:minmax(0,1fr)}
+  .pruebas li{padding:22px 0;border-bottom:1px solid var(--linea)}
+  .progs li{grid-template-columns:minmax(0,1fr)}
+  .progs .estado{text-align:left}
+  .retrato{max-width:380px}
 }
-@media (max-width:600px){
-  body{font-size:16px}
-  .envoltura{padding:0 18px}
-  .tarjetas,.instrumentos,.cifras,.pacto ul,.dias,.ciencia ul{grid-template-columns:minmax(0,1fr)}
-  .pasos{grid-template-columns:minmax(0,1fr)}
-  .paso{padding:0 0 0 38px}
-  .paso::before{top:2px}
-  form{grid-template-columns:minmax(0,1fr);padding:26px 20px}
-  .para li{grid-template-columns:minmax(0,1fr);gap:4px}
-  .momento{grid-template-columns:90px minmax(0,1fr)}
-  .cifra b{font-size:46px}
+@media (max-width:640px){
+  .nivel{grid-template-columns:minmax(0,1fr)}
+  .dims{grid-template-columns:minmax(0,1fr)}
+  .no,.trayectoria{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .inst td:first-child{white-space:normal}
+  .datos li{grid-template-columns:minmax(0,1fr);gap:4px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header id="cabecera">
-  <div class="envoltura nav">
+  <div class="nav">
     <a class="marca" href="#inicio" aria-label="EvoHuman, inicio">
-      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g fill="#0E3B30"><circle cx="13" cy="33" r="5.5"/><rect x="7.5" y="42" width="11" height="14" rx="5.5"/><circle cx="32" cy="24" r="6"/><rect x="26" y="34" width="12" height="22" rx="6"/></g><circle cx="51" cy="12" r="6.5" fill="#FF7A45"/><rect x="44.5" y="23" width="13" height="33" rx="6.5" fill="#FF7A45"/></svg>
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g fill="#0E3B30"><circle cx="13" cy="33" r="5.5"/><rect x="7.5" y="42" width="11" height="14" rx="5.5"/><circle cx="32" cy="24" r="6"/><rect x="26" y="34" width="12" height="22" rx="6"/></g><circle cx="51" cy="12" r="6.5" fill="#FF7A45"/><rect x="44.5" y="23" width="13" height="33" rx="6.5" fill="#FF7A45"/></svg>
       EvoHuman
     </a>
     <ul id="menu">
-      <li><a href="#comunidad">La comunidad</a></li>
-      <li><a href="#recorrido">El recorrido</a></li>
-      <li><a href="#medicion">Qué medimos</a></li>
-      <li><a href="#rewire">Rewire</a></li>
-      <li><a href="#personas">Quiénes</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#medicion">Medición</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#fundador">Rolando Vargas</a></li>
     </ul>
-    <a class="boton" href="#unete">Quiero ser parte</a>
-    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="boton" href="#aplicar">Aplicar</a>
+    <button class="menu" id="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
 </header>
 
 <main id="inicio">
 
 <section class="portada">
-  <div class="envoltura rejilla">
-    <div>
-      <p class="etiqueta">Comunidad EvoHuman · Costa Rica y Latinoamérica</p>
-      <h1>Lo rutinario, para la IA. <em>Lo humano,</em> para&nbsp;ti.</h1>
-      <p class="intro">Somos líderes que le delegan a la IA el trabajo repetitivo e invierten ese tiempo en su cuerpo y su mente. Nos medimos, nos reunimos en persona y nos sostenemos entre pares.</p>
-      <div class="acciones">
-        <a class="boton" href="#unete">Quiero ser parte <span aria-hidden="true">→</span></a>
-        <a class="enlace" href="#comunidad">Cómo es la comunidad</a>
-      </div>
-      <div class="hechos">
-        <span class="hecho">Generación fundadora</span>
-        <span class="hecho">Cohortes de 8 a 14 líderes</span>
-        <span class="hecho">Medición al inicio, al cierre y a 90 días</span>
-      </div>
+  <div class="texto">
+    <p class="lugar">EvoHuman · Guanacaste, Costa Rica</p>
+    <h1>Tu estrategia nunca será mejor que el sistema nervioso de quien la ejecuta.</h1>
+    <p class="lead">Trabajamos con líderes de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Medimos dónde estás, entrenamos en grupo y volvemos a medir a los 90 días.</p>
+    <div class="acciones">
+      <a class="boton" href="#aplicar">Aplicar a la cohorte fundadora</a>
+      <a class="enlace" href="#empresas">Programas para empresas</a>
     </div>
-    <figure class="ilustracion" aria-label="Ilustración: un círculo de personas alrededor de un centro encendido, con la línea de un pulso que las une">
-      <svg viewBox="0 0 600 600" id="circulo" role="img" aria-hidden="true">
-        <defs>
-          <radialGradient id="brillo" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#FFB08F"/><stop offset=".45" stop-color="#FF7A45"/><stop offset="1" stop-color="#FF7A45" stop-opacity="0"/>
-          </radialGradient>
-          <clipPath id="disco"><circle cx="300" cy="300" r="290"/></clipPath>
-          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#EEF3EE"/><stop offset="1" stop-color="#DCE7DE"/>
-          </linearGradient>
-        </defs>
-        <circle cx="300" cy="300" r="290" fill="url(#cielo)"/>
-        <g class="anillo-lento" fill="none" stroke="#0E3B30" stroke-opacity=".14">
-          <circle cx="300" cy="300" r="250" stroke-dasharray="2 10" stroke-width="2"/>
-          <circle cx="300" cy="300" r="140"/>
-        </g>
-        <g clip-path="url(#disco)">
-        <path d="M10,430 C80,380 130,400 180,370 C230,340 260,380 310,355 C370,325 400,370 450,345 C500,320 550,350 590,330 L590,600 L10,600 Z" fill="#14503F" opacity=".18"/>
-        <path d="M10,470 C90,430 150,455 210,425 C270,395 320,440 380,412 C440,384 500,420 590,395 L590,600 L10,600 Z" fill="#14503F" opacity=".28"/>
-        </g>
-        <circle class="centro" cx="300" cy="300" r="120" fill="url(#brillo)"/>
-        <circle cx="300" cy="300" r="30" fill="#FF7A45"/>
-        <g id="lazos" stroke="#0E3B30" stroke-opacity=".22" stroke-width="1.5"></g>
-        <polyline id="pulso" fill="none" stroke="#0E3B30" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="170,300 230,300 248,262 266,338 284,276 300,300 430,300"/>
-        <g id="personas-svg"></g>
-      </svg>
-      <figcaption class="pie-ilus">Cada persona trae su línea base. El grupo sostiene el cambio.</figcaption>
-    </figure>
+  </div>
+  <div class="arte" aria-hidden="true">
+    <svg viewBox="0 0 800 760" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E2CB"/><stop offset=".62" stop-color="#FBC9A2"/></linearGradient>
+        <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBB08F"/><stop offset="1" stop-color="#A9BFB3"/></linearGradient>
+      </defs>
+      <rect width="800" height="760" fill="url(#cielo)"/>
+      <circle cx="250" cy="236" r="54" fill="#FFB48A" opacity=".55"/><circle cx="250" cy="236" r="38" fill="#FF7A45"/>
+      <path d="M0 452 C110 430 220 436 320 446 C430 456 520 438 640 440 C720 442 770 450 800 448 L800 476 L0 476 Z" fill="#D9B79C"/>
+      <rect y="476" width="800" height="62" fill="url(#mar)"/>
+      <path d="M0 538 C140 516 260 522 380 534 C520 548 660 526 800 530 L800 610 L0 610 Z" fill="#A3AE78"/>
+      <path d="M0 590 C160 568 300 580 440 594 C600 610 700 590 800 594 L800 760 L0 760 Z" fill="#6C8A56"/>
+      <path d="M0 662 C200 640 380 652 560 670 C680 680 740 672 800 674 L800 760 L0 760 Z" fill="#33604A"/>
+      <g transform="translate(-90 0)"><ellipse cx="430" cy="664" rx="300" ry="16" fill="#2A5240"/>
+      <g fill="#1E3A2E">
+        <path d="M396 664 C408 610 412 560 410 520 L454 520 C452 560 458 610 474 664 Z"/>
+        <path d="M414 534 C380 500 320 460 236 420 L252 404 C330 446 392 480 426 508 Z"/>
+        <path d="M446 532 C480 498 560 456 656 418 L648 400 C556 440 474 480 436 508 Z"/>
+        <path d="M420 524 C410 480 394 440 366 400 L384 392 C410 434 428 476 436 514 Z"/>
+        <path d="M440 522 C452 482 478 440 516 398 L530 410 C494 448 466 490 454 524 Z"/>
+      </g>
+      <path d="M410 520 C412 570 410 620 404 664 L420 664 C424 620 424 570 424 520 Z" fill="#2E5242"/>
+      <g fill="#1F4335"><ellipse cx="170" cy="416" rx="59" ry="32"/><ellipse cx="208" cy="405" rx="56" ry="30"/><ellipse cx="246" cy="394" rx="65" ry="35"/><ellipse cx="284" cy="385" rx="54" ry="29"/><ellipse cx="321" cy="377" rx="63" ry="34"/><ellipse cx="359" cy="371" rx="60" ry="32"/><ellipse cx="397" cy="367" rx="54" ry="29"/><ellipse cx="435" cy="366" rx="62" ry="34"/><ellipse cx="473" cy="367" rx="54" ry="29"/><ellipse cx="511" cy="371" rx="61" ry="33"/><ellipse cx="549" cy="377" rx="54" ry="29"/><ellipse cx="586" cy="385" rx="55" ry="29"/><ellipse cx="624" cy="394" rx="61" ry="33"/><ellipse cx="662" cy="405" rx="68" ry="37"/><ellipse cx="700" cy="416" rx="55" ry="30"/></g>
+      <g fill="#3D6E52"><ellipse cx="208" cy="389" rx="48" ry="27"/><ellipse cx="246" cy="378" rx="56" ry="31"/><ellipse cx="284" cy="369" rx="47" ry="26"/><ellipse cx="321" cy="361" rx="55" ry="30"/><ellipse cx="359" cy="355" rx="52" ry="29"/><ellipse cx="397" cy="351" rx="47" ry="26"/><ellipse cx="435" cy="350" rx="54" ry="30"/><ellipse cx="473" cy="351" rx="47" ry="26"/><ellipse cx="511" cy="355" rx="53" ry="29"/><ellipse cx="549" cy="361" rx="47" ry="26"/><ellipse cx="586" cy="369" rx="47" ry="26"/><ellipse cx="624" cy="378" rx="53" ry="29"/><ellipse cx="662" cy="389" rx="59" ry="33"/></g>
+      <g fill="#507F5C"><ellipse cx="238" cy="364" rx="39" ry="18"/><ellipse cx="313" cy="347" rx="38" ry="17"/><ellipse cx="389" cy="337" rx="33" ry="15"/><ellipse cx="465" cy="337" rx="33" ry="15"/><ellipse cx="541" cy="347" rx="33" ry="15"/><ellipse cx="616" cy="364" rx="37" ry="17"/></g></g>
+    </svg>
+    <p class="pie-arte">Árbol de Guanacaste, el árbol nacional de Costa Rica</p>
   </div>
 </section>
 
-<section class="manifiesto banda" id="manifiesto">
-  <div class="envoltura rejilla">
-    <div class="aparece">
-      <p class="etiqueta">Por qué existimos</p>
-      <blockquote>Le pedimos a la IA que piense más rápido. Casi nadie le pide al líder que piense mejor. <em>Si la máquina se queda con lo rutinario, ¿en qué vas a invertir tú?</em></blockquote>
+<section class="banda tesis">
+  <div class="dentro">
+    <div class="cabeza">
+      <h2>Los programas de liderazgo te instalan software. Nadie revisa el hardware que los corre.</h2>
+      <p class="lead">Desde Taylor, en 1911, las empresas tratan el rendimiento como una línea recta: más horas y más presión deberían dar más resultado. La investigación sobre el cerebro y el trabajo dice otra cosa, y la dice desde hace años.</p>
     </div>
-    <div class="aparece">
-      <p>Nunca hubo tantas herramientas de productividad y, aun así, llegamos más cansados. Más contenido no lo arregla.</p>
-      <p>Lo que cambia a una persona es medirse con honestidad, vivir experiencias que se quedan en el cuerpo y tener un grupo de pares que la sostiene cuando el entusiasmo se acaba. Eso es EvoHuman.</p>
-    </div>
-  </div>
-</section>
-
-<section class="banda" id="comunidad">
-  <div class="envoltura">
-    <div class="cabeza aparece">
-      <div>
-        <p class="etiqueta">La comunidad</p>
-        <h2>No es un evento. Es un grupo al que perteneces.</h2>
-      </div>
-      <p class="intro">Entras con tu generación, te mides con los mismos instrumentos que todos y avanzas en compañía. Esto es lo que vives al ser parte.</p>
-    </div>
-    <div class="tarjetas">
-      <article class="tarjeta aparece">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#DCE7DE"/><g fill="#0E3B30"><circle cx="26" cy="14" r="4.5"/><circle cx="37" cy="31" r="4.5"/><circle cx="15" cy="31" r="4.5"/></g><path d="M26 14 37 31 15 31Z" fill="none" stroke="#0E3B30" stroke-width="1.5"/><circle cx="26" cy="25" r="3" fill="#FF7A45"/></svg>
-        <h3>Círculos de pares</h3>
-        <p>Grupos pequeños y estables con los que revisas tus avances, tus tropiezos y lo que viene. Confidencial, entre iguales.</p>
-      </article>
-      <article class="tarjeta aparece">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#DCE7DE"/><path d="M8 36c6-6 10-4 14-8s8-2 12-5 7 0 10-2" fill="none" stroke="#0E3B30" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="16" r="5" fill="#FF7A45"/></svg>
-        <h3>Encuentros en persona</h3>
-        <p>En Costa Rica, con especialistas. Si la IA se encarga de lo rutinario, lo que más vale es lo que solo se vive en persona.</p>
-      </article>
-      <article class="tarjeta aparece">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#DCE7DE"/><polyline points="9,27 17,27 21,17 26,36 30,22 33,27 43,27" fill="none" stroke="#0E3B30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="27" r="3.5" fill="#FF7A45"/></svg>
-        <h3>Medición compartida</h3>
-        <p>Todos nos medimos igual y en los mismos momentos. Ves tu propio cambio y el grupo aprende qué funciona de verdad.</p>
-      </article>
-      <article class="tarjeta aparece">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#DCE7DE"/><rect x="14" y="16" width="24" height="18" rx="4" fill="none" stroke="#0E3B30" stroke-width="2.5"/><path d="M20 40h12M26 34v6" stroke="#0E3B30" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="25" r="4" fill="#FF7A45"/></svg>
-        <h3>IA que te devuelve tiempo</h3>
-        <p>Talleres prácticos para delegar lo repetitivo de tu rol en agentes de IA, y comunidad en línea para compartir lo que te funciona.</p>
-      </article>
-    </div>
-    <div class="pacto aparece">
-      <div>
-        <h3>El pacto de la comunidad</h3>
-        <p>Lo que hace funcionar a un grupo no es el programa: son los acuerdos. Cada miembro los acepta al entrar.</p>
-      </div>
-      <ul>
-        <li><span><b>Llego medido.</b> Hago mi línea base antes del primer encuentro.</span></li>
-        <li><span><b>Comparto lo que aprendo.</b> Lo que me funciona, y lo que no.</span></li>
-        <li><span><b>Cuido la confidencialidad.</b> Lo que se dice en el círculo, se queda en el círculo.</span></li>
-        <li><span><b>Sostengo a otro.</b> Mi avance también depende del de mis pares.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="recorrido banda" id="recorrido">
-  <div class="envoltura">
-    <div class="cabeza aparece">
-      <div>
-        <p class="etiqueta">El recorrido</p>
-        <h2>De la solicitud a tus primeros 90&nbsp;días.</h2>
-      </div>
-      <p class="intro">Los puntos naranja son los momentos en que te medimos. Siempre con los mismos instrumentos, para que la comparación valga.</p>
-    </div>
-    <ol class="pasos aparece">
-      <li class="paso"><small>Semana −4</small><h3>Solicitud</h3><p>Nos cuentas quién eres y qué quieres cambiar.</p></li>
-      <li class="paso"><small>Semana −3</small><h3>Conversación</h3><p>Hablamos para ver si EvoHuman es para ti ahora.</p></li>
-      <li class="paso medida"><small>Semana −2</small><h3>Línea base</h3><p>HRV, sueño, estrés percibido y bienestar.</p></li>
-      <li class="paso"><small>Día 1</small><h3>Primer encuentro</h3><p>Conoces a tu generación, en persona.</p></li>
-      <li class="paso medida"><small>Cierre</small><h3>Segunda medición</h3><p>Lo que cambió al terminar la experiencia.</p></li>
-      <li class="paso medida"><small>Día 90</small><h3>Tercera medición</h3><p>Lo que se sostuvo con tu círculo de pares.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="medicion banda" id="medicion">
-  <div class="envoltura rejilla">
-    <div class="aparece">
-      <p class="etiqueta">Qué medimos</p>
-      <h2>Datos honestos, no promesas.</h2>
-      <p class="intro">Usamos instrumentos con respaldo científico, los mismos para todos. El EEG es una experiencia para conocerte, no una cifra que te prometamos mejorar.</p>
-      <div class="momentos" aria-label="Cuándo medimos">
-        <div class="momento"><b>Línea base</b><div class="barra"><i style="left:0;width:8%"></i></div></div>
-        <div class="momento"><b>Cierre</b><div class="barra"><i style="left:0;width:30%"></i></div></div>
-        <div class="momento"><b>Día 90</b><div class="barra"><i style="left:0;width:100%"></i></div></div>
-      </div>
-      <p class="nota">Tus datos son tuyos. Nada se publica con tu nombre; del grupo solo publicamos promedios y cuántas personas midieron.</p>
-    </div>
-    <div class="instrumentos">
-      <div class="instrumento aparece"><strong>HRV</strong><span>Variabilidad cardiaca en reposo</span><p>Con un wearable o una banda de pecho, promediada varios días. Refleja tu recuperación y cómo se regula tu sistema nervioso.</p></div>
-      <div class="instrumento aparece"><strong>Sueño</strong><span>Duración y regularidad</span><p>Con wearable y un diario de sueño de dos semanas. Suele ser la palanca más barata.</p></div>
-      <div class="instrumento aparece"><strong>PSS-10</strong><span>Estrés percibido</span><p>La escala de Cohen de diez preguntas, la más usada en investigación para medir cuánto estrés sientes.</p></div>
-      <div class="instrumento aparece"><strong>WHO-5</strong><span>Bienestar</span><p>Cinco preguntas de la Organización Mundial de la Salud, validadas en decenas de idiomas.</p></div>
-      <div class="instrumento experiencia aparece"><strong>EEG</strong><span>Una ventana a tu cerebro</span><p>Ves tu actividad cerebral en tiempo real mientras meditas o te concentras, y aprendes a reconocer tus estados de calma y de foco. Experiencia y aprendizaje, no diagnóstico.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="rewire banda" id="rewire">
-  <div class="envoltura">
-    <div class="cabeza aparece">
-      <div>
-        <p class="etiqueta">Experiencia insignia</p>
-        <h2>Rewire: cinco días juntos para reconfigurar.</h2>
-      </div>
-      <div>
-        <p class="intro">La experiencia presencial más intensa de la comunidad. Cada día prepara el siguiente: primero el cuerpo, luego la mente, después el liderazgo.</p>
-        <span class="sello">Primera edición en preparación · programa propuesto</span>
-      </div>
-    </div>
-    <div class="dias">
-      <article class="dia aparece"><small>Día 1</small><h3>Punto de partida</h3><ul><li>Tu línea base completa</li><li>Biomarcadores con el médico</li><li>Empezar con el porqué</li><li>Taller de cocina</li><li>Protocolo de sueño</li></ul></article>
-      <article class="dia aparece"><small>Día 2</small><h3>Cuerpo</h3><ul><li>Meditación body scan</li><li>Calistenia</li><li>Agua fría y luz roja, con supervisión</li><li>Regulación emocional</li><li>Hidratación y cognición</li></ul></article>
-      <article class="dia aparece"><small>Día 3</small><h3>Mente</h3><ul><li>EEG en tiempo real</li><li>Ejercicios cognitivos</li><li>Movimiento y BDNF</li><li>Tu propio agente de IA</li><li>Perfil cerebral</li></ul></article>
-      <article class="dia aparece"><small>Día 4</small><h3>Liderazgo</h3><ul><li>Comunicación de alto impacto</li><li>Marca personal</li><li>Innovación y creatividad</li><li>Sistemas de gestión</li><li>Resolución de problemas</li></ul></article>
-      <article class="dia aparece"><small>Día 5</small><h3>Continuidad</h3><ul><li>Segunda medición</li><li>Plan personal de 90 días</li><li>Entrada a tu círculo de pares</li><li>Expedición al atardecer</li><li>La pregunta final</li></ul></article>
-    </div>
-  </div>
-</section>
-
-<section class="ciencia banda" id="ciencia">
-  <div class="envoltura">
-    <div class="cabeza aparece">
-      <div>
-        <p class="etiqueta">Marco científico</p>
-        <h2>Lo que dice la ciencia, con sus límites.</h2>
-      </div>
-      <p class="intro">Cada práctica se apoya en investigación publicada. Los efectos varían entre personas: por eso medimos los tuyos.</p>
-    </div>
-    <ul class="aparece">
-      <li><h3>Variabilidad cardiaca</h3><p>La HRV en reposo refleja el equilibrio del sistema nervioso autónomo y responde al sueño, al estrés y al entrenamiento.</p><cite>Shaffer y Ginsberg (2017), Frontiers in Public Health</cite></li>
-      <li><h3>Sueño</h3><p>Dormir de forma habitual menos de siete horas se asocia a peor atención, memoria y regulación emocional.</p><cite>Watson et al. (2015), Sleep</cite></li>
-      <li><h3>Meditación</h3><p>Programas de ocho semanas de mindfulness se asocian a cambios en regiones ligadas a la regulación emocional y a menos estrés percibido.</p><cite>Hölzel et al. (2011), Psychiatry Research: Neuroimaging</cite></li>
-      <li><h3>Agua fría</h3><p>La inmersión en agua fría eleva la noradrenalina y la dopamina en sangre por un tiempo. Se practica con supervisión y no es para todas las personas.</p><cite>Šrámek et al. (2000), European Journal of Applied Physiology</cite></li>
-      <li><h3>EEG y neurofeedback</h3><p>Ver tu actividad cerebral en tiempo real te ayuda a reconocer tus estados de calma y de foco.</p><cite>Hammond (2011), Journal of Neurotherapy</cite></li>
-      <li><h3>Luz roja</h3><p>Actúa sobre la mitocondria. La evidencia es prometedora pero todavía desigual: la ofrecemos como experiencia, no como tratamiento.</p><cite>Hamblin (2016), fotobiomodulación</cite></li>
+    <ul class="pruebas">
+      <li><b>50 h</b><p>Por encima de unas 50 horas a la semana, cada hora adicional produce cada vez menos.</p><cite>Pencavel (2015), The Economic Journal</cite></li>
+      <li><b>Estrés</b><p>Bajo estrés agudo, la corteza prefrontal, que planifica y frena los impulsos, cede el control a respuestas más automáticas.</p><cite>Arnsten (2009), Nature Reviews Neuroscience</cite></li>
+      <li><b>Sueño</b><p>Los líderes que durmieron mal fueron percibidos como menos carismáticos por quienes los evaluaron.</p><cite>Barnes, Guarana, Nauman y Kong (2016), Journal of Applied Psychology</cite></li>
     </ul>
   </div>
 </section>
 
-<section class="personas banda" id="personas">
-  <div class="envoltura rejilla">
-    <div class="aparece">
-      <p class="etiqueta">Quiénes</p>
-      <h2>Un anfitrión, especialistas y tu generación.</h2>
-      <p class="intro">EvoHuman reúne especialistas que dominan su campo y saben explicar la ciencia a líderes. Estamos confirmando el equipo de la primera edición; estos son los perfiles que convocamos.</p>
-      <ul class="perfiles">
-        <li>Medicina funcional</li><li>Nutrición clínica</li><li>Movimiento y calistenia</li><li>Neurociencia y EEG</li><li>Meditación y mindfulness</li><li>IA aplicada</li><li>Coaching ejecutivo</li><li>Cocina funcional</li>
+<section class="banda verde metodo" id="metodo">
+  <div class="dentro">
+    <div class="cabeza">
+      <h2>El método EvoHuman</h2>
+      <p class="lead">Lo que la empresa ve es el resultado. Lo que lo produce es el motor, y casi nadie lo entrena. La IA es la palanca que te devuelve el tiempo para hacerlo.</p>
+    </div>
+    <div class="nivel">
+      <h3>Resultado<small>Lo que la empresa mide</small></h3>
+      <div class="dims">
+        <div><strong>Estrategia</strong><span>Decidir qué no hacer, y sostener esa decisión.</span></div>
+        <div><strong>Ejecución</strong><span>Convertir las decisiones en hábitos del equipo.</span></div>
+        <div><strong>Influencia</strong><span>Mover a otros sin desgastarte en el intento.</span></div>
+      </div>
+    </div>
+    <div class="nivel motor">
+      <h3>Motor<small>Lo que produce el resultado</small></h3>
+      <div class="dims">
+        <div><strong>Energía</strong><span>Sueño, movimiento, nutrición y recuperación.</span></div>
+        <div><strong>Foco</strong><span>Atención sostenida en lo que de verdad importa.</span></div>
+        <div><strong>Emoción</strong><span>Regular el estrés antes de que decida por ti.</span></div>
+      </div>
+    </div>
+    <div class="nivel">
+      <h3>Palanca<small>Lo que libera tiempo</small></h3>
+      <div class="dims">
+        <div><strong>Inteligencia artificial</strong><span>Delegar lo rutinario de tu rol en agentes de IA y recuperar horas de trabajo estratégico.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda medicion" id="medicion">
+  <div class="dentro rejilla">
+    <div>
+      <h2>Medimos antes de prometer.</h2>
+      <p class="lead">Cada persona llega con su línea base y se vuelve a medir con los mismos instrumentos, en las mismas condiciones. Así el cambio, si lo hay, se ve en tus datos y no en una encuesta de satisfacción.</p>
+      <ol class="linea">
+        <li class="mide"><small>Semana previa</small><strong>Línea base</strong><span>Cuestionarios, wearable y sesión de EEG.</span></li>
+        <li><small>Día 1</small><strong>Arranque en persona</strong><span>Con tu cohorte, en Guanacaste.</span></li>
+        <li><small>Semanas 1 a 12</small><strong>Entrenamiento en grupo</strong><span>Sesiones en línea, un experimento por quincena y círculo de pares.</span></li>
+        <li class="mide"><small>Día 90</small><strong>Cierre y segunda medición</strong><span>Mismos instrumentos, mismas condiciones.</span></li>
+      </ol>
+    </div>
+    <div>
+      <table class="inst">
+        <thead><tr><th>Instrumento</th><th>Qué mide</th></tr></thead>
+        <tbody>
+          <tr><td>HRV en reposo</td><td>Variabilidad de la frecuencia cardiaca, promediada varios días. Refleja recuperación y regulación del sistema nervioso.</td></tr>
+          <tr><td>Sueño</td><td>Duración y regularidad, con wearable y un diario de dos semanas.</td></tr>
+          <tr><td>PSS-10</td><td>Estrés percibido. La escala de Cohen, la más usada en investigación.</td></tr>
+          <tr><td>WHO-5</td><td>Bienestar. Cinco preguntas de la Organización Mundial de la Salud.</td></tr>
+          <tr class="eeg"><td>EEG de 8 canales</td><td>Cómo responde tu atención durante una tarea estandarizada, el día 1 y el día 90. Es una medición, no un diagnóstico.</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Tus datos son tuyos. Nada se publica con tu nombre. Del grupo solo publicamos promedios y cuántas personas midieron.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda hoja" id="programas">
+  <div class="dentro">
+    <h2>Programas</h2>
+    <ul class="progs">
+      <li><h3>EvoHuman 90</h3><p>Cohorte fundadora de seis líderes. Arranque y cierre en persona en Guanacaste y doce semanas de trabajo en línea entre ambos, con medición al inicio y al final.</p><span class="estado abre">Primera cohorte en 2027</span></li>
+      <li><h3>Rewire</h3><p>Cinco días en Costa Rica para trabajar cuerpo, mente y liderazgo, en ese orden. Incluye la medición completa y un plan personal de 90 días.</p><span class="estado">Primera edición en preparación</span></li>
+      <li><h3>Comunidad</h3><p>Círculos de pares que siguen después del programa y encuentros presenciales para quienes ya pasaron por uno.</p><span class="estado">Para participantes</span></li>
+      <li><h3>Conferencias</h3><p>Charlas para equipos directivos y eventos en Latinoamérica sobre liderazgo, cerebro y biología.</p><span class="estado">Bajo pedido</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda verde empresas" id="empresas">
+  <div class="dentro rejilla">
+    <div>
+      <h2>Para empresas: capacidad directiva que se puede medir.</h2>
+      <p class="lead">Las empresas dejaron de comprar bienestar que no muestra retorno. Proponemos otra cosa: medir al equipo directivo, entrenarlo en lo que produce sus decisiones y volver a medir.</p>
+      <div class="cifra">
+        <b>1,3 %</b>
+        <p>Crecimiento anual del gasto mundial en bienestar laboral entre 2019 y 2025, el único segmento del mercado del bienestar que no crece. El total del sector creció 8,9 % solo en 2025.</p>
+        <p class="nota">Global Wellness Institute, Global Wellness Economy Monitor 2026</p>
+      </div>
+    </div>
+    <ul class="ofrece">
+      <li><strong>Diagnóstico del equipo directivo</strong><span>Línea base de cada persona y un informe para la empresa con promedios del grupo, nunca datos individuales.</span></li>
+      <li><strong>Programa de 90 días</strong><span>El método EvoHuman aplicado a un equipo, con un experimento por quincena ligado a sus prioridades reales.</span></li>
+      <li><strong>Retiro en Guanacaste</strong><span>De tres a cinco días, con un equipo médico aliado a cargo de la parte clínica: análisis de sangre, terapias y suplementación prescrita.</span><em class="borrador">Borrador: depende de la alianza con la clínica</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda lugar-sec">
+  <div class="dentro rejilla">
+    <div>
+      <h2>Por qué Guanacaste</h2>
+      <p class="lead">La península de Nicoya, en Guanacaste, es una de las pocas regiones del mundo con longevidad excepcional documentada, sobre todo en hombres. No prometemos que vivas más. Elegimos un lugar donde generaciones de personas han vivido de otra manera, para revisar la nuestra.</p>
+      <p class="nota">Rosero-Bixby, Dow y Rehkopf (2013), Vienna Yearbook of Population Research</p>
+    </div>
+    <blockquote>Crecer sin sacrificarte. Rendir más sin entregar a cambio tu salud ni tus años.</blockquote>
+  </div>
+</section>
+
+<section class="banda hoja fundador" id="fundador">
+  <div class="dentro rejilla">
+    <div class="retrato">Retrato de Rolando con luz natural (foto pendiente)</div>
+    <div>
+      <h2>Rolando Vargas</h2>
+      <p class="rol">Fundador de EvoHuman</p>
+      <p>Durante más de 18 años en desarrollo humano y organizacional vi el mismo patrón en plantas, operaciones y equipos de 27 países: directores generales quemados en uno o dos periodos, líderes que trabajaban cada vez más duro sin avanzar, empresarios que se enfermaban. Casi nunca fallaba el método. Fallaba el cerebro y el cuerpo que tenían que ejecutarlo.</p>
+      <p>Mi primer caso fui yo. Cambié cómo como, cómo entreno y cómo descanso, y dejé el alcohol. No hago más cosas que antes. Hago mejor las que importan.</p>
+      <ul class="trayectoria">
+        <li>Ingeniero, con maestría en Ingeniería por la Universidad de Texas en Austin</li>
+        <li>Posgrado en neurociencias cognitivas</li>
+        <li>Formación BCIA en biofeedback y neurofeedback</li>
+        <li>Master Black Belt en Lean Six Sigma</li>
+        <li>Más de 10.000 líderes formados en 27 países</li>
+        <li>Premio Nacional a la Excelencia, Costa Rica, 2024</li>
       </ul>
-    </div>
-    <div class="anfitrion aparece">
-      <h3>Rolando Vargas</h3>
-      <p class="rol">Anfitrión de la comunidad</p>
-      <p>Ingeniero con posgrado en neurociencias cognitivas. Ha trabajado con más de 10.000 líderes en 27 países y recibió el Premio Nacional a la Excelencia de Costa Rica en 2024. Fundó EvoHuman al descubrir que, muchas veces, el problema no era el método: era el cerebro.</p>
+      <p class="borrador">Borrador: confirmar cada credencial antes de publicar</p>
     </div>
   </div>
 </section>
 
-<section class="compromiso banda" id="compromiso">
-  <div class="envoltura rejilla">
-    <div class="aparece">
-      <p class="etiqueta">Nuestro compromiso</p>
-      <h2>Resultados reales, cuando existan.</h2>
-      <p class="intro">Todavía no hay testimonios, y no los vamos a inventar. Las primeras voces y los primeros datos llegarán con la generación fundadora. Si quieres ser una de ellas, empieza abajo.</p>
-      <p class="intro"><strong>No cobramos comisión</strong> por suplementos, dispositivos ni productos que recomendemos. Si algo se recomienda, es porque te sirve a ti.</p>
-    </div>
-    <div class="cifras aparece">
-      <div class="cifra"><b>3</b><p>mediciones por persona: inicio, cierre y día 90</p></div>
-      <div class="cifra"><b>4</b><p>instrumentos validados, siempre los mismos</p></div>
-      <div class="cifra"><b>n=</b><p>siempre decimos cuántas personas midieron</p></div>
-      <div class="cifra cero"><b>0</b><p>cifras sin medir y testimonios inventados</p></div>
-    </div>
+<section class="banda verde">
+  <div class="dentro">
+    <h2>Lo que no hacemos</h2>
+    <ul class="no">
+      <li><strong>Comisiones</strong>No cobramos comisión por suplementos, dispositivos ni productos. Si algo se recomienda, es porque te sirve a ti.</li>
+      <li><strong>Cifras sin medir</strong>No publicamos resultados que no hayamos medido, y siempre decimos cuántas personas midieron.</li>
+      <li><strong>Testimonios inventados</strong>Todavía no hay testimonios. Los primeros llegarán con la cohorte fundadora.</li>
+      <li><strong>Diagnósticos</strong>Lo médico lo decide y lo firma un equipo médico. Nosotros medimos y entrenamos.</li>
+    </ul>
   </div>
 </section>
 
-<section class="unete banda" id="unete">
-  <div class="envoltura rejilla">
-    <div class="aparece">
-      <p class="etiqueta">Únete</p>
-      <h2>¿Listo para invertir en tu sistema?</h2>
-      <p class="intro">La generación fundadora será pequeña a propósito. Cuéntanos de ti y conversamos.</p>
-      <ul class="para">
-        <li><b>Para quién</b><span>Ejecutivos, CEOs y emprendedores de 30 a 50 años, con mucha carga y ganas de crecer en todas sus dimensiones.</span></li>
-        <li><b>Grupos</b><span>De 8 a 14 personas por cohorte, parejas en responsabilidad y compromiso.</span></li>
-        <li><b>Dónde</b><span>Encuentros en Costa Rica y comunidad en línea para toda Latinoamérica.</span></li>
-        <li><b>Inversión</b><span>Te la compartimos en la conversación, después de tu solicitud.</span></li>
+<section class="banda unete" id="aplicar">
+  <div class="dentro rejilla">
+    <div>
+      <h2>Aplicar</h2>
+      <p class="lead">La cohorte fundadora es pequeña a propósito. Cuéntanos de ti y conversamos para ver si EvoHuman es para ti ahora.</p>
+      <ul class="datos">
+        <li><b>Para quién</b>Directores generales, directivos y emprendedores con mucha carga y ganas de crecer sin sacrificarse.</li>
+        <li><b>Dónde</b>Encuentros en Guanacaste, Costa Rica, y trabajo en línea desde cualquier país de Latinoamérica.</li>
+        <li><b>Inversión</b>Te la compartimos en la conversación, después de tu solicitud.</li>
       </ul>
     </div>
     <form id="form-solicitud" action="solicitud.php" method="post" novalidate>
-      <h3>Solicitar entrada a la comunidad</h3>
+      <h3>Solicitud</h3>
       <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required maxlength="80" autocomplete="given-name"></div>
       <div class="campo"><label for="f-apellido">Apellido</label><input id="f-apellido" name="apellido" required maxlength="80" autocomplete="family-name"></div>
-      <div class="campo"><label for="f-correo">Correo</label><input id="f-correo" type="email" name="correo" required maxlength="160" autocomplete="email" placeholder="nombre@empresa.com"></div>
-      <div class="campo"><label for="f-wa">WhatsApp</label><input id="f-wa" type="tel" name="whatsapp" maxlength="40" autocomplete="tel" placeholder="+506 8888 8888"></div>
+      <div class="campo"><label for="f-correo">Correo</label><input id="f-correo" type="email" name="correo" required maxlength="160" autocomplete="email"></div>
+      <div class="campo"><label for="f-wa">WhatsApp</label><input id="f-wa" type="tel" name="whatsapp" maxlength="40" autocomplete="tel"></div>
       <div class="campo"><label for="f-rol">Rol actual</label>
         <select id="f-rol" name="rol">
-          <option value="">Seleccionar…</option>
-          <option>CEO / Director General</option>
-          <option>Director de área o VP</option>
-          <option>Founder / Co-founder</option>
-          <option>Emprendedor / Emprendedora</option>
+          <option value="">Seleccionar</option>
+          <option>Director general o CEO</option>
+          <option>Director de área o vicepresidente</option>
+          <option>Fundador o socio</option>
+          <option>Recursos humanos o desarrollo de talento</option>
           <option>Otro rol de liderazgo</option>
         </select></div>
       <div class="campo"><label for="f-interes">Me interesa</label>
         <select id="f-interes" name="interes">
-          <option>La comunidad EvoHuman</option>
-          <option>La primera edición de Rewire</option>
-          <option>Las dos</option>
+          <option>EvoHuman 90</option>
+          <option>Rewire</option>
+          <option>Un programa para mi empresa</option>
+          <option>Una conferencia</option>
         </select></div>
-      <div class="campo ancho"><label for="f-msj">¿Qué te gustaría cambiar?</label><textarea id="f-msj" name="mensaje" maxlength="2000" placeholder="Tu energía, tu foco, tu sueño, tu balance… en pocas líneas."></textarea></div>
+      <div class="campo ancho"><label for="f-msj">¿Qué te gustaría cambiar?</label><textarea id="f-msj" name="mensaje" maxlength="2000"></textarea></div>
       <div class="trampa" aria-hidden="true"><label>No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
-      <button class="boton" type="submit">Enviar solicitud <span aria-hidden="true">→</span></button>
+      <button class="boton" type="submit">Enviar solicitud</button>
       <p class="estado" id="estado" role="status" aria-live="polite"></p>
       <p class="privado">Tu información es confidencial y solo la usamos para responderte. Te escribimos en menos de 48 horas.</p>
     </form>
@@ -527,50 +456,23 @@ footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255
 </main>
 
 <footer>
-  <div class="envoltura">
-    <div class="rejilla">
-      <div>
-        <a class="marca" href="#inicio">
-          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="#FFFFFF"><circle cx="13" cy="33" r="5.5"/><rect x="7.5" y="42" width="11" height="14" rx="5.5"/><circle cx="32" cy="24" r="6"/><rect x="26" y="34" width="12" height="22" rx="6"/></g><circle cx="51" cy="12" r="6.5" fill="#FF7A45"/><rect x="44.5" y="23" width="13" height="33" rx="6.5" fill="#FF7A45"/></svg>
-          EvoHuman
-        </a>
-        <p>Comunidad de líderes que delegan lo rutinario a la IA e invierten en su sistema biológico y cognitivo.</p>
-      </div>
-      <nav aria-label="Pie de página">
-        <a href="#comunidad">La comunidad</a>
-        <a href="#recorrido">El recorrido</a>
-        <a href="#medicion">Qué medimos</a>
-        <a href="#rewire">Rewire</a>
-        <a href="#ciencia">Ciencia</a>
-        <a href="#unete">Únete</a>
-        <a href="mailto:hola@evohumanscience.com">hola@evohumanscience.com</a>
-      </nav>
+  <div class="dentro rejilla">
+    <div>
+      <a class="marca" href="#inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g fill="#FFFFFF"><circle cx="13" cy="33" r="5.5"/><rect x="7.5" y="42" width="11" height="14" rx="5.5"/><circle cx="32" cy="24" r="6"/><rect x="26" y="34" width="12" height="22" rx="6"/></g><circle cx="51" cy="12" r="6.5" fill="#FF7A45"/><rect x="44.5" y="23" width="13" height="33" rx="6.5" fill="#FF7A45"/></svg>EvoHuman</a>
+      <p>Desarrollo de líderes con medición real, desde Guanacaste para Latinoamérica.</p>
     </div>
-    <div class="legal"><span>© <span id="anio">2026</span> EvoHuman Science</span><span>Costa Rica</span></div>
+    <nav aria-label="Pie de página">
+      <a href="#metodo">Método</a><a href="#medicion">Medición</a><a href="#programas">Programas</a><a href="#empresas">Empresas</a><a href="#fundador">Rolando Vargas</a><a href="#aplicar">Aplicar</a>
+    </nav>
+  </div>
+  <div class="dentro legal">
+    <span>hola@evohumanscience.com</span>
+    <span>© <span id="anio">2026</span> EvoHuman Science · Costa Rica</span>
   </div>
 </footer>
 
 <script>
 {
-  // Círculo de personas de la portada
-  const svg = document.getElementById('personas-svg');
-  const lazos = document.getElementById('lazos');
-  const n = 12, cx = 300, cy = 300, r = 215;
-  const pos = Array.from({length: n}, (_, i) => {
-    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
-    return [cx + r * Math.cos(a), cy + r * Math.sin(a), a];
-  });
-  lazos.innerHTML = pos.map(([x, y], i) => {
-    const [x2, y2] = pos[(i + 1) % n];
-    return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${cx}" y2="${cy}" stroke-dasharray="3 7"/>`;
-  }).join('');
-  svg.innerHTML = pos.map(([x, y, a], i) => {
-    const giro = (a * 180 / Math.PI + 90).toFixed(1);
-    const color = i % 4 === 0 ? '#FF7A45' : (i % 2 ? '#0E3B30' : '#14503F');
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${giro})"><circle cx="0" cy="-16" r="13" fill="${color}"/><path d="M-21 22 Q-21 -2 0 -2 Q21 -2 21 22 Z" fill="${color}"/></g>`;
-  }).join('');
-
-  // Menú en celular
   const cab = document.getElementById('cabecera');
   const btn = document.getElementById('menu-btn');
   btn.addEventListener('click', () => {
@@ -580,17 +482,9 @@ footer .legal{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
     cab.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false');
   }));
-  addEventListener('scroll', () => cab.classList.toggle('con-borde', scrollY > 8), {passive: true});
-
-  // Aparición suave
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
-  }), {threshold: 0.12});
-  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
 
   document.getElementById('anio').textContent = new Date().getFullYear();
 
-  // Formulario
   const form = document.getElementById('form-solicitud');
   const estado = document.getElementById('estado');
   form.addEventListener('submit', async e => {
