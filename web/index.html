@@ -90,6 +90,11 @@ header{position:sticky;top:0;z-index:20;background:var(--arena);border-bottom:1p
 
 /* Corporate wellness */
 .cw .cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.origen{background:var(--arena)}
+.origen h2{font:400 clamp(30px,3.6vw,50px)/1.12 var(--serif);color:var(--tinta);max-width:24ch;margin:0 0 clamp(28px,4vw,56px)}
+.origen .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start;border-top:1px solid var(--linea);padding-top:clamp(24px,3vw,40px)}
+.origen .cita{color:var(--arcilla2)}
+.origen .rejilla p+p{margin-top:1em}
 .cw blockquote{font:400 clamp(28px,3vw,40px)/1.2 var(--serif);color:var(--tinta)}
 .cw .def{font-size:17px;color:var(--gris);margin-top:20px}
 .casa{margin-top:clamp(48px,6vw,80px)}
@@ -211,7 +216,7 @@ footer a:hover{color:var(--arena)}
   .portada{grid-template-columns:minmax(0,1fr);min-height:0}
   .portada .texto{margin:0;max-width:none}
   .mosaico{min-height:440px;padding:0 6px 6px}
-  .tesis .rejilla,.metodo .cabeza,.medicion .rejilla,.empresas .rejilla,.fundador .rejilla,.unete .rejilla{grid-template-columns:minmax(0,1fr)}
+  .tesis .rejilla,.origen .rejilla,.metodo .cabeza,.medicion .rejilla,.empresas .rejilla,.fundador .rejilla,.unete .rejilla{grid-template-columns:minmax(0,1fr)}
   .progs li{grid-template-columns:minmax(0,1fr);gap:8px}
   .cw .cabeza,.ahora{grid-template-columns:minmax(0,1fr)}
   .pilares{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -281,6 +286,21 @@ footer a:hover{color:var(--arena)}
       <li><p>Bajo estrés agudo, la corteza prefrontal, la que planifica y frena los impulsos, cede el control a respuestas más automáticas.</p><cite>Arnsten (2009), Nature Reviews Neuroscience</cite></li>
       <li><p>Los líderes que durmieron mal fueron percibidos como menos carismáticos por quienes los evaluaron.</p><cite>Barnes, Guarana, Nauman y Kong (2016), Journal of Applied Psychology</cite></li>
     </ul>
+  </div>
+</section>
+
+<section class="banda origen" id="origen">
+  <div class="dentro">
+    <p class="sub">De dónde viene EvoHuman</p>
+    <h2>La excelencia solo se logra y solo se sostiene cuando hay bienestar en las personas, en el equipo y en el sistema.</h2>
+    <div class="rejilla">
+      <p class="cita">Durante años ayudé a construir sistemas excelentes. Aprendí que ninguno se sostiene si olvida a las personas que lo ejecutan.</p>
+      <div>
+        <p>Mi trabajo ha sido la excelencia operacional, organizacional y de negocio, en plantas, operaciones y equipos de 27 países. Casi siempre el sistema productivo estaba bien diseñado. Lo que no tomaba en cuenta era que lo ejecutan personas.</p>
+        <p>Ese olvido no aparece en ningún indicador como tal. Aparece después, repartido en otros: rotación y el costo de reemplazar a quien se va, desmotivación, productividad que no despega, problemas de calidad, ventas que caen. Son costos ocultos, y casi todos nacen del mismo lugar.</p>
+        <p>El modelo Shingo me enseñó el respeto por las personas. EvoHuman da el paso siguiente: el respeto por la biología. Se nos olvida que trabajamos con humanos.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -433,7 +453,7 @@ footer a:hover{color:var(--arena)}
     <div>
       <h2>Rolando Vargas</h2>
       <p class="rol">Fundador de EvoHuman</p>
-      <p>Durante más de 18 años en desarrollo humano y organizacional vi el mismo patrón en plantas, operaciones y equipos de 27 países: directores generales quemados en uno o dos periodos, líderes que trabajaban cada vez más duro sin avanzar, empresarios que se enfermaban. Casi nunca fallaba el método. Fallaban el cerebro y el cuerpo que tenían que ejecutarlo.</p>
+      <p>Durante más de 18 años en desarrollo humano y organizacional vi el mismo patrón una y otra vez: directores generales quemados en uno o dos periodos, líderes que trabajaban cada vez más duro sin avanzar, empresarios que se enfermaban. Casi nunca fallaba el método. Fallaban el cerebro y el cuerpo que tenían que ejecutarlo.</p>
       <p>Mi primer caso fui yo. Cambié cómo como, cómo entreno y cómo descanso, y dejé el alcohol.</p>
       <p class="cita">No hago más cosas que antes. Hago mejor las que importan.</p>
       <ul class="trayectoria">
