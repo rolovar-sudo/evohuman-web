@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EvoHuman · Rolando Vargas</title>
-<meta name="claude:search" content="Sitio web de EvoHuman, una comunidad de desarrollo de líderes y bienestar corporativo para Latinoamérica que trabaja el cerebro y el cuerpo que toman las decisiones. Presenta su definición de corporate wellness con siete pilares sobre una base biológica, el método, la medición con HRV, cuestionarios y EEG, los programas, la oferta para empresas, al fundador y un formulario de solicitud. Diseño cálido en tonos de tierra, arena y arcilla, con espacios para fotografía real.">
-<meta name="description" content="EvoHuman trabaja con líderes y empresas de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Bienestar corporativo medible, cohortes pequeñas y encuentros presenciales en Latinoamérica.">
+<meta name="claude:search" content="Sitio web de EvoHuman, una comunidad de desarrollo de líderes y bienestar organizacional para Latinoamérica que trabaja el cerebro y el cuerpo que toman las decisiones. Presenta su definición de organizational wellness con siete pilares sobre una base biológica, el método, la medición con HRV, cuestionarios y EEG, los programas, la oferta para empresas, al fundador y un formulario de solicitud. Diseño cálido en tonos de tierra, arena y arcilla, con espacios para fotografía real.">
+<meta name="description" content="EvoHuman trabaja con líderes y empresas de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Bienestar organizacional medible, cohortes pequeñas y encuentros presenciales en Latinoamérica.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EvoHuman · Rendir más sin entregar tu salud a cambio">
-<meta property="og:description" content="Desarrollo de líderes y bienestar corporativo con medición real, para toda Latinoamérica.">
+<meta property="og:description" content="Desarrollo de líderes y bienestar organizacional con medición real, para toda Latinoamérica.">
 <meta name="theme-color" content="#2E2A22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -67,7 +67,7 @@ header{position:sticky;top:0;z-index:20;background:var(--arena);border-bottom:1p
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px;padding:0 var(--pad);max-width:calc(1240px + 2*var(--pad));margin:0 auto}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 25px var(--serif);color:var(--tinta)}
 .nav ul{display:flex;gap:30px;list-style:none}
-.nav ul a{text-decoration:none;font-size:15px;color:var(--gris)}
+.nav ul a{white-space:nowrap;text-decoration:none;font-size:15px;color:var(--gris)}
 .nav ul a:hover{color:var(--tinta)}
 .nav .boton{min-height:44px;padding:0 20px;font-size:15px}
 .menu{display:none;height:44px;padding:0 6px;border:0;background:none;cursor:pointer;font:500 15px var(--sans);color:var(--tinta)}
@@ -88,7 +88,7 @@ header{position:sticky;top:0;z-index:20;background:var(--arena);border-bottom:1p
 .evid li:last-child{border-bottom:1px solid var(--linea)}
 .evid cite{display:block;font-style:normal;font-size:14px;color:var(--gris);margin-top:6px}
 
-/* Corporate wellness */
+/* Organizational wellness */
 .cw .cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
 .origen{background:var(--arena)}
 .origen h2{font:400 clamp(30px,3.6vw,50px)/1.12 var(--serif);color:var(--tinta);max-width:24ch;margin:0 0 clamp(28px,4vw,56px)}
@@ -208,11 +208,13 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--arena)}
 .legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(239,230,216,.12);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-@media (max-width:980px){
+@media (max-width:1120px){
   .nav ul,.nav .boton{display:none}
   .menu{display:block}
   header.abierto .nav ul{display:flex;flex-direction:column;gap:0;position:absolute;top:70px;left:0;right:0;background:var(--arena);border-bottom:1px solid var(--linea);padding:8px var(--pad) 16px}
   header.abierto .nav ul a{display:block;padding:12px 0;font-size:17px}
+}
+@media (max-width:980px){
   .portada{grid-template-columns:minmax(0,1fr);min-height:0}
   .portada .texto{margin:0;max-width:none}
   .mosaico{min-height:440px;padding:0 6px 6px}
@@ -246,7 +248,7 @@ footer a:hover{color:var(--arena)}
       EvoHuman
     </a>
     <ul id="menu">
-      <li><a href="#corporate-wellness">Corporate wellness</a></li>
+      <li><a href="#organizational-wellness">Organizational wellness</a></li>
       <li><a href="#metodo">Método</a></li>
       <li><a href="#medicion">Medición</a></li>
       <li><a href="#programas">Programas</a></li>
@@ -262,7 +264,7 @@ footer a:hover{color:var(--arena)}
 
 <section class="portada">
   <div class="texto">
-    <p class="sub">Corporate wellness y liderazgo en Latinoamérica</p>
+    <p class="sub">Organizational wellness y liderazgo en Latinoamérica</p>
     <h1>Rendir más sin entregar tu salud a cambio.</h1>
     <p class="lead">EvoHuman trabaja con líderes y empresas de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Te medimos al llegar, entrenamos en grupo y volvemos a medir a los 90 días.</p>
     <div class="acciones">
@@ -306,20 +308,20 @@ footer a:hover{color:var(--arena)}
   </div>
 </section>
 
-<section class="banda cw" id="corporate-wellness">
+<section class="banda cw" id="organizational-wellness">
   <div class="dentro">
     <div class="cabeza">
       <div>
-        <p class="sub">Corporate wellness, según EvoHuman</p>
-        <blockquote>Una organización es tan sana como los cerebros y los cuerpos de quienes la forman. El corporate wellness empieza por entenderlos.</blockquote>
+        <p class="sub">Organizational wellness, según EvoHuman</p>
+        <blockquote>Una organización es tan sana como los cerebros y los cuerpos de quienes la forman. El organizational wellness empieza por entenderlos.</blockquote>
       </div>
       <div>
-        <p class="def">Para nosotros, corporate wellness no es un paquete de beneficios. Es diseñar el entorno, la forma de trabajar y el liderazgo de una organización a partir de cómo funcionan las personas que la forman: su biología, su cognición y sus necesidades humanas. El objetivo es que cada persona rinda y crezca, y que la empresa alcance sus objetivos estratégicos de forma sostenible y se adapte al cambio con agilidad.</p>
+        <p class="def">Para nosotros, organizational wellness no es un paquete de beneficios. Es diseñar el entorno, la forma de trabajar y el liderazgo de una organización a partir de cómo funcionan las personas que la forman: su biología, su cognición y sus necesidades humanas. El objetivo es que cada persona rinda y crezca, y que la empresa alcance sus objetivos estratégicos de forma sostenible y se adapte al cambio con agilidad.</p>
         <p class="def">Por eso partimos de la neurociencia. No hay bienestar organizacional sin entender el sueño, la energía, el estrés, el foco y las emociones de cada persona.</p>
       </div>
     </div>
 
-    <div class="casa" aria-label="Modelo EvoHuman de corporate wellness: siete pilares sobre un cimiento de políticas con sentido humano y una base biológica">
+    <div class="casa" aria-label="Modelo EvoHuman de organizational wellness: siete pilares sobre un cimiento de políticas con sentido humano y una base biológica">
       <div class="techos"><div class="techo">Sostenibilidad de los resultados<small>La estrategia se cumple sin quemar a quienes la ejecutan</small></div><div class="techo">Agilidad para el cambio<small>Un entorno que no amenaza deja que la gente cambie más rápido</small></div></div>
       <ul class="pilares">
         <li><strong>Liderazgo</strong><span>Jefes que modelan el cuidado y crean seguridad psicológica.</span></li>
@@ -345,7 +347,7 @@ footer a:hover{color:var(--arena)}
     <div class="ahora">
       <div>
         <p class="sub">Por qué ahora</p>
-        <h3>La IA va a cambiar tu empresa. El corporate wellness decide si tu gente cambia con ella o contra ella.</h3>
+        <h3>La IA va a cambiar tu empresa. El organizational wellness decide si tu gente cambia con ella o contra ella.</h3>
       </div>
       <div>
         <p>Implementar IA es el momento de empezar. Cuando una persona siente su puesto amenazado, su cerebro entra en modo de defensa: se cierra, resiste y deja de aprender. En un entorno que no amenaza, el mismo cambio se vive como oportunidad y avanza más rápido.</p>
@@ -432,7 +434,7 @@ footer a:hover{color:var(--arena)}
   <div class="dentro rejilla">
     <div>
       <p class="sub">Para empresas</p>
-      <h2>Corporate wellness que se mide en el desempeño de tus líderes.</h2>
+      <h2>Organizational wellness que se mide en el desempeño de tus líderes.</h2>
       <p class="lead">Las empresas dejaron de comprar bienestar que no muestra retorno. Proponemos otra cosa: medir al equipo directivo, entrenarlo en lo que produce sus decisiones y volver a medir.</p>
       <div class="dato">
         <p>El gasto mundial en bienestar laboral creció 1,3 % al año entre 2019 y 2025, mientras el sector del bienestar en conjunto creció 8,9 % solo en 2025.</p>
@@ -440,7 +442,7 @@ footer a:hover{color:var(--arena)}
       </div>
     </div>
     <ul class="ofrece">
-      <li><strong>Índice EvoHuman de Corporate Wellness</strong><span>Diagnóstico de los siete pilares con tres fuentes: lo que la gente percibe, lo que la empresa hace y lo que muestran los datos. Cada pilar recibe un nivel del 1 al 5.</span><em class="borrador">Borrador: en diseño, nombre por confirmar</em></li>
+      <li><strong>Índice EvoHuman de Organizational Wellness</strong><span>Diagnóstico de los siete pilares con tres fuentes: lo que la gente percibe, lo que la empresa hace y lo que muestran los datos. Cada pilar recibe un nivel del 1 al 5.</span><em class="borrador">Borrador: en diseño, nombre por confirmar</em></li>
       <li><strong>Adopción de IA desde el liderazgo</strong><span>Acompañamos a los líderes para que la IA libere tiempo de valor y no se viva como amenaza.</span></li>
       <li><strong>Diagnóstico del equipo directivo</strong><span>Línea base de cada persona y un informe para la empresa con promedios del grupo, nunca datos individuales.</span></li>
       <li><strong>Programa de 90 días</strong><span>El método EvoHuman aplicado a un equipo, con un experimento por quincena ligado a sus prioridades reales.</span></li>
@@ -514,7 +516,7 @@ footer a:hover{color:var(--arena)}
         <select id="f-interes" name="interes">
           <option>EvoHuman 90</option>
           <option>Rewire</option>
-          <option>Corporate wellness para mi empresa</option>
+          <option>Organizational wellness para mi empresa</option>
           <option>Una conferencia</option>
         </select></div>
       <div class="campo ancho"><label for="f-msj">¿Qué te gustaría cambiar?</label><textarea id="f-msj" name="mensaje" maxlength="2000"></textarea></div>
@@ -532,10 +534,10 @@ footer a:hover{color:var(--arena)}
   <div class="dentro rejilla">
     <div>
       <a class="marca" href="#inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g fill="#B9C2A6"><circle cx="13" cy="33" r="5.5"/><rect x="7.5" y="42" width="11" height="14" rx="5.5"/></g><g fill="#EFE6D8"><circle cx="32" cy="24" r="6"/><rect x="26" y="34" width="12" height="22" rx="6"/></g><g fill="#A4643C"><circle cx="51" cy="12" r="6.5"/><rect x="44.5" y="23" width="13" height="33" rx="6.5"/></g></svg>EvoHuman</a>
-      <p>Corporate wellness que empieza por las personas, con medición real, para toda Latinoamérica.</p>
+      <p>Organizational wellness que empieza por las personas, con medición real, para toda Latinoamérica.</p>
     </div>
     <nav aria-label="Pie de página">
-      <a href="#corporate-wellness">Corporate wellness</a><a href="#metodo">Método</a><a href="#medicion">Medición</a><a href="#programas">Programas</a><a href="#empresas">Empresas</a><a href="#fundador">Rolando Vargas</a><a href="#aplicar">Aplicar</a>
+      <a href="#organizational-wellness">Organizational wellness</a><a href="#metodo">Método</a><a href="#medicion">Medición</a><a href="#programas">Programas</a><a href="#empresas">Empresas</a><a href="#fundador">Rolando Vargas</a><a href="#aplicar">Aplicar</a>
     </nav>
   </div>
   <div class="dentro legal">
