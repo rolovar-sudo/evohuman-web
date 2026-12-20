@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EvoHuman · Rolando Vargas</title>
-<meta name="claude:search" content="Sitio web de EvoHuman, una comunidad de desarrollo de líderes y bienestar corporativo para Latinoamérica que trabaja el cerebro y el cuerpo que toman las decisiones. Presenta su definición de corporate wellness con seis pilares sobre una base biológica, el método, la medición con HRV, cuestionarios y EEG, los programas, la oferta para empresas, al fundador y un formulario de solicitud. Diseño cálido en tonos de tierra, arena y arcilla, con espacios para fotografía real.">
+<meta name="claude:search" content="Sitio web de EvoHuman, una comunidad de desarrollo de líderes y bienestar corporativo para Latinoamérica que trabaja el cerebro y el cuerpo que toman las decisiones. Presenta su definición de corporate wellness con siete pilares sobre una base biológica, el método, la medición con HRV, cuestionarios y EEG, los programas, la oferta para empresas, al fundador y un formulario de solicitud. Diseño cálido en tonos de tierra, arena y arcilla, con espacios para fotografía real.">
 <meta name="description" content="EvoHuman trabaja con líderes y empresas de Latinoamérica en lo que ningún programa de liderazgo entrena: el cerebro y el cuerpo que toman las decisiones. Bienestar corporativo medible, cohortes pequeñas y encuentros presenciales en Latinoamérica.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EvoHuman · Rendir más sin entregar tu salud a cambio">
@@ -103,7 +103,7 @@ header{position:sticky;top:0;z-index:20;background:var(--arena);border-bottom:1p
 .techo{background:var(--tinta);color:var(--arena);font:400 26px/1.2 var(--serif)}
 .techo small,.base small{display:block;font:400 14px/1.4 var(--sans);margin-top:4px}
 .techo small{color:#CFC4B2}
-.pilares{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid var(--linea)}
+.pilares{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--linea)}
 .pilares li{border-right:1px solid var(--linea);padding:22px 16px 26px;background:var(--papel)}
 .pilares strong{display:block;font:500 22px/1.15 var(--serif);min-height:2.4em}
 .pilares span{display:block;font-size:15px;color:var(--gris);margin-top:8px}
@@ -219,7 +219,7 @@ footer a:hover{color:var(--arena)}
   .tesis .rejilla,.origen .rejilla,.metodo .cabeza,.medicion .rejilla,.empresas .rejilla,.fundador .rejilla,.unete .rejilla{grid-template-columns:minmax(0,1fr)}
   .progs li{grid-template-columns:minmax(0,1fr);gap:8px}
   .cw .cabeza,.ahora{grid-template-columns:minmax(0,1fr)}
-  .pilares{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pilares{grid-template-columns:repeat(4,minmax(0,1fr))}
   .camino{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .cimiento{grid-template-columns:minmax(0,1fr)}
   .progs .estado{text-align:left}
@@ -228,6 +228,8 @@ footer a:hover{color:var(--arena)}
 @media (max-width:640px){
   .nivel,.dims,.no,.trayectoria,form,.camino{grid-template-columns:minmax(0,1fr)}
   .pilares{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilares li:last-child{grid-column:1/-1}
+  .pilares li:last-child strong{min-height:0}
   .techos,.cimiento{grid-template-columns:minmax(0,1fr)}
   .inst td:first-child{white-space:normal}
   .datos li,.linea li{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -317,7 +319,7 @@ footer a:hover{color:var(--arena)}
       </div>
     </div>
 
-    <div class="casa" aria-label="Modelo EvoHuman de corporate wellness: seis pilares sobre un cimiento de políticas con sentido humano y una base biológica">
+    <div class="casa" aria-label="Modelo EvoHuman de corporate wellness: siete pilares sobre un cimiento de políticas con sentido humano y una base biológica">
       <div class="techos"><div class="techo">Sostenibilidad de los resultados<small>La estrategia se cumple sin quemar a quienes la ejecutan</small></div><div class="techo">Agilidad para el cambio<small>Un entorno que no amenaza deja que la gente cambie más rápido</small></div></div>
       <ul class="pilares">
         <li><strong>Liderazgo</strong><span>Jefes que modelan el cuidado y crean seguridad psicológica.</span></li>
@@ -325,18 +327,19 @@ footer a:hover{color:var(--arena)}
         <li><strong>Conexión humana</strong><span>Pertenencia, relaciones de calidad y comunidad.</span></li>
         <li><strong>Diseño del trabajo</strong><span>Carga sostenible, tiempo para pensar y reuniones con sentido.</span></li>
         <li><strong>Entorno e infraestructura</strong><span>Espacios físicos y digitales pensados para el cerebro.</span></li>
+        <li><strong>Cambio con sentido humano</strong><span>Cada cambio se diseña y se lidera pensando en cómo lo vive quien lo atraviesa: certeza, autonomía, estatus, relación y justicia.</span></li>
         <li><strong>Integración humano-IA</strong><span>La organización acelera y las personas se vuelven nativas en IA, sin vivirla como amenaza.</span></li>
       </ul>
       <div class="cimiento"><strong>Políticas y cumplimiento con sentido humano</strong><span><b>Cumplir:</b> ley laboral, seguridad y salud, normas psicosociales de cada país y políticas internas.</span><span><b>Redefinir:</b> rediseñar las políticas que no tienen sentido para un ser humano, dentro de la ley y junto con recursos humanos y legal.</span></div>
       <div class="base">Base biológica<small>Sueño, energía, estrés, foco y emoción de cada persona</small></div>
     </div>
-    <p class="fuente">La base se inspira en el Healthy Mind Platter de Daniel Siegel y David Rock, que describe siete necesidades diarias del cerebro. EvoHuman lo lleva de la persona a la organización.</p>
+    <p class="fuente">La base se inspira en el Healthy Mind Platter de Daniel Siegel y David Rock, que describe siete necesidades diarias del cerebro. EvoHuman lo lleva de la persona a la organización. Las cinco claves del pilar de cambio vienen del modelo SCARF de David Rock (2008).</p>
 
     <ol class="camino">
       <li><strong>La persona</strong><span>Medimos y entrenamos su base biológica con wearables de HRV y sueño, cuestionarios validados y EEG.</span></li>
       <li><strong>El líder</strong><span>Vive el modelo primero en su propio cuerpo y su agenda. Un líder que lo vive lo contagia.</span></li>
       <li><strong>El equipo</strong><span>Los líderes formados cambian las reuniones, la comunicación y la confianza.</span></li>
-      <li><strong>La organización</strong><span>Diagnosticamos los seis pilares y los trabajamos con la empresa.</span></li>
+      <li><strong>La organización</strong><span>Diagnosticamos los siete pilares y los trabajamos con la empresa.</span></li>
     </ol>
 
     <div class="ahora">
@@ -437,7 +440,7 @@ footer a:hover{color:var(--arena)}
       </div>
     </div>
     <ul class="ofrece">
-      <li><strong>Índice EvoHuman de Corporate Wellness</strong><span>Diagnóstico de los seis pilares con tres fuentes: lo que la gente percibe, lo que la empresa hace y lo que muestran los datos. Cada pilar recibe un nivel del 1 al 5.</span><em class="borrador">Borrador: en diseño, nombre por confirmar</em></li>
+      <li><strong>Índice EvoHuman de Corporate Wellness</strong><span>Diagnóstico de los siete pilares con tres fuentes: lo que la gente percibe, lo que la empresa hace y lo que muestran los datos. Cada pilar recibe un nivel del 1 al 5.</span><em class="borrador">Borrador: en diseño, nombre por confirmar</em></li>
       <li><strong>Adopción de IA desde el liderazgo</strong><span>Acompañamos a los líderes para que la IA libere tiempo de valor y no se viva como amenaza.</span></li>
       <li><strong>Diagnóstico del equipo directivo</strong><span>Línea base de cada persona y un informe para la empresa con promedios del grupo, nunca datos individuales.</span></li>
       <li><strong>Programa de 90 días</strong><span>El método EvoHuman aplicado a un equipo, con un experimento por quincena ligado a sus prioridades reales.</span></li>
