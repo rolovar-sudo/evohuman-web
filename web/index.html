@@ -102,6 +102,10 @@ header{position:sticky;top:0;z-index:20;background:var(--arena);border-bottom:1p
 .pilares li{border-right:1px solid var(--linea);padding:22px 16px 26px;background:var(--papel)}
 .pilares strong{display:block;font:500 22px/1.15 var(--serif);min-height:2.4em}
 .pilares span{display:block;font-size:15px;color:var(--gris);margin-top:8px}
+.cimiento{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:12px 32px;align-items:baseline;padding:20px 24px;background:#E3D5BF;border-top:2px solid var(--arena)}
+.cimiento strong{font:500 22px/1.2 var(--serif)}
+.cimiento span{font-size:15px;color:var(--gris)}
+.cimiento b{color:var(--tinta);font-weight:600}
 .base{background:var(--arcilla);color:#fff;font:400 26px/1.2 var(--serif)}
 .base small{color:#F6E3D4}
 .camino{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);margin-top:clamp(48px,6vw,80px);counter-reset:c}
@@ -212,13 +216,14 @@ footer a:hover{color:var(--arena)}
   .cw .cabeza,.ahora{grid-template-columns:minmax(0,1fr)}
   .pilares{grid-template-columns:repeat(3,minmax(0,1fr))}
   .camino{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .cimiento{grid-template-columns:minmax(0,1fr)}
   .progs .estado{text-align:left}
   .fundador .foto{max-width:380px}
 }
 @media (max-width:640px){
   .nivel,.dims,.no,.trayectoria,form,.camino{grid-template-columns:minmax(0,1fr)}
   .pilares{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .techos{grid-template-columns:minmax(0,1fr)}
+  .techos,.cimiento{grid-template-columns:minmax(0,1fr)}
   .inst td:first-child{white-space:normal}
   .datos li,.linea li{grid-template-columns:minmax(0,1fr);gap:4px}
 }
@@ -292,7 +297,7 @@ footer a:hover{color:var(--arena)}
       </div>
     </div>
 
-    <div class="casa" aria-label="Modelo EvoHuman de corporate wellness: seis pilares sobre una base biológica">
+    <div class="casa" aria-label="Modelo EvoHuman de corporate wellness: seis pilares sobre un cimiento de políticas con sentido humano y una base biológica">
       <div class="techos"><div class="techo">Sostenibilidad de los resultados<small>La estrategia se cumple sin quemar a quienes la ejecutan</small></div><div class="techo">Agilidad para el cambio<small>Un entorno que no amenaza deja que la gente cambie más rápido</small></div></div>
       <ul class="pilares">
         <li><strong>Liderazgo</strong><span>Jefes que modelan el cuidado y crean seguridad psicológica.</span></li>
@@ -302,6 +307,7 @@ footer a:hover{color:var(--arena)}
         <li><strong>Entorno e infraestructura</strong><span>Espacios físicos y digitales pensados para el cerebro.</span></li>
         <li><strong>Integración humano-IA</strong><span>La organización acelera y las personas se vuelven nativas en IA, sin vivirla como amenaza.</span></li>
       </ul>
+      <div class="cimiento"><strong>Políticas y cumplimiento con sentido humano</strong><span><b>Cumplir:</b> ley laboral, seguridad y salud, normas psicosociales de cada país y políticas internas.</span><span><b>Redefinir:</b> rediseñar las políticas que no tienen sentido para un ser humano, dentro de la ley y junto con recursos humanos y legal.</span></div>
       <div class="base">Base biológica<small>Sueño, energía, estrés, foco y emoción de cada persona</small></div>
     </div>
     <p class="fuente">La base se inspira en el Healthy Mind Platter de Daniel Siegel y David Rock, que describe siete necesidades diarias del cerebro. EvoHuman lo lleva de la persona a la organización.</p>
