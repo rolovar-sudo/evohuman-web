@@ -113,6 +113,10 @@ dialog .redes a{color:#A8400F;font-weight:600}
 .abre{min-height:52px;padding:0 26px;border-radius:26px;background:var(--tinta);color:#fff;font-weight:500}
 .abre:hover{background:#0E3B30}
 #persona .abre{position:absolute;right:var(--pad);bottom:36px}
+a.abre{display:inline-flex;align-items:center;text-decoration:none}
+#esencia .lado a{display:block;width:fit-content;margin-top:14px;text-decoration-thickness:2px;text-underline-offset:5px}
+#persona .prueba{bottom:100px}
+#organizacion .prueba{position:absolute;right:var(--pad);bottom:36px;background:#fff;color:var(--tinta)}#organizacion .prueba:hover{background:#FF7A45}
 #equipos .abre{position:absolute;left:var(--pad);bottom:36px}
 #ahora .abre{position:absolute;right:var(--pad);bottom:36px}
 
@@ -237,6 +241,7 @@ textarea{min-height:92px;resize:vertical}
   .temas button{font-size:15.5px;min-height:min(38px,4.8vh)}
   #modelo h2{top:112px;font-size:min(13vw,8.6vh)}
   #modelo p{left:var(--pad);right:var(--pad);top:auto;bottom:74px;max-width:none;font-size:15px}
+  #persona .prueba{left:auto;right:var(--pad)}#organizacion .prueba{right:auto;left:var(--pad);bottom:54px;min-height:46px}
   #modelo .abre{right:auto;left:var(--pad);top:auto;bottom:18px;min-height:46px}
   .pilares{left:var(--pad);right:var(--pad);transform:none;bottom:auto;height:auto;top:calc(120px + min(13vw,8.6vh));display:grid;grid-template-columns:auto 1fr;grid-template-rows:none;gap:0 16px;justify-items:start;font-size:16.5px}
   .pilares h3{grid-row:var(--f)/span var(--n);grid-column:1;align-self:stretch;margin:0;padding:min(9px,1.1vh) 0 0;border:0;font-size:13px;text-align:left}
@@ -284,7 +289,7 @@ textarea{min-height:92px;resize:vertical}
 
 <main>
   <section class="escena activa" id="esencia">
-    <p class="lado">We power organizational development to achieve sustainable results through infinite organizations.</p>
+    <p class="lado">We power organizational development to achieve sustainable results through infinite organizations. <a href="diagnostico/">Does your work drain you or renew you?</a></p>
     <div class="voz" id="voz">
       <h1 class="dice">Organizational Wellness</h1>
       <h2 aria-hidden="true">Under pressure, they close up.</h2>
@@ -306,12 +311,14 @@ textarea{min-height:92px;resize:vertical}
     <p>Twelve factors drive every person. Seven come from Siegel and Rock’s <a href="https://drdansiegel.com/healthy-mind-platter/">Healthy Mind Platter</a>; we added the other five.</p>
     <div class="factores temas" id="factores"></div>
     <button class="abre" data-panel="p-maslow">Maslow’s pyramid</button>
+    <a class="abre prueba" href="diagnostico/#persona">Take your assessment</a>
   </section>
 
   <section class="escena" id="organizacion">
     <h2>Wellness is designed.</h2>
     <ol class="elementos temas" id="elementos"></ol>
     <p id="dice-elemento" aria-live="polite"></p>
+    <a class="abre prueba" href="diagnostico/#organizacion">Assess your organization</a>
   </section>
 
   <section class="escena" id="equipos">
