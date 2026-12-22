@@ -76,7 +76,9 @@
       b.disabled = true; di(B.enviando);
       let r;
       try { r = await fetch(BREVO + '?isAjax=1', { method: 'POST', body: new FormData(f) }); } catch (x) { return f.submit(); } // sin respuesta: envío normal
-      const j = await r.json().catch(() => null), bien = r.ok && j && !(j.errors && Object.keys(j.errors).length) && j.success !== false;
+      const j = await r.json().catch(() => null);
+      if (r.ok && !j) return f.submit(); // respuesta que no entendemos: envío normal, y Brevo muestra el resultado
+      const bien = r.ok && !(j.errors && Object.keys(j.errors).length) && j.success !== false;
       di(bien ? B.listo : B.error); b.disabled = false;
       if (bien) f.EMAIL.value = '';
     };
