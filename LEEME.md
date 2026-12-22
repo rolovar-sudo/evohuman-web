@@ -19,3 +19,11 @@ Sitio de EvoHuman · Organizational Wellness. Siete pantallas con una multitud e
 ## Contenido con evidencia
 
 Los factores de la persona, los elementos de la organización y todas las referencias viven en `web/contenido.js`. Ahí están también las cinco necesidades de Maslow (`NECESIDADES`) y cuál atiende cada factor (`nec`). La numeración y la lista de referencias se arman solas a partir de ahí. Antes de agregar un estudio hay que leer al menos su resumen, comprobar el DOI y escribir hasta dónde llega el hallazgo. Si cambia `contenido.js` o `mundo.js`, sube el `?v=` en `index.html`.
+
+## Versión en inglés
+
+Vive en `evohumanscience.com/en/` y se cambia con el selector ES / EN, que conserva la pantalla en la que estás.
+
+- `web/en/index.html` se genera; no se edita a mano. Después de cambiar `web/index.html` corre `node herramientas/ingles.mjs`. Si un texto nuevo no tiene traducción, el programa se detiene y dice cuál falta en `herramientas/textos-ingles.mjs`.
+- Los factores, elementos y estudios se traducen en `web/en/textos.js`, en el mismo orden que `web/contenido.js`.
+- El correo del formulario indica desde qué idioma escribieron.

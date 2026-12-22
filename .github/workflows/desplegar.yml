@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Sin cifras de resultados ni testimonios sin respaldo
         run: |
-          if grep -nE 'Generación Rewire I|\+30%|-40%' web/index.html; then echo "::error::Vuelven a aparecer cifras o testimonios sin medir."; exit 1; fi
+          if grep -nE 'Generación Rewire I|\+30%|-40%' web/index.html web/en/index.html; then echo "::error::Vuelven a aparecer cifras o testimonios sin medir."; exit 1; fi
       - name: Subir (FTPS, solo lo que cambió)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
