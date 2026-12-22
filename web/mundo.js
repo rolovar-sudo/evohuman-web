@@ -6,15 +6,6 @@
   const E = { i: 0, presion: false, sentido: -1, desde: 0, pilar: 0, giro: 0, con: false, puerta: 0, dia: 0 };
 
   /* ---------- Interfaz ---------- */
-  const PIL = [
-    ['Liderazgo', 'Jefes que cuidan primero y piden después.'],
-    ['Claridad y confianza', 'Cada persona sabe para qué sirve su trabajo.'],
-    ['Conexión humana', 'Nadie rinde bien sintiéndose solo.'],
-    ['Diseño del trabajo', 'Carga sostenible y tiempo para pensar.'],
-    ['Entorno', 'Luz, silencio y espacio para moverse.'],
-    ['Cambio con sentido humano', 'A un ritmo que la gente pueda absorber.'],
-    ['Humanos con IA', 'La máquina hace lo rutinario. El tiempo vuelve a la gente.']
-  ];
   const DIAS = [
     'Día 1. Medimos cómo llegas y empezamos por el porqué.',
     'Día 2. Movimiento, meditación, descanso y comida.',
@@ -22,21 +13,50 @@
     'Día 4. Comunicación, creatividad y tu forma de dirigir.',
     'Día 5. Volvemos a medir y te llevas un plan de 90 días.'
   ];
-  const SEN = [
-    'Tiempo de verdad para comer, también en el turno de noche.',
-    'Horarios que dejen entrenar y un día que obligue a moverse.',
-    'Noches sin mensajes. El cerebro ordena el día mientras duerme.',
-    'Una carga que se pueda sostener y jefes que bajen la tensión.',
-    'Chequeos a tiempo. Los resultados son de la persona, nunca de la empresa.'
-  ];
+  const SUENO = PERSONA.findIndex(t => t.n === 'Sueño');
+  const NE = ORGANIZACION.length;
+  const boton = t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.n; b.setAttribute('aria-pressed', false); return b; };
+  const botP = PERSONA.map(boton), botO = ORGANIZACION.map(boton);
+  ['Cuerpo', 'Mente', 'Vida'].forEach(g => {
+    const d = document.createElement('div'), h = document.createElement('h3'); h.textContent = g; d.append(h);
+    PERSONA.forEach((t, k) => { if (t.g === g) d.append(botP[k]); }); $('factores').append(d);
+  });
+  botO.forEach(b => { const li = document.createElement('li'); li.append(b); $('elementos').append(li); });
+
+  // Referencias: se numeran en el orden en que aparecen en la página
+  const cita = [...new Set(['platter', ...[...PERSONA, ...ORGANIZACION].flatMap(t => t.dice.map(d => d[0])), ...Object.keys(REF)])];
+  const sube = c => `<a class="sube" href="${REF[c][4]}" target="_blank" rel="noopener" aria-label="Referencia ${cita.indexOf(c) + 1}: ${REF[c][0]}">${cita.indexOf(c) + 1}</a>`;
+  document.querySelectorAll('cite[data-ref]').forEach(x => { x.outerHTML = sube(x.dataset.ref); });
+  $('refs').innerHTML = cita.map((c, k) => { const [au, ti, re, an, url, no] = REF[c]; return `<li><span>${k + 1}</span><span>${au} <a href="${url}" target="_blank" rel="noopener" lang="en">${ti}</a>. ${re}${an ? ', ' + an : ''}.<small>${no}</small></span></li>`; }).join('');
+
+  // Panel de un factor o de un elemento
+  const tema = (lista, k) => {
+    const n = lista.length, t = lista[k = (k + n) % n], ant = (k + n - 1) % n, sig = (k + 1) % n;
+    if (lista === PERSONA) { E.sentido = k; E.desde = performance.now(); } else { E.giro = E.pilar = k; }
+    $('tema').innerHTML = `<span class="donde">${k + 1} de ${n}${t.g ? ', ' + t.g.toLowerCase() : ''}</span>
+      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${t.hmp ? `<p>Es una de las siete actividades del Healthy Mind Platter.${sube('platter')}</p>` : ''}
+      <h4>Qué gana la organización</h4><p class="gana">${t.gana}</p>
+      <h4>Qué puede cambiar la organización</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h4>Qué dice la evidencia</h4><dl class="estudios">${t.dice.map(([c, x]) => `<div><dt>${REF[c][0]}${REF[c][3] ? ', ' + REF[c][3] : ''}${sube(c)}</dt><dd>${x}</dd></div>`).join('')}</dl>
+      <div class="paso"><button type="button" data-ir="${ant}">Anterior<br>${lista[ant].n}</button><button type="button" data-ir="${sig}">Siguiente<br>${lista[sig].n}</button></div>
+      <button type="button" class="enlace" data-panel="p-referencias">Ver todas las referencias</button>`;
+    $('tema').querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => { tema(lista, +b.dataset.ir); $('p-tema').querySelector('.cerrar').focus({ preventScroll: true }); }));
+    pinta(); if (!$('p-tema').open) $('p-tema').showModal(); $('p-tema').scrollTop = 0;
+  };
+  botP.forEach((b, k) => b.addEventListener('click', () => tema(PERSONA, k)));
+  botO.forEach((b, k) => {
+    b.addEventListener('click', () => tema(ORGANIZACION, k));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { E.giro = E.pilar = k; pinta(); } });
+    b.addEventListener('focus', () => { E.giro = E.pilar = k; pinta(); });
+  });
+  $('p-tema').addEventListener('close', () => { E.sentido = -1; pinta(); });
   const pinta = () => {
     ESC.forEach((id, k) => { $(id).classList.toggle('activa', k === E.i); });
     document.querySelectorAll('#ruta a').forEach((a, k) => k === E.i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
-    document.body.classList.toggle('claro', E.i === 2 || E.i === 5 || (E.i === 1 && E.sentido === 2));
-    [...$('sentidos').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.sentido));
-    $('dice-persona').textContent = E.sentido < 0 ? 'Con un cuerpo y un cerebro que tienen reglas propias.' : SEN[E.sentido];
+    document.body.classList.toggle('claro', E.i === 2 || E.i === 5 || (E.i === 1 && E.sentido === SUENO));
+    botP.forEach((b, k) => b.setAttribute('aria-pressed', k === E.sentido)); botO.forEach((b, k) => b.setAttribute('aria-pressed', k === E.pilar));
     [...$('dias').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.dia)); $('dice-dia').textContent = DIAS[E.dia];
-    $('pilar').textContent = PIL[E.pilar][0]; $('dice-pilar').textContent = PIL[E.pilar][1];
+    $('dice-elemento').textContent = ORGANIZACION[E.pilar].l;
     $('con').setAttribute('aria-pressed', E.con); $('contra').setAttribute('aria-pressed', !E.con);
   };
   const ve = k => {
@@ -65,14 +85,9 @@
   bp.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); presiona(true); } });
   bp.addEventListener('keyup', () => presiona(false));
 
-  $('sentidos').addEventListener('click', e => {
-    const k = [...$('sentidos').children].indexOf(e.target); if (k < 0) return;
-    E.sentido = E.sentido === k ? -1 : k; E.desde = performance.now(); pinta();
-  });
   const pasaDia = d => { E.dia = Math.max(0, Math.min(4, E.dia + d)); pinta(); };
   $('dias').addEventListener('click', e => { const k = [...$('dias').children].indexOf(e.target); if (k >= 0) { E.dia = k; pinta(); } });
-  const gira = d => { E.giro += d; E.pilar = ((E.giro % 7) + 7) % 7; pinta(); };
-  $('antes').addEventListener('click', () => gira(-1)); $('despues').addEventListener('click', () => gira(1));
+  const gira = d => { E.giro += d; E.pilar = ((E.giro % NE) + NE) % NE; pinta(); };
   $('con').addEventListener('click', () => { E.con = true; pinta(); });
   $('contra').addEventListener('click', () => { E.con = false; pinta(); });
   document.querySelectorAll('.puertas button').forEach((b, k) => { ['pointerenter', 'focus'].forEach(t => b.addEventListener(t, () => E.puerta = k + 1)); ['pointerleave', 'blur'].forEach(t => b.addEventListener(t, () => E.puerta = 0)); });
@@ -185,7 +200,12 @@
     const F = {
       vivo: (k, g) => { const p = nube(k, N, 1); return [p[0] * 9.4 + (g.r - .5) * .35, p[1] * 5.6 + .4 + (g.r2 - .5) * .35]; },
       presion: k => { const p = reja(k, 30, .29, 14); return [p[0], p[1] + .6]; },
-      persona: k => k ? giraA(20 + (k % 7), k * 2.4) : [0, 0],
+      persona: k => {
+        if (!k) return [0, 0];
+        if (E.sentido === 9 && k < 15) return giraA(1.25, k / 14 * TAU + .2);                                   // conexión: llega su gente
+        if (E.sentido === 10 && k < 29) return [((k - 1) % 7 - 3) * .62, -1.5 - Math.floor((k - 1) / 7) * .7];   // propósito: a quién le sirve
+        return giraA(20 + (k % 7), k * 2.4);
+      },
       // Liderazgo: alguien en el centro y todos alrededor, a la misma altura
       p0: k => k ? anillos(k - 1, 1.15, .5, .46) : [0, 0],
       // Claridad: todos en la misma dirección
@@ -200,6 +220,16 @@
       p5: k => { const a = Math.sqrt(k + 6) * 1.02; return giraA(.27 * a, a * 1.0 + 0); },
       // Humanos con IA: cada cubo rodeado de gente
       p6: k => { const c = k % 35, a = [(c % 7 - 3) * 1.75, (Math.floor(c / 7) - 2) * 1.35], p = giraA(.52, Math.floor(k / 35) / 12 * TAU); return [a[0] + p[0], a[1] + p[1]]; },
+      // Seguridad psicológica: herraduras abiertas hacia quien habla
+      p7: k => { const c = k % 30, q = Math.floor(k / 30), o = [(c % 6 - 2.5) * 2.05, (Math.floor(c / 6) - 2) * 1.45]; if (!q) return [o[0], o[1] + .1]; const p = giraA(.62, Math.PI * (.95 + (q - 1) / 12 * 1.1)); return [o[0] + p[0], o[1] + p[1] * .85]; },
+      // Reconocimiento y justicia: parejas a la misma distancia
+      p8: k => { const p = reja(Math.floor(k / 2), 21, .66, 10); return [p[0] + (k % 2 - .5) * .26, p[1] * .95]; },
+      // Carga y descanso: esfuerzo, pausa, esfuerzo
+      p9: k => { const b = Math.floor(k / 60), q = k % 60; return [(b - 3) * 2.05 + (q % 4 - 1.5) * .27, (Math.floor(q / 4) - 7) * .37]; },
+      // Aprendizaje: cada fila es más ancha que la anterior
+      p10: k => { const f = Math.floor((Math.sqrt(8 * k + 1) - 1) / 2), c = k - f * (f + 1) / 2; return [(f - 14) * .4, (c - f / 2) * .24]; },
+      // Políticas: un marco que sostiene
+      p11: k => { const m = k % 3, q = Math.floor(k / 3), a = 5.4 - m * .5, b = 2.5 - m * .42, L = 4 * (a + b); let u = (q + .5) / 140 * L; if (u < 2 * a) return [u - a, -b]; u -= 2 * a; if (u < 2 * b) return [a, u - b]; u -= 2 * b; if (u < 2 * a) return [a - u, b]; return [-a, b - (u - 2 * a)]; },
       // Equipos: 42 cuñas de diez, todas hacia el mismo lado
       equipos: k => { const e = Math.floor(k / 10), q = k % 10, f = q < 1 ? 0 : q < 3 ? 1 : q < 6 ? 2 : 3, c = q - f * (f + 1) / 2 - f / 2, fila = Math.floor(e / 7); return [(e % 7 - 3) * 2.15 + (fila % 2 - .5) * 1.05 + .55 - f * .36, (fila - 2.5) * 1.55 + c * .36]; },
       // Rewire: cinco círculos que se van conectando, uno por día
@@ -240,8 +270,8 @@
     addEventListener('resize', mide); mide();
 
     // Cámara por escena: distancia, altura, x del encuadre, corte vertical (dónde cae el centro)
-    const CAM = { vivo: [10.5, 3.3, 0, .27], presion: [10.5, 3.3, 0, .2], persona: [4.7, .9, .13, .2], org: [15.5, 6, 0, .215], equipos: [14, 5.2, 0, .24], ahora: [13.5, 4, 0, .24], rewire: [17, 7, 0, .16], puertas: [17, 5, 0, .22] };
-    const CAMm = { vivo: [16, 5, 0, .23], presion: [21, 7, 0, .14], persona: [7.4, 1.1, 0, .12], org: [32, 16, 0, .07], equipos: [27, 12, 0, .12], ahora: [24, 8, 0, .15], rewire: [40, 19, 0, .1], puertas: [36, 14, 0, .16] };
+    const CAM = { vivo: [10.5, 3.3, 0, .27], presion: [10.5, 3.3, 0, .2], persona: [4.7, .9, .23, .2], org: [16, 6, 0, .235], equipos: [14, 5.2, 0, .24], ahora: [13.5, 4, 0, .24], rewire: [17, 7, 0, .16], puertas: [17, 5, 0, .22] };
+    const CAMm = { vivo: [16, 5, 0, .23], presion: [21, 7, 0, .14], persona: [9.4, 1.3, 0, .04], org: [32, 15, 0, .2], equipos: [27, 12, 0, .12], ahora: [24, 8, 0, .15], rewire: [40, 19, 0, .1], puertas: [36, 14, 0, .16] };
     const est = { c: 0, p: 0, a: 0, w: 0, rot: 0, dist: 10.5, alto: 3.3, sx: 0, sy: .21, acuesta: 0 };
     const sua = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
     let T = 0, ult = performance.now(), amp = 1, primera = true;
@@ -257,16 +287,15 @@
     const salto = (x, z) => { let y = 0; for (const o of olas) { const e = T - o.t, d = Math.hypot(x - o.x, z - o.z) - e * 5.2; if (d < 0 && d > -1.5) y += Math.sin(-d / 1.5 * Math.PI) * o.f * Math.exp(-e * .75); } return y; };
 
     const m4 = new THREE.Matrix4(), q1 = new THREE.Quaternion(), eu = new THREE.Euler(), P = V(0, 0, 0), S = V(1, 1, 1), K = C('#fff');
-    let antes = false, pilAntes = 0;
+    let antes = false;
 
     const cuadro = ahora => {
       requestAnimationFrame(cuadro);
       if (document.hidden) { ult = ahora; return; }
       const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; if (!quieto) T += dt;
       const ya = quieto || primera, ap = l => ya ? 1 : 1 - Math.exp(-dt * l), va = (k, m, l) => est[k] += (m - est[k]) * ap(l);
-      const i = E.i, movil = W / Ht < .8, noche = i === 1 && E.sentido === 2, seg = (ahora - E.desde) / 1000;
+      const i = E.i, movil = W / Ht < .8, noche = i === 1 && E.sentido === SUENO, forma = ORGANIZACION[E.pilar].f, lee = !!document.querySelector('dialog.tema[open]'), seg = (ahora - E.desde) / 1000;
       if (antes && !E.presion && i === 0 && !quieto) ola(0, .5, .6); antes = E.presion;
-      if (i === 2 && pilAntes !== E.pilar) pilAntes = E.pilar;
       va('c', E.presion ? 1 : 0, 6); va('p', i === 1 ? 1 : 0, 3); va('a', i === 4 ? 1 : 0, 3); va('w', i === 4 && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4);
       amp += ((i === 0 && !E.presion ? 1 : i === 4 && E.con ? .7 : i === 6 ? .4 : 0) - amp) * ap(4);
 
@@ -275,19 +304,19 @@
       esc.background.copy(pal[0]); esc.fog.color.copy(pal[0]); suelo.material.color.copy(pal[1]); document.body.style.backgroundColor = '#' + pal[0].getHexString();
 
       const nom = i === 0 ? (E.presion ? 'presion' : 'vivo') : i === 1 ? 'persona' : i === 2 ? 'org' : i === 3 ? 'equipos' : i === 4 ? 'ahora' : i === 5 ? 'rewire' : 'puertas';
-      const L = i === 5 && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
-      va('dist', L[0], 2.6); va('alto', L[1], 2.6); va('sx', L[2], 2.6); va('sy', L[3], 2.6);
+      const bajo = movil && Ht < 700, L = bajo && i === 1 ? [12, 1.6, 0, .07] : bajo && i === 6 ? [36, 14, 0, .23] : i === 5 && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
+      va('dist', lee && movil ? (i === 1 ? 17 : 44) : L[0], 2.6); va('alto', L[1], 2.6); va('sx', lee && W > 760 ? -Math.min(.31, 290 / W) : L[2], 2.6); va('sy', lee ? (movil ? (W > 760 ? .06 : -.27) : i === 1 ? .16 : .06) : L[3], 2.6);
       esc.fog.near = est.dist * 1.02; esc.fog.far = est.dist + 12;
       cam.position.set(0, est.alto, est.dist); cam.lookAt(0, .3, 0); cam.setViewOffset(W, Ht, -est.sx * W, -est.sy * Ht, W, Ht); cam.updateMatrixWorld();
       if (!arr) { extra += inercia; inercia *= .93; extra *= Math.exp(-dt * 1.6); }
-      va('rot', i === 2 && E.pilar === 5 ? est.rot + dt * 1.2 : 0, 2.6); mundo.rotation.y = est.rot + extra * (i === 1 ? .15 : .6); mundo.updateMatrixWorld();
+      va('rot', i === 2 && forma === 'p5' ? est.rot + dt * 1.2 : 0, 2.6); mundo.rotation.y = est.rot + extra * (i === 1 ? .15 : .6); mundo.updateMatrixWorld();
       apunta();
 
       // Suelo
       const a = suelo.geometry.attributes.position; for (let k = 0; k < a.count; k++) a.setY(k, alt(a.getX(k), a.getZ(k)) * Math.max(0, 1 - Math.hypot(a.getX(k), a.getZ(k)) / 22)); a.needsUpdate = true; suelo.geometry.computeVertexNormals();
 
       // Gente
-      const f = i === 0 ? F[nom] : i === 1 ? F.persona : i === 2 ? F['p' + E.pilar] : i === 3 ? F.equipos : i === 4 ? (E.con ? F.con : F.contra) : i === 5 ? F.rewire : F.puertas;
+      const f = i === 0 ? F[nom] : i === 1 ? F.persona : i === 2 ? F[forma] : i === 3 ? F.equipos : i === 4 ? (E.con ? F.con : F.contra) : i === 5 ? F.rewire : F.puertas;
       G.forEach((g, k) => {
         const o = f(k, g), dx = o[0] - g.x, dz = o[1] - g.z, l = E.presion ? 7 : 1.7 + g.r * 2, x0 = g.x, z0 = g.z;
         g.x += dx * ap(l); g.z += dz * ap(l);
@@ -302,22 +331,28 @@
         if (k === 0 && i === 1) {
           s += (1.7 - s) * est.p;
           if (!quieto) {
-            if (E.sentido === 0) { ancho = 1 + .12 * Math.sin(Math.min(seg, 1) * Math.PI); s *= 1 + .1 * sua(0, .8, seg); }
-            if (E.sentido === 1) { const b = Math.abs(Math.sin(seg * 5)); y += b * .22; ancho = 1.08 - b * .1; }
-            if (E.sentido === 3) { x += Math.sin(seg * 46) * .02 * Math.max(0, 1 - seg / 1.8); s *= 1 - .2 * Math.max(0, 1 - seg / 2.2); }
-            if (E.sentido === 4) s *= 1 + Math.pow(Math.max(0, Math.sin(seg * 6.2)), 6) * .07;
+            const que = E.sentido < 0 ? '' : PERSONA[E.sentido].n;
+            if (que === 'Alimentación') { ancho = 1 + .12 * Math.sin(Math.min(seg, 1) * Math.PI); s *= 1 + .1 * sua(0, .8, seg); }
+            if (que === 'Movimiento') { const b = Math.abs(Math.sin(seg * 5)); y += b * .22; ancho = 1.08 - b * .1; }
+            if (que === 'Prevención') s *= 1 + Math.pow(Math.max(0, Math.sin(seg * 6.2)), 6) * .07;
+            if (que === 'Concentración') { rz = 0; s *= 1 + .06 * sua(0, 1.4, seg); }
+            if (que === 'Juego') { const b = Math.abs(Math.sin(seg * 3)); y += b * .16; x += Math.sin(seg * 3) * .3; rz = -Math.sin(seg * 3) * .3; }
+            if (que === 'Descanso') rz = -.2 * sua(0, 1.6, seg) + Math.sin(seg * .9) * .04;
+            if (que === 'Tiempo interior') { rz = 0; const b = Math.sin(seg * 1.1); ancho = 1 + b * .05; s *= 1 + b * .02; }
+            if (que === 'Estrés') { x += Math.sin(seg * 46) * .02 * Math.max(0, 1 - seg / 1.8); s *= 1 - .2 * Math.max(0, 1 - seg / 2.2); }
+            if (que === 'Finanzas') { const b = 1 - sua(.8, 2.6, seg); s *= 1 - .22 * b; ancho = 1 + .16 * b; }
           }
           if (est.acuesta > .001) { rz = rz * (1 - est.acuesta) - Math.PI / 2 * est.acuesta; y += .17 * est.acuesta; x -= .55 * est.acuesta; }
         }
         g.s += (s - g.s) * ap(14);
         P.set(x, y, g.z); q1.setFromEuler(eu.set(0, 0, rz)); S.set(g.s * ancho, g.s, g.s * ancho); m4.compose(P, q1, S); cuerpo.setMatrixAt(k, m4); cabeza.setMatrixAt(k, m4);
-        const blanco = i === 1 ? (k === 0 ? 1 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (E.pilar === 0 ? k === 0 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
+        const blanco = i === 1 ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
         K.copy(pal[2]).lerp(pal[3], blanco); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
       });
       [cuerpo, cabeza].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });
 
       // Cubos
-      const fc = i === 4 ? (E.con ? FC.con : FC.contra) : i === 2 && E.pilar === 6 ? FC.p6 : null; let hay = false;
+      const fc = i === 4 ? (E.con ? FC.con : FC.contra) : i === 2 && forma === 'p6' ? FC.p6 : null; let hay = false;
       Q.forEach((c, k) => {
         const o = fc && fc(k), l = 2 + c.f * 2.4, on = !!o;
         if (o) { if (c.s < .02) { c.x = o[0]; c.z = o[2]; c.y = 5 + c.f * 2; } const d = Math.hypot(o[0] - c.x, o[2] - c.z); c.x += (o[0] - c.x) * ap(l); c.z += (o[2] - c.z) * ap(l); c.y += (o[1] + Math.min(1.1, d * .5) - c.y) * ap(l + 1); }
