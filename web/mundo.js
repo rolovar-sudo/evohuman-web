@@ -4,7 +4,7 @@
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ESC = ['esencia', 'modelo', 'persona', 'organizacion', 'equipos', 'ahora', 'rewire', 'participa'];
   const I = Object.fromEntries(ESC.map((id, k) => [id, k]));
-  const E = { i: 0, presion: false, sentido: -1, nec: -1, desde: 0, elem: 0, giro: 0, pilar: 0, con: false, puerta: 0, dia: 0 };
+  const E = { i: 0, presion: false, sentido: -1, nec: -1, desde: 0, elem: 0, giro: 0, pilar: 0, pieza: -1, motor: 0, con: false, puerta: 0, dia: 0 };
 
   /* ---------- Interfaz ---------- */
   const SUENO = PERSONA.findIndex(t => t.id === 'Sueño');
@@ -17,7 +17,11 @@
   });
   botO.forEach(b => { const li = document.createElement('li'); li.append(b); $('elementos').append(li); });
 
-  botM.forEach(b => $('pilares').append(b));
+  // Los pilares van bajo su grupo: dirigir, trabajar, evolucionar
+  TXT.grupoPilar.forEach((g, j) => {
+    const h = document.createElement('h3'), suyos = botM.filter((b, k) => PILARES[k].g === j); h.textContent = g;
+    h.style.setProperty('--n', suyos.length); h.style.setProperty('--f', botM.indexOf(suyos[0]) + 1); $('pilares').append(h, ...suyos);
+  });
 
   // Referencias: se numeran en el orden en que aparecen en la página
   const cita = [...new Set(['platter', 'maslow', 'tay', ...[...PERSONA, ...ORGANIZACION].flatMap(t => t.dice.map(d => d[0])), ...Object.keys(REF)])];
@@ -25,13 +29,16 @@
   document.querySelectorAll('cite[data-ref]').forEach(x => { x.outerHTML = sube(x.dataset.ref); });
   $('refs').innerHTML = cita.map((c, k) => { const [au, ti, re, an, url, no] = REF[c]; return `<li><span>${k + 1}</span><span>${au} <a href="${url}" target="_blank" rel="noopener" lang="en">${ti}</a>. ${re}${an ? ', ' + an : ''}.<small>${no}</small></span></li>`; }).join('');
 
+  const citas = h => h.replace(/\{(\w+)\}/g, (_, c) => sube(c));
+
   // Panel de un factor o de un elemento
   const tema = (lista, k) => {
+    E.pieza = -1; E.motor = 0;
     const n = lista.length, t = lista[k = (k + n) % n], ant = (k + n - 1) % n, sig = (k + 1) % n;
     if (lista === PERSONA) { E.sentido = k; E.desde = performance.now(); } else { E.giro = E.elem = k; }
     const deP = lista === ORGANIZACION ? PILARES.findIndex(p => p.org.includes(t.f)) : -1;
     $('tema').innerHTML = `<span class="donde">${k + 1} ${TXT.de} ${n}${t.g ? ', ' + TXT.grupos[t.g].toLowerCase() : ''}</span>
-      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${lista === ORGANIZACION ? `<button type="button" class="enlace" ${deP < 0 ? 'data-panel="p-modelo"' : `data-pilar="${deP}"`}>${deP < 0 ? TXT.cimiento : `${TXT.pilar}: ${PILARES[deP].n}`}</button>` : ''}${t.hmp ? `<p>${TXT.platter}${sube('platter')}</p>` : ''}
+      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${lista === ORGANIZACION ? `<button type="button" class="enlace" ${deP < 0 ? `data-pieza="${MODELO.findIndex(m => m.id === 'cimiento')}"` : `data-pilar="${deP}"`}>${deP < 0 ? TXT.cimiento : `${TXT.pilar}: ${PILARES[deP].n}`}</button>` : ''}${t.hmp ? `<p>${TXT.platter}${sube('platter')}</p>` : ''}
       ${t.atiende ? `<h4>${TXT.necesidad}</h4><p>${NECESIDADES[t.nec].n}. ${t.atiende}${sube('maslow')}</p><button type="button" class="enlace" data-panel="p-maslow">${TXT.verNecesidades}</button>` : ''}
       <h4>${TXT.gana}</h4><p class="gana">${t.gana}</p>
       <h4>${TXT.cambia}</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>
@@ -43,23 +50,59 @@
   };
   // Panel de un pilar: une los factores de la persona con los elementos de la organización
   const pilar = k => {
-    const n = PILARES.length, t = PILARES[k = (k + n) % n], ant = (k + n - 1) % n, sig = (k + 1) % n; E.pilar = k;
-    $('tema').innerHTML = `<span class="donde">${k + 1} ${TXT.de} ${n}</span>
+    const n = PILARES.length, t = PILARES[k = (k + n) % n], ant = (k + n - 1) % n, sig = (k + 1) % n; E.pilar = k; E.pieza = -1; E.motor = 0;
+    $('tema').innerHTML = `<span class="donde">${TXT.grupoPilar[t.g]}, ${k + 1} ${TXT.de} ${n}</span>
       <h3 id="t7">${t.n}</h3><p>${t.que}</p>
-      <h4>${TXT.ejemplo}</h4><p class="gana">${t.ejemplo}</p>
+      <h4>${TXT.pregunta}</h4><p class="gana">${t.pregunta}</p>
+      <h4>${TXT.disena}</h4><p>${t.disena}</p>
+      <h4>${TXT.ejemplo}</h4><p>${t.ejemplo}</p>
+      <h4>${TXT.falla}</h4><p>${t.falla}</p>
+      <h4>${TXT.motor}</h4><dl class="estudios">${t.motor.map((x, j) => `<div><dt>${TXT.variables[j]}</dt><dd>${x}</dd></div>`).join('')}</dl>
+      <h4>${TXT.evidencia}</h4><dl class="estudios">${t.dice.map(([c, x]) => `<div><dt>${REF[c][0]}${REF[c][3] ? ', ' + REF[c][3] : ''}${sube(c)}</dt><dd>${x}</dd></div>`).join('')}</dl>
       <h4>${TXT.elementos}</h4><div class="lazos">${t.org.map(f => { const j = ORGANIZACION.findIndex(o => o.f === f); return `<button type="button" data-elemento="${j}">${ORGANIZACION[j].n}</button>`; }).join('')}</div>
       <h4>${TXT.cerebro}</h4><p>${TXT.delPlatter}${sube('platter')}</p><div class="lazos">${t.nec.map(id => { const j = PERSONA.findIndex(o => o.id === id); return `<button type="button" data-factor="${j}">${PERSONA[j].n}</button>`; }).join('')}</div>
       <div class="paso"><button type="button" data-pilar="${ant}">${TXT.anterior}<br>${PILARES[ant].n}</button><button type="button" data-pilar="${sig}">${TXT.siguiente}<br>${PILARES[sig].n}</button></div>
-      <button type="button" class="enlace" data-panel="p-modelo">${TXT.verModelo}</button>`;
+      <button type="button" class="enlace" data-pieza="0">${TXT.verModelo}</button>`;
     pinta(); if (!$('p-tema').open) $('p-tema').showModal(); $('p-tema').scrollTop = 0; $('p-tema').querySelector('.cerrar').focus({ preventScroll: true });
   };
+  // El modelo a fondo: cada pieza se lee en el panel y se enciende en la figura de gente
+  const lazo = (dato, j, n) => `<button type="button" data-${dato}="${j}">${n}</button>`;
+  const HUECOS = {
+    piezas: () => `<ol class="indice">${MODELO.map((m, j) => j ? `<li><button type="button" data-pieza="${j}">${m.n}<small>${m.l}</small></button></li>` : '').join('')}</ol>`,
+    ciclos: () => `<div class="ciclos" id="ciclos"><div><button type="button" data-ciclo="0">${TXT.desgaste}</button><button type="button" data-ciclo="1">${TXT.renovacion}</button></div><ol aria-live="polite"></ol></div>`,
+    pilares: () => TXT.grupoPilar.map((g, i) => `<h4>${g}</h4><div class="lazos">${PILARES.map((p, j) => p.g === i ? lazo('pilar', j, p.n) : '').join('')}</div>`).join(''),
+    politicas: () => { const j = ORGANIZACION.findIndex(o => o.f === 'p11'); return `<div class="lazos">${lazo('elemento', j, ORGANIZACION[j].n)}</div>`; },
+    factores: () => ['Cuerpo', 'Mente', 'Vida'].map(g => `<h4>${TXT.grupos[g]}</h4><div class="lazos">${PERSONA.map((p, j) => p.g === g ? lazo('factor', j, p.n) : '').join('')}</div>`).join('')
+  };
+  let reloj = 0;
+  const ciclo = c => {
+    clearInterval(reloj); E.motor = c ? 1 : -1; E.desde = performance.now();
+    const caja = $('ciclos'), ol = caja.querySelector('ol'); caja.classList.toggle('gasta', !c);
+    caja.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === c));
+    ol.innerHTML = CICLOS[c].map(x => `<li>${x}</li>`).join('');
+    let p = 0; const marca = () => [...ol.children].forEach((li, j) => li.classList.toggle('ya', j <= p)); if (quieto) p = 3; marca();
+    if (!quieto) reloj = setInterval(() => { if (++p > 3) clearInterval(reloj); else marca(); }, 1500);
+  };
+  const pieza = k => {
+    const n = MODELO.length, t = MODELO[k = (k + n) % n]; clearInterval(reloj);
+    ve(I[t.ve]); E.sentido = -1; E.pieza = k; E.motor = 0; E.desde = performance.now();
+    const paso = j => `<button type="button" data-pieza="${j}">${j < k ? TXT.anterior : TXT.siguiente}<br>${MODELO[j].n}</button>`;
+    $('tema').innerHTML = `<span class="donde">${k ? `${TXT.modelo}, ${k} ${TXT.de} ${n - 1}` : TXT.modelo}</span><h3 id="t7">${t.n}</h3>${citas(t.h).replace(/\[(\w+)\]/g, (_, h) => HUECOS[h]())}
+      ${k ? `<div class="paso">${paso(k - 1)}${k < n - 1 ? paso(k + 1) : ''}</div>${k > 1 ? `<button type="button" class="enlace" data-pieza="0">${TXT.completo}</button><br>` : ''}` : ''}
+      <button type="button" class="enlace" data-panel="p-referencias">${TXT.verReferencias}</button>`;
+    if (t.id === 'motor') ciclo(0);
+    pinta(); if (!$('p-tema').open) $('p-tema').showModal(); $('p-tema').scrollTop = 0; $('p-tema').querySelector('.cerrar').focus({ preventScroll: true });
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pieza],[data-ciclo]'); if (!b) return;
+    if (b.dataset.ciclo) ciclo(+b.dataset.ciclo); else { abierto()?.id !== 'p-tema' && abierto()?.close(); pieza(+b.dataset.pieza); }
+  });
   // Los lazos entre pilares, elementos y factores llevan también a su pantalla
   $('tema').addEventListener('click', e => {
     const b = e.target.closest('[data-pilar],[data-elemento],[data-factor]'); if (!b) return;
     const d = b.dataset;
     if (d.pilar) { ve(I.modelo); pilar(+d.pilar); } else if (d.elemento) { ve(I.organizacion); tema(ORGANIZACION, +d.elemento); } else { ve(I.persona); tema(PERSONA, +d.factor); }
   });
-  PILARES.forEach((t, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.n; b.addEventListener('click', () => { $('p-modelo').close(); ve(I.modelo); pilar(k); }); $('lista-pilares').append(b); });
   botM.forEach((b, k) => {
     b.addEventListener('click', () => pilar(k));
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { E.pilar = k; pinta(); } });
@@ -84,7 +127,7 @@
     if (matchMedia('(hover:hover)').matches) return;
     const tope = e.target.getBoundingClientRect().top + 150; E.nec = [...$('niveles').children].findIndex(li => { const c = li.getBoundingClientRect(); return c.top <= tope && c.bottom > tope; });
   }, { passive: true });
-  $('p-tema').addEventListener('close', () => { E.sentido = -1; pinta(); });
+  $('p-tema').addEventListener('close', () => { clearInterval(reloj); E.sentido = E.pieza = -1; E.motor = 0; pinta(); });
   const pinta = () => {
     ESC.forEach((id, k) => { $(id).classList.toggle('activa', k === E.i); });
     document.querySelectorAll('#ruta a').forEach((a, k) => k === E.i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
@@ -327,18 +370,34 @@
     for (const k in PAL) PAL[k] = PAL[k].map(C);
     const pal = PAL.vivo.map(c => c.clone());
 
-    let W = 0, Ht = 0, lejosM = 16, huecoM = 0;
+    let W = 0, Ht = 0, lejosM = 16, huecoM = 0, pieM = 128;
     const mide = () => { W = innerWidth; Ht = innerHeight; ren.setPixelRatio(Math.min(devicePixelRatio || 1, W < 760 ? 2 : 1.75)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; pasoDia = cam.aspect < .8 ? 1.75 : cam.aspect < 1.4 ? 2.1 : 2.75; zigzag = cam.aspect < 1.4 ? 1.5 : .9; lejos = cam.aspect < .8 ? 2.9 : Math.min(6.4, 2.7 * cam.aspect);
       // Los nombres de los pilares caen justo debajo de su columna
-      const m = Math.max(20, Math.min(56, W * .034)); lejosM = Math.max(7 * PASO * Ht / (.4987 * (W - 2 * m)), W > 760 ? 16.4 : 0); $('pilares').style.setProperty('--paso', PASO * Ht / (.4987 * lejosM) + 'px');
+      pieM = Ht - $('pilares').getBoundingClientRect().top + 7;
+      const m = Math.max(20, Math.min(56, W * .034)), libre = Math.max(120, Ht - pieM - $('modelo').querySelector('h2').getBoundingClientRect().bottom - 10); // que el techo no toque el título
+      lejosM = Math.max(W > 760 ? 4.05 * Ht / (.4987 * libre) : 0, 7 * PASO * Ht / (.4987 * (W - 2 * m)), W > 760 ? 16.4 : 0); $('pilares').style.setProperty('--paso', PASO * Ht / (.4987 * lejosM) + 'px');
       huecoM = ($('pilares').getBoundingClientRect().bottom + $('dice-pilar').getBoundingClientRect().top) / 2; }; // en el celular, el modelo va entre la lista y la frase
     addEventListener('resize', mide); mide();
 
     // Cámara por escena: distancia, altura, x del encuadre, corte vertical (dónde cae el centro)
     const CAM = { vivo: [10.5, 3.3, 0, .27], presion: [10.5, 3.3, 0, .2], persona: [4.7, .9, .23, .2], org: [16, 6, 0, .235], equipos: [14, 5.2, 0, .24], ahora: [13.5, 4, 0, .24], rewire: [17, 7, 0, .16], puertas: [17, 5, 0, .22] };
     const CAMm = { vivo: [16, 5, 0, .23], presion: [21, 7, 0, .14], persona: [9.4, 1.3, 0, .04], org: [32, 15, 0, .2], equipos: [27, 12, 0, .12], ahora: [24, 8, 0, .15], rewire: [40, 19, 0, .1], puertas: [36, 14, 0, .16] };
-    const est = { c: 0, p: 0, a: 0, w: 0, rot: 0, dist: 10.5, alto: 3.3, sx: 0, sy: .21, acuesta: 0 };
+    const est = { c: 0, p: 0, a: 0, w: 0, rot: 0, dist: 10.5, alto: 3.3, sx: 0, sy: .21, acuesta: 0, m: 0 };
     const sua = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+    // El modelo a fondo: cuánto se enciende cada persona de la figura según la pieza que se lee
+    const PERFIL = [3, 4, 1, 2, 3, 2, 1], GRIS = C('#8D9591');
+    const luzM = (k, g) => {
+      const col = k >= 150 && k < 318, c = (k - 150) % 7, piso = Math.floor((k - 150) / 42);
+      if (E.pieza < 0) return col && c === E.pilar ? 1 : 0;
+      const l = MODELO[E.pieza].luz;
+      if (l === 'techo') return k >= 318 ? 1 : 0;
+      if (l === 'cimiento') return k < 150 ? 1 : 0;
+      if (l === 'columnas') return col ? 1 : 0;
+      if (l === 'niveles') return col && piso < PERFIL[c] ? 1 : 0;
+      const sube = quieto ? .5 : Math.pow(Math.max(0, Math.sin(T * 1.9 - g.y * 1.5)), 2);
+      if (l === 'motor') return est.m < 0 ? (col ? 1 + est.m * .9 : 0) : col ? 1 : sube * est.m;
+      return sube * .85;
+    };
     let T = 0, ult = performance.now(), amp = 1, primera = true;
 
     // El cursor es cuidado: la gente cercana crece. Un toque manda una ola a todos.
@@ -363,7 +422,7 @@
         lejosP = W > 760 ? Math.max(11.5, 11 * Ht / (W - Math.min(580, W * .62))) : Math.min(75, 7.5 * Ht / Math.max(40, Ht * .3 - 112)), // que la pirámide quepa entera junto al panel
         seg = (ahora - E.desde) / 1000;
       if (antes && !E.presion && i === I.esencia && !quieto) ola(0, .5, .6); antes = E.presion;
-      va('c', E.presion ? 1 : 0, 6); va('p', i === I.persona && !piramide ? 1 : 0, 3); va('a', i === I.ahora ? 1 : 0, 3); va('w', i === I.ahora && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4);
+      va('c', E.presion ? 1 : 0, 6); va('p', i === I.persona && !piramide ? 1 : 0, 3); va('a', i === I.ahora ? 1 : 0, 3); va('w', i === I.ahora && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4); va('m', E.motor * (quieto ? 1 : .15 + .85 * sua(0, 5.5, seg)), 3);
       amp += ((i === I.esencia && !E.presion ? 1 : i === I.ahora && E.con ? .7 : i === I.participa ? .4 : 0) - amp) * ap(4);
 
       const des = i === I.esencia ? (E.presion ? PAL.gris : PAL.vivo) : i === I.persona ? (noche ? PAL.noche : PAL.persona) : i === I.modelo ? PAL.modelo : i === I.organizacion ? PAL.org : i === I.equipos ? PAL.equipo : i === I.ahora ? (E.con ? PAL.con : PAL.contra) : i === I.rewire ? PAL.rewire : PAL.vivo;
@@ -371,7 +430,7 @@
       esc.background.copy(pal[0]); esc.fog.color.copy(pal[0]); suelo.material.color.copy(pal[1]); document.body.style.backgroundColor = '#' + pal[0].getHexString();
 
       const nom = i === I.esencia ? (E.presion ? 'presion' : 'vivo') : i === I.persona ? 'persona' : i === I.modelo ? 'modelo' : i === I.organizacion ? 'org' : i === I.equipos ? 'equipos' : i === I.ahora ? 'ahora' : i === I.rewire ? 'rewire' : 'puertas';
-      const bajo = movil && Ht < 700, L = i === I.modelo ? [lejosM * (!lee ? 1 : W > 760 ? W / (W - Math.min(580, W * .62)) : 1.15), lejosM * .16, 0, W > 760 ? .5 - 128 / Ht - .9 / lejosM : (lee ? 48 + Ht * .15 + W * .103 : huecoM + W * .118) / Ht - .5] : bajo && i === I.persona ? [12, 1.6, 0, .07] : bajo && i === I.participa ? [36, 14, 0, .23] : i === I.rewire && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
+      const bajo = movil && Ht < 700, L = i === I.modelo ? [lejosM * (!lee ? 1 : W > 760 ? W / (W - Math.min(580, W * .62)) : 1.15), lejosM * .16, 0, W > 760 ? .5 - pieM / Ht - .9 / lejosM : (lee ? 48 + Ht * .15 + W * .103 : huecoM + W * .118) / Ht - .5] : bajo && i === I.persona ? [12, 1.6, 0, .07] : bajo && i === I.participa ? [38, 14, 0, .16] : i === I.rewire && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
       va('dist', piramide ? lejosP : lee && movil ? (i === I.persona ? 17 : i === I.modelo ? L[0] : 44) : L[0], 2.6); va('alto', piramide ? lejosP * .21 : L[1], 2.6); va('sx', lee && W > 760 ? -Math.min(.31, 290 / W) : L[2], 2.6); va('sy', lee ? (movil ? (W > 760 ? .06 : piramide ? -.24 : i === I.modelo ? L[3] : -.27) : piramide ? .27 : i === I.persona ? .16 : .06) : L[3], 2.6);
       esc.fog.near = est.dist * 1.02; esc.fog.far = est.dist + 12;
       cam.position.set(0, est.alto, est.dist); cam.lookAt(0, .3, 0); cam.setViewOffset(W, Ht, -est.sx * W, -est.sy * Ht, W, Ht); cam.updateMatrixWorld();
@@ -391,7 +450,11 @@
         const cerca = i === I.persona || E.presion ? 0 : Math.max(0, 1 - Math.hypot(g.x - aqui.x, g.z - aqui.z) / 1.5); g.luz += (cerca - g.luz) * ap(cerca > g.luz ? 9 : 2);
         let s = piramide ? (nivel(k) < 0 ? 0 : 1) : g.t + (.8 - g.t) * est.c, ancho = 1, y = g.y + alt(g.x, g.z) + (i === I.persona ? 0 : salto(g.x, g.z)), rz = quieto ? 0 : Math.sin(T * 1.3 + g.f) * .05 * (1 - est.c) * (1 - est.p) + Math.sin(T * 13 + g.f) * .12 * g.v, x = g.x;
         y += Math.abs(Math.sin(T * 9 + g.f)) * .1 * g.v; s *= 1 + g.luz * .4;
-        if (i === I.modelo) { rz *= .4; s = .98 * (1 + g.luz * .15); }
+        if (i === I.modelo) {
+          const gasta = Math.max(0, -est.m), crece = Math.max(0, est.m);   // el desgaste encoge a la gente y hunde el techo
+          rz = rz * .4 + gasta * (g.r - .5) * .55; y -= g.y * gasta * .27; s = .98 * (1 + g.luz * .15) * (1 - gasta * (.2 + g.r2 * .16));
+          if (crece && !quieto) y += Math.max(0, Math.sin(T * 1.9 - g.y * 1.5)) * .07 * crece;
+        }
         if (i === I.ahora && !E.con) { rz -= Math.sign(g.x) * .16 * est.a; s *= 1 - .16 * est.a; }
         if (i === I.participa && E.puerta === k % 3 + 1) { s *= 1.12; if (!quieto) y += Math.max(0, Math.sin(T * 5 - Math.hypot(g.x - lejos * (E.puerta - 2), g.z - .2) * 2.4)) * .2; }
         if (i === I.rewire && k < 380 && Math.floor(k / 76) === E.dia) { s *= 1.25; if (!quieto) y += Math.max(0, Math.sin(T * 3.2 - g.f * .3)) * .07; }
@@ -414,8 +477,8 @@
         }
         g.s += (s - g.s) * ap(14);
         P.set(x, y, g.z); q1.setFromEuler(eu.set(0, 0, rz)); S.set(g.s * ancho, g.s, g.s * ancho); m4.compose(P, q1, S); cuerpo.setMatrixAt(k, m4); cabeza.setMatrixAt(k, m4);
-        const n = piramide ? nivel(k) : -1, blanco = piramide ? (n < 0 ? 0 : E.nec < 0 ? (quieto ? 1 : .15 + .85 * sua(.7 + n * .5, 1.4 + n * .5, seg)) : n === E.nec ? 1 : .22) : i === I.persona ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === I.equipos ? (k % 10 ? g.luz : 1) : i === I.rewire ? (conecta(k) ? 1 : g.luz) : i === I.modelo ? (k >= 150 && k < 318 && (k - 150) % 7 === E.pilar ? 1 : 0) : i === I.organizacion ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : forma === 'p12' ? k < 45 : g.chispa) ? 1 : g.luz : i === I.participa && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
-        K.copy(pal[2]).lerp(pal[3], blanco); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
+        const n = piramide ? nivel(k) : -1, blanco = piramide ? (n < 0 ? 0 : E.nec < 0 ? (quieto ? 1 : .15 + .85 * sua(.7 + n * .5, 1.4 + n * .5, seg)) : n === E.nec ? 1 : .22) : i === I.persona ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === I.equipos ? (k % 10 ? g.luz : 1) : i === I.rewire ? (conecta(k) ? 1 : g.luz) : i === I.modelo ? luzM(k, g) : i === I.organizacion ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : forma === 'p12' ? k < 45 : g.chispa) ? 1 : g.luz : i === I.participa && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
+        K.copy(pal[2]).lerp(pal[3], blanco); if (i === I.modelo && est.m < 0) K.lerp(GRIS, -est.m * .6); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
       });
       [cuerpo, cabeza].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });
 

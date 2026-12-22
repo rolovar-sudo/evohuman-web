@@ -1,5 +1,5 @@
 // Textos de web/index.html en inglés: [español exacto, inglés]. Los de los factores y estudios están en web/en/textos.js.
-export const IGUALES = ['EvoHuman · Organizational Wellness', 'Organizational Wellness', 'Healthy Mind Platter', 'High Performance Teams', 'Rewire', 'Coming soon', '@rolovar', 'hola@evohumanscience.com', 'Organizational Wellness, the key enabler for sustainable excellence', 'ES', 'EN'];
+export const IGUALES = ['LinkedIn', 'Instagram', 'YouTube', 'TikTok', 'Facebook', 'EvoHuman · Organizational Wellness', 'Organizational Wellness', 'Healthy Mind Platter', 'High Performance Teams', 'Rewire', 'Coming soon', '@rolovar', 'hola@evohumanscience.com', 'Organizational Wellness, the key enabler for sustainable excellence', 'ES', 'EN'];
 
 export const PAISES = {
   Alemania: 'Germany', Argentina: 'Argentina', Brasil: 'Brazil', Chile: 'Chile', China: 'China', Colombia: 'Colombia', 'Costa Rica': 'Costa Rica', Ecuador: 'Ecuador', Egipto: 'Egypt',
@@ -28,7 +28,7 @@ export const TEXTOS = [
   ['Todo empieza en una persona.', 'It all starts with one person.'],
   ['Doce factores mueven a cada persona. Siete vienen del <a', 'Twelve factors drive every person. Seven come from Siegel and Rock’s <a'], ['</a> de Siegel y Rock; los otros cinco los sumamos nosotros.', '</a>; we added the other five.'],
   ['Pirámide de&nbsp;Maslow', 'Maslow’s pyramid'],
-  ['Siete pilares.', 'Seven pillars.'], ['Cómo funciona el modelo', 'How the model works'],
+  ['Siete pilares.', 'Seven pillars.'], ['Ver el modelo a fondo', 'See the model in depth'],
   ['El bienestar se diseña.', 'Wellness is designed.'],
   ['El resultado del organizational wellness: equipos que rinden alto y pueden sostenerlo.', 'The outcome of organizational wellness: teams that perform high and can sustain it.'], ['Qué son y qué dice la evidencia', 'What they are, and the evidence'],
   ['La IA va a cambiar tu empresa.', 'AI will change your company.'], ['Tu gente puede cambiar', 'Your people can change'], ['>contra ella<', '>against it<'], ['>con ella<', '>with it<'], ['Cómo hacerlo con tu gente', 'How to do it with your people'],
@@ -39,19 +39,12 @@ export const TEXTOS = [
   ['¿Te interesa una conferencia?', 'Interested in a keynote?'], ['Para tu evento o tu equipo directivo.', 'For your event or your leadership team.'],
   ['<b>Crea una alianza</b>', '<b>Create a partnership</b>'], ['Con quien quiera ponerlo a prueba con nosotros.', 'With anyone who wants to put it to the test with us.'],
   ['Quién está detrás', 'Who is behind it'], ['Referencias científicas', 'Scientific references'],
-  // El modelo
-  ['El modelo tiene cinco piezas', 'The model has five parts'], ['Se lee de arriba abajo, desde lo que busca la organización hasta la persona que lo hace posible.', 'Read it from top to bottom, from what the organization is after to the person who makes it possible.'],
-  ['El techo, dos resultados', 'The roof, two outcomes'], ['Sostener los resultados trimestre tras trimestre sin quemar a la gente, y cambiar rápido sin que la gente se ponga a la defensiva.', 'Sustaining results quarter after quarter without burning people out, and changing fast without putting people on the defensive.'],
-  ['Los siete pilares', 'The seven pillars'], ['Lo que se diseña dentro de la organización.', 'What gets designed inside the organization.'],
-  ['El cimiento, políticas humanas', 'The foundation, humane policies'], ['Cumplir las normas de riesgo psicosocial de cada país y rediseñar las reglas que perdieron el sentido.', 'Complying with each country’s psychosocial risk regulations and redesigning the rules that no longer make sense.'],
-  ['La base, cada persona', 'The ground, each person'], ['Todo pilar se revisa por cómo afecta el sueño, la energía, el estrés, la concentración y las emociones de la gente.', 'Every pillar is reviewed for how it affects people’s sleep, energy, stress, focus and emotions.'],
-  ['La medición', 'Measurement'], ['Un índice que dará a cada pilar un nivel del 1 al 5, con lo que la gente percibe, lo que la empresa hace y lo que muestran los datos. Todavía está en construcción.', 'An index that will give each pillar a level from 1 to 5, based on what people perceive, what the company does and what the data shows. It is still being built.'],
   // Seguir el proceso
   ['Un modelo que se construye a la vista', 'A model built in plain sight'], ['Contamos lo que vamos haciendo, también lo que no sale a la primera.', 'We share what we are doing, including what doesn’t work the first time.'],
-  ['Lo que ya está', 'What is done'], ['La tesis, siete pilares, doce factores de la persona y trece elementos de la organización.', 'The thesis, seven pillars, twelve factors of the person and thirteen elements of the organization.'],
-  ['En lo que estamos', 'What we are working on'], ['Construir el modelo y la forma de medirlo.', 'Building the model and the way to measure it.'],
+  ['Lo que ya está', 'What is done'], ['El modelo completo: su motor, siete pilares, doce factores de la persona y trece elementos de la organización.', 'The complete model: its engine, seven pillars, twelve factors of the person and thirteen elements of the organization.'],
+  ['En lo que estamos', 'What we are working on'], ['Construir el índice con el que se va a medir.', 'Building the index that will measure it.'],
   ['Lo que sigue', 'What comes next'], ['Ponerlo a prueba con organizaciones aliadas y contar lo que salga.', 'Testing it with partner organizations and sharing what comes out.'],
-  ['Puedes seguirlo en Instagram, en <a', 'You can follow it on Instagram, at <a'], ['</a>, o pedir que te escribamos.', '</a>, or ask us to write to you.'], ['Quiero recibir los avances', 'Send me the updates'],
+  ['EvoHuman en redes sociales', 'EvoHuman on social media'], ['Redes sociales', 'Social media'], ['Síguelo en redes', 'Follow along'], ['Rolando cuenta el día a día en Instagram, en <a', 'Rolando shares the day to day on Instagram, at <a'], ['Quiero recibir los avances', 'Send me the updates'],
   // Conferencia
   ['Una conferencia para tu organización o tu evento', 'A keynote for your organization or event'],
   ['La da Rolando Vargas, fundador de EvoHuman. Ha sido conferencista en foros internacionales como la Conferencia Shingo Latinoamérica, el Foro Nacional de la Excelencia de Costa Rica y TEDx.', 'Given by Rolando Vargas, founder of EvoHuman, who has spoken at international forums such as the Shingo Conference Latin America, Costa Rica’s National Excellence Forum and TEDx.'],
@@ -84,17 +77,6 @@ export const TEXTOS = [
   ['Relacionar cada factor con una necesidad es una lectura nuestra. Varios atienden más de una y aquí mostramos la principal.', 'Linking each factor to a need is our own reading. Several meet more than one, and here we show the main one.'],
   ['Ver todas las referencias', 'See all references'],
   // Equipos
-  ['Qué es un High Performance Team', 'What a High Performance Team is'],
-  ['Es un equipo que logra resultados altos de forma constante, aprende de lo que falla y conserva la salud y las ganas de quienes lo forman. Rendir un trimestre a costa de la gente queda fuera de esta definición.', 'It is a team that consistently achieves high results, learns from what goes wrong and keeps its members healthy and motivated. Performing for one quarter at people’s expense falls outside this definition.'],
-  ['Cómo se reconoce', 'How to recognize one'], ['Todos saben qué se busca y qué le toca a cada quien.', 'Everyone knows the goal and what each person is responsible for.'], ['Se habla de los errores pronto y sin miedo.', 'Mistakes are discussed early and without fear.'],
-  ['Las voces se reparten: nadie acapara la conversación.', 'Everyone gets a voice: no one takes over the conversation.'], ['Se cumple lo que se promete.', 'Promises are kept.'], ['Después de un esfuerzo grande hay recuperación.', 'After a big effort there is recovery.'],
-  ['Por qué nace del organizational wellness', 'Why it grows out of organizational wellness'],
-  ['Un equipo es la suma de cómo llega cada persona y de lo que la organización pone alrededor. Si alguien duerme mal, no puede hablar o carga con demasiado, el equipo lo refleja. Al cuidar los factores de la persona y diseñar los elementos de la organización se crean las condiciones para que el alto desempeño aparezca y dure.', 'A team is the sum of how each person arrives and what the organization puts around them. If someone sleeps badly, can’t speak up or carries too much, the team shows it. Caring for the factors of the person and designing the elements of the organization creates the conditions for high performance to appear and last.'],
-  ['Donde la gente está mejor, el negocio va mejor.', 'Where people are better, business is better.'], ['En 7.939 unidades de negocio, más satisfacción y compromiso iban de la mano de más productividad, más ganancia, menos rotación y menos accidentes.', 'Across 7,939 business units, higher satisfaction and engagement went hand in hand with more productivity, more profit, less turnover and fewer accidents.'],
-  ['Sentirse bien ayuda a rendir.', 'Feeling well helps people perform.'], ['En una empresa de telecomunicaciones, los vendedores vendían más en las semanas en que estaban más contentos.', 'At a telecommunications company, salespeople sold more in the weeks when they were happier.'],
-  ['La seguridad para hablar se convierte en aprendizaje.', 'The safety to speak up turns into learning.'], ['Los equipos con más seguridad psicológica aprendían más, y eso se reflejaba en su desempeño.', 'Teams with more psychological safety learned more, and that showed in their performance.'],
-  ['Juntar a los más brillantes no alcanza.', 'Bringing the brightest together is not enough.'], ['La inteligencia de un grupo dependió poco de la de sus miembros. Contaron más la sensibilidad social y el reparto de los turnos para hablar.', 'A group’s intelligence depended little on that of its members. Social sensitivity and an even share of speaking turns counted more.'],
-  ['Hasta dónde llega', 'How far it goes'], ['La mayoría de estos estudios muestran relación, y no siempre causa. Ninguno prueba un modelo completo de organizational wellness, tampoco el nuestro. Por eso lo estamos construyendo con medición desde el inicio.', 'Most of these studies show association, and not always cause. None of them proves a complete model of organizational wellness, ours included. That is why we are building it with measurement from the start.'],
   // IA
   ['Cambiar con tu gente, paso a paso', 'Changing with your people, step by step'],
   ['Cuando llega la IA, casi todos se preguntan lo mismo: ¿sigo teniendo un lugar aquí? Mientras esa pregunta no tenga respuesta, el cerebro se defiende y no aprende. Este es el orden que proponemos.', 'When AI arrives, almost everyone asks the same question: do I still have a place here? Until that question has an answer, the brain defends itself and doesn’t learn. This is the order we propose.'],

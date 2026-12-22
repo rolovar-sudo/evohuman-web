@@ -5,7 +5,7 @@ Object.assign(TXT, {
   necesidad: 'The need it meets', verNecesidades: 'See Maslow’s five needs', pone: 'What the organization brings',
   gana: 'What the organization gains', cambia: 'What the organization can change', evidencia: 'What the evidence says',
   anterior: 'Previous', siguiente: 'Next', verReferencias: 'See all references',
-  pilar: 'Pillar', cimiento: 'It is the foundation of the model', ejemplo: 'What it looks like in practice', elementos: 'Elements of the organization it brings together', cerebro: 'What it cares for in each person', delPlatter: 'Daily needs of the brain, according to the Healthy Mind Platter.', verModelo: 'See how it fits in the model',
+  pilar: 'Pillar', ejemplo: 'What it looks like in practice', elementos: 'Elements of the organization it brings together', cerebro: 'What it cares for in each person', delPlatter: 'Daily needs of the brain, according to the Healthy Mind Platter.', verModelo: 'See how it fits in the model',
   cierran: 'Under pressure, they close up.', crecen: 'Cared for, they grow.',
   dias: [
     'Day 1. We measure how you arrive and start with the why.',
@@ -162,12 +162,12 @@ const EN = {
     { n: 'Purpose, clarity and trust', l: 'Each person knows how their work creates value.',
       que: 'Each person knows how their work creates value, understands the goals and the changes, and trusts what they are told.',
       ejemplo: 'Every change is explained before it is carried out, with room for questions.' },
-    { n: 'Human connection', l: 'Belonging, community and quality relationships.',
-      que: 'Belonging, quality relationships and a community that helps when it is needed.',
-      ejemplo: 'Team rituals and in-person gatherings with a reason.' },
     { n: 'Work design', l: 'A sustainable workload and time to think.',
       que: 'A workload that can be sustained, time to think and meetings that make sense.',
       ejemplo: 'Protected focus blocks and breaks between meetings.' },
+    { n: 'Human connection', l: 'Belonging, community and quality relationships.',
+      que: 'Belonging, quality relationships and a community that helps when it is needed.',
+      ejemplo: 'Team rituals and in-person gatherings with a reason.' },
     { n: 'Environment and infrastructure', l: 'Physical and digital spaces made for the brain.',
       que: 'Physical and digital spaces are designed around how the brain of the person using them works.',
       ejemplo: 'Daylight, quiet zones and notifications under control.' },
@@ -188,7 +188,11 @@ const EN = {
     humphrey: 'Meta-analysis of 259 studies, 219,625 people.', pencavel: 'Historical data from a munitions factory.', fan: '2,896 people at 141 organizations, six months.', allen: '24 people over six working days.', boubekri: 'Pilot study with 49 people.', bernstein: 'Before and after at two corporate headquarters.',
     degrip: 'Field experiment at a call center.', coch: 'Experiment with small groups at a clothing factory.', oreg: 'Review of 79 studies, from 1948 to 2007.', brynjolfsson: '5,172 customer service agents.', wu: 'Four online experiments, 3,562 people.', ocde: 'Surveys of employers and workers in finance and manufacturing in seven countries.',
     dollard: 'Staff at 18 schools in Australia, 12 months.', harter: 'Meta-analysis of 7,939 business units at 36 companies.', bellet: 'Natural experiment at one company’s telephone sales centers.', woolley: '699 people in groups of two to five.', song: 'Randomized trial, 32,974 people, 18 months.', fleming: '46,336 people; compares groups, does not prove cause.',
-    kleingeld: 'Meta-analysis. The negative effect of individual goals comes from six comparisons.', biggs: '1,011 people in an Australian state police service, three surveys over 30 months.', bloom: 'Field experiment at large textile firms in India. It tests management practices in general, not only strategy deployment.'
+    kleingeld: 'Meta-analysis. The negative effect of individual goals comes from six comparisons.', biggs: '1,011 people in an Australian state police service, three surveys over 30 months.', bloom: 'Field experiment at large textile firms in India. It tests management practices in general, not only strategy deployment.',
+    jdr: 'Review of the theory and a decade of studies.', siempre: 'Editorial summarizing research on detachment and recovery.', repenning: 'Model built from company cases. It deals with processes, not people.', pletzer: 'Meta-analysis. Shows association, not cause.',
+    aust: 'Review of 52 reviews. Strong evidence on working time and contradictory evidence on leadership training.', smart: 'Three survey studies; the largest, 1,107 people.', flovik: '12,652 employees in Norway, followed for two years.', ranganathan: 'Eight months at a single technology company. Article for a general audience.',
+    eldor: 'Five studies. The effect appears in routine tasks.', mcewen: 'Review.', niosh: 'A conceptual framework for ordering actions, not a study.', giovanis: 'Review of six controlled trials, mostly in healthcare.', iso: 'A standard with guidelines, not a study.', hero: 'Presents the HERO model and its authors’ studies.',
+    shingo: 'A model of organizational excellence, not a study.', bennett: 'A chapter proposing a theoretical framework.'
   }
 };
 EN.pilares.forEach((t, k) => Object.assign(PILARES[k], t));
