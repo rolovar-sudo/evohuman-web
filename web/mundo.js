@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ESC = ['esencia', 'persona', 'organizacion', 'equipos', 'ahora', 'rewire', 'participa'];
-  const E = { i: 0, presion: false, sentido: -1, desde: 0, pilar: 0, giro: 0, con: false, puerta: 0, dia: 0 };
+  const E = { i: 0, presion: false, sentido: -1, nec: -1, desde: 0, pilar: 0, giro: 0, con: false, puerta: 0, dia: 0 };
 
   /* ---------- Interfaz ---------- */
   const DIAS = [
@@ -24,7 +24,7 @@
   botO.forEach(b => { const li = document.createElement('li'); li.append(b); $('elementos').append(li); });
 
   // Referencias: se numeran en el orden en que aparecen en la página
-  const cita = [...new Set(['platter', ...[...PERSONA, ...ORGANIZACION].flatMap(t => t.dice.map(d => d[0])), ...Object.keys(REF)])];
+  const cita = [...new Set(['platter', 'maslow', 'tay', ...[...PERSONA, ...ORGANIZACION].flatMap(t => t.dice.map(d => d[0])), ...Object.keys(REF)])];
   const sube = c => `<a class="sube" href="${REF[c][4]}" target="_blank" rel="noopener" aria-label="Referencia ${cita.indexOf(c) + 1}: ${REF[c][0]}">${cita.indexOf(c) + 1}</a>`;
   document.querySelectorAll('cite[data-ref]').forEach(x => { x.outerHTML = sube(x.dataset.ref); });
   $('refs').innerHTML = cita.map((c, k) => { const [au, ti, re, an, url, no] = REF[c]; return `<li><span>${k + 1}</span><span>${au} <a href="${url}" target="_blank" rel="noopener" lang="en">${ti}</a>. ${re}${an ? ', ' + an : ''}.<small>${no}</small></span></li>`; }).join('');
@@ -35,6 +35,7 @@
     if (lista === PERSONA) { E.sentido = k; E.desde = performance.now(); } else { E.giro = E.pilar = k; }
     $('tema').innerHTML = `<span class="donde">${k + 1} de ${n}${t.g ? ', ' + t.g.toLowerCase() : ''}</span>
       <h3 id="t7">${t.n}</h3><p>${t.que}</p>${t.hmp ? `<p>Es una de las siete actividades del Healthy Mind Platter.${sube('platter')}</p>` : ''}
+      ${t.atiende ? `<h4>Qué necesidad atiende</h4><p>${NECESIDADES[t.nec].n}. ${t.atiende}${sube('maslow')}</p><button type="button" class="enlace" data-panel="p-maslow">Ver las cinco necesidades de Maslow</button>` : ''}
       <h4>Qué gana la organización</h4><p class="gana">${t.gana}</p>
       <h4>Qué puede cambiar la organización</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>
       <h4>Qué dice la evidencia</h4><dl class="estudios">${t.dice.map(([c, x]) => `<div><dt>${REF[c][0]}${REF[c][3] ? ', ' + REF[c][3] : ''}${sube(c)}</dt><dd>${x}</dd></div>`).join('')}</dl>
@@ -49,6 +50,19 @@
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { E.giro = E.pilar = k; pinta(); } });
     b.addEventListener('focus', () => { E.giro = E.pilar = k; pinta(); });
   });
+  // Las necesidades de Maslow: al recorrerlas se enciende su nivel en la pirámide de gente
+  NECESIDADES.forEach((t, k) => {
+    const li = document.createElement('li'), d = document.createElement('div');
+    li.innerHTML = `<h4>${k + 1}. ${t.n}</h4><p>${t.que}</p>`;
+    PERSONA.forEach((f, j) => { if (f.nec !== k) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = f.n; b.addEventListener('click', () => { $('p-maslow').close(); tema(PERSONA, j); }); d.append(b); });
+    li.append(d); li.insertAdjacentHTML('beforeend', `<small>Lo que pone la organización: ${t.org}.</small>`);
+    li.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') E.nec = k; }); li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') E.nec = -1; });
+    li.addEventListener('focusin', () => { E.nec = k; }); $('niveles').append(li);
+  });
+  $('p-maslow').addEventListener('scroll', e => {
+    if (matchMedia('(hover:hover)').matches) return;
+    const tope = e.target.getBoundingClientRect().top + 150; E.nec = [...$('niveles').children].findIndex(li => { const c = li.getBoundingClientRect(); return c.top <= tope && c.bottom > tope; });
+  }, { passive: true });
   $('p-tema').addEventListener('close', () => { E.sentido = -1; pinta(); });
   const pinta = () => {
     ESC.forEach((id, k) => { $(id).classList.toggle('activa', k === E.i); });
@@ -135,7 +149,7 @@
   // Paneles
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-panel]');
-    if (b) { abierto()?.close(); if (b.dataset.interes) $('f-interes').value = b.dataset.interes; $(b.dataset.panel).showModal(); return; }
+    if (b) { abierto()?.close(); if (b.dataset.interes) $('f-interes').value = b.dataset.interes; if (b.dataset.panel === 'p-maslow') { E.nec = -1; E.desde = performance.now(); } $(b.dataset.panel).showModal(); $(b.dataset.panel).scrollTop = 0; return; }
     if (e.target.matches('.cerrar')) e.target.closest('dialog').close();
     if (e.target.matches('dialog') && e.clientX < e.target.getBoundingClientRect().left) e.target.close();
   });
@@ -186,7 +200,7 @@
     const NC = 96, cubos = new THREE.InstancedMesh(new THREE.BoxGeometry(.34, .34, .34).translate(0, .17, 0), new THREE.MeshStandardMaterial({ color: '#13201B', roughness: .3, metalness: .3 }), NC);
     [cuerpo, cabeza, cubos].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mundo.add(m); });
     let sem = 11; const az = () => (sem = sem * 16807 % 2147483647) / 2147483647;
-    const G = Array.from({ length: N }, () => ({ x: 0, z: 0, v: 0, f: az() * TAU, t: .88 + az() * .3, r: az(), r2: az(), chispa: az() < .09, luz: 0, s: 1 }));
+    const G = Array.from({ length: N }, () => ({ x: 0, y: 0, z: 0, v: 0, f: az() * TAU, t: .88 + az() * .3, r: az(), r2: az(), chispa: az() < .09, luz: 0, s: 1 }));
     const Q = Array.from({ length: NC }, () => ({ x: 0, y: 6, z: 0, f: az(), s: 0 }));
 
     // Formaciones: cada idea es una manera de estar juntos
@@ -197,6 +211,7 @@
     let lejos = 4;                            // separación de los tres grupos finales
     let pasoDia = 2.75, zigzag = .9;
     const conecta = k => k < 380 ? Math.floor(k / 76) <= E.dia : Math.floor((k - 380) / 10) < E.dia;
+    const DESDE = [84, 35, 10, 1, 0], nivel = k => k < 165 ? DESDE.findIndex(d => k >= d) : -1;   // la persona del centro queda en la cima
     const F = {
       vivo: (k, g) => { const p = nube(k, N, 1); return [p[0] * 9.4 + (g.r - .5) * .35, p[1] * 5.6 + .4 + (g.r2 - .5) * .35]; },
       presion: k => { const p = reja(k, 30, .29, 14); return [p[0], p[1] + .6]; },
@@ -206,6 +221,8 @@
         if (E.sentido === 10 && k < 29) return [((k - 1) % 7 - 3) * .62, -1.5 - Math.floor((k - 1) / 7) * .7];   // propósito: a quién le sirve
         return giraA(20 + (k % 7), k * 2.4);
       },
+      // Maslow: una pirámide de gente, cinco niveles de base cuadrada
+      maslow: k => { const n = nivel(k); if (n < 0) return giraA(20 + (k % 7), k * 2.4); const L = 9 - n * 2, q = k - DESDE[n]; return [(q % L - (L - 1) / 2) * .46, (Math.floor(q / L) - (L - 1) / 2) * .46, n * .66]; },
       // Liderazgo: alguien en el centro y todos alrededor, a la misma altura
       p0: k => k ? anillos(k - 1, 1.15, .5, .46) : [0, 0],
       // Claridad: todos en la misma dirección
@@ -294,9 +311,11 @@
       if (document.hidden) { ult = ahora; return; }
       const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; if (!quieto) T += dt;
       const ya = quieto || primera, ap = l => ya ? 1 : 1 - Math.exp(-dt * l), va = (k, m, l) => est[k] += (m - est[k]) * ap(l);
-      const i = E.i, movil = W / Ht < .8, noche = i === 1 && E.sentido === SUENO, forma = ORGANIZACION[E.pilar].f, lee = !!document.querySelector('dialog.tema[open]'), seg = (ahora - E.desde) / 1000;
+      const i = E.i, movil = W / Ht < .8, noche = i === 1 && E.sentido === SUENO, forma = ORGANIZACION[E.pilar].f, lee = !!document.querySelector('dialog.tema[open]'), piramide = i === 1 && $('p-maslow').open,
+        lejosP = W > 760 ? Math.max(11.5, 11 * Ht / (W - Math.min(580, W * .62))) : Math.min(75, 7.5 * Ht / Math.max(40, Ht * .3 - 112)), // que la pirámide quepa entera junto al panel
+        seg = (ahora - E.desde) / 1000;
       if (antes && !E.presion && i === 0 && !quieto) ola(0, .5, .6); antes = E.presion;
-      va('c', E.presion ? 1 : 0, 6); va('p', i === 1 ? 1 : 0, 3); va('a', i === 4 ? 1 : 0, 3); va('w', i === 4 && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4);
+      va('c', E.presion ? 1 : 0, 6); va('p', i === 1 && !piramide ? 1 : 0, 3); va('a', i === 4 ? 1 : 0, 3); va('w', i === 4 && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4);
       amp += ((i === 0 && !E.presion ? 1 : i === 4 && E.con ? .7 : i === 6 ? .4 : 0) - amp) * ap(4);
 
       const des = i === 0 ? (E.presion ? PAL.gris : PAL.vivo) : i === 1 ? (noche ? PAL.noche : PAL.persona) : i === 2 ? PAL.org : i === 3 ? PAL.equipo : i === 4 ? (E.con ? PAL.con : PAL.contra) : i === 5 ? PAL.rewire : PAL.vivo;
@@ -305,7 +324,7 @@
 
       const nom = i === 0 ? (E.presion ? 'presion' : 'vivo') : i === 1 ? 'persona' : i === 2 ? 'org' : i === 3 ? 'equipos' : i === 4 ? 'ahora' : i === 5 ? 'rewire' : 'puertas';
       const bajo = movil && Ht < 700, L = bajo && i === 1 ? [12, 1.6, 0, .07] : bajo && i === 6 ? [36, 14, 0, .23] : i === 5 && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
-      va('dist', lee && movil ? (i === 1 ? 17 : 44) : L[0], 2.6); va('alto', L[1], 2.6); va('sx', lee && W > 760 ? -Math.min(.31, 290 / W) : L[2], 2.6); va('sy', lee ? (movil ? (W > 760 ? .06 : -.27) : i === 1 ? .16 : .06) : L[3], 2.6);
+      va('dist', piramide ? lejosP : lee && movil ? (i === 1 ? 17 : 44) : L[0], 2.6); va('alto', piramide ? lejosP * .21 : L[1], 2.6); va('sx', lee && W > 760 ? -Math.min(.31, 290 / W) : L[2], 2.6); va('sy', lee ? (movil ? (W > 760 ? .06 : piramide ? -.24 : -.27) : piramide ? .27 : i === 1 ? .16 : .06) : L[3], 2.6);
       esc.fog.near = est.dist * 1.02; esc.fog.far = est.dist + 12;
       cam.position.set(0, est.alto, est.dist); cam.lookAt(0, .3, 0); cam.setViewOffset(W, Ht, -est.sx * W, -est.sy * Ht, W, Ht); cam.updateMatrixWorld();
       if (!arr) { extra += inercia; inercia *= .93; extra *= Math.exp(-dt * 1.6); }
@@ -316,19 +335,19 @@
       const a = suelo.geometry.attributes.position; for (let k = 0; k < a.count; k++) a.setY(k, alt(a.getX(k), a.getZ(k)) * Math.max(0, 1 - Math.hypot(a.getX(k), a.getZ(k)) / 22)); a.needsUpdate = true; suelo.geometry.computeVertexNormals();
 
       // Gente
-      const f = i === 0 ? F[nom] : i === 1 ? F.persona : i === 2 ? F[forma] : i === 3 ? F.equipos : i === 4 ? (E.con ? F.con : F.contra) : i === 5 ? F.rewire : F.puertas;
+      const f = i === 0 ? F[nom] : i === 1 ? (piramide ? F.maslow : F.persona) : i === 2 ? F[forma] : i === 3 ? F.equipos : i === 4 ? (E.con ? F.con : F.contra) : i === 5 ? F.rewire : F.puertas;
       G.forEach((g, k) => {
         const o = f(k, g), dx = o[0] - g.x, dz = o[1] - g.z, l = E.presion ? 7 : 1.7 + g.r * 2, x0 = g.x, z0 = g.z;
-        g.x += dx * ap(l); g.z += dz * ap(l);
+        g.x += dx * ap(l); g.z += dz * ap(l); g.y += ((o[2] || 0) - g.y) * ap(l);
         const paso = Math.hypot(g.x - x0, g.z - z0) / Math.max(dt, .001); g.v += (Math.min(1, paso * .45) - g.v) * ap(8);
         const cerca = i === 1 || E.presion ? 0 : Math.max(0, 1 - Math.hypot(g.x - aqui.x, g.z - aqui.z) / 1.5); g.luz += (cerca - g.luz) * ap(cerca > g.luz ? 9 : 2);
-        let s = g.t + (.8 - g.t) * est.c, ancho = 1, y = alt(g.x, g.z) + (i === 1 ? 0 : salto(g.x, g.z)), rz = quieto ? 0 : Math.sin(T * 1.3 + g.f) * .05 * (1 - est.c) * (1 - est.p) + Math.sin(T * 13 + g.f) * .12 * g.v, x = g.x;
+        let s = piramide ? (nivel(k) < 0 ? 0 : 1) : g.t + (.8 - g.t) * est.c, ancho = 1, y = g.y + alt(g.x, g.z) + (i === 1 ? 0 : salto(g.x, g.z)), rz = quieto ? 0 : Math.sin(T * 1.3 + g.f) * .05 * (1 - est.c) * (1 - est.p) + Math.sin(T * 13 + g.f) * .12 * g.v, x = g.x;
         y += Math.abs(Math.sin(T * 9 + g.f)) * .1 * g.v; s *= 1 + g.luz * .4;
         if (i === 4 && !E.con) { rz -= Math.sign(g.x) * .16 * est.a; s *= 1 - .16 * est.a; }
         if (i === 6 && E.puerta === k % 3 + 1) { s *= 1.12; if (!quieto) y += Math.max(0, Math.sin(T * 5 - Math.hypot(g.x - lejos * (E.puerta - 2), g.z - .2) * 2.4)) * .2; }
         if (i === 5 && k < 380 && Math.floor(k / 76) === E.dia) { s *= 1.25; if (!quieto) y += Math.max(0, Math.sin(T * 3.2 - g.f * .3)) * .07; }
         if (i === 3 && !quieto) y += Math.max(0, Math.sin(T * 3.4 - Math.floor(k / 10) * .55)) ** 2 * .16; // cada equipo se mueve a una
-        if (k === 0 && i === 1) {
+        if (k === 0 && i === 1 && !piramide) {
           s += (1.7 - s) * est.p;
           if (!quieto) {
             const que = E.sentido < 0 ? '' : PERSONA[E.sentido].n;
@@ -346,7 +365,7 @@
         }
         g.s += (s - g.s) * ap(14);
         P.set(x, y, g.z); q1.setFromEuler(eu.set(0, 0, rz)); S.set(g.s * ancho, g.s, g.s * ancho); m4.compose(P, q1, S); cuerpo.setMatrixAt(k, m4); cabeza.setMatrixAt(k, m4);
-        const blanco = i === 1 ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
+        const n = piramide ? nivel(k) : -1, blanco = piramide ? (n < 0 ? 0 : E.nec < 0 ? (quieto ? 1 : .15 + .85 * sua(.7 + n * .5, 1.4 + n * .5, seg)) : n === E.nec ? 1 : .22) : i === 1 ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
         K.copy(pal[2]).lerp(pal[3], blanco); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
       });
       [cuerpo, cabeza].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });

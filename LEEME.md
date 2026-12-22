@@ -18,4 +18,4 @@ Sitio de EvoHuman · Organizational Wellness. Siete pantallas con una multitud e
 
 ## Contenido con evidencia
 
-Los factores de la persona, los elementos de la organización y todas las referencias viven en `web/contenido.js`. La numeración y la lista de referencias se arman solas a partir de ahí. Antes de agregar un estudio hay que leer al menos su resumen, comprobar el DOI y escribir hasta dónde llega el hallazgo. Si cambia `contenido.js` o `mundo.js`, sube el `?v=` en `index.html`.
+Los factores de la persona, los elementos de la organización y todas las referencias viven en `web/contenido.js`. Ahí están también las cinco necesidades de Maslow (`NECESIDADES`) y cuál atiende cada factor (`nec`). La numeración y la lista de referencias se arman solas a partir de ahí. Antes de agregar un estudio hay que leer al menos su resumen, comprobar el DOI y escribir hasta dónde llega el hallazgo. Si cambia `contenido.js` o `mundo.js`, sube el `?v=` en `index.html`.
