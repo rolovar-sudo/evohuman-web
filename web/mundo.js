@@ -1,0 +1,332 @@
+// EvoHuman: una multitud en 3D y siete escenas. La interfaz funciona aunque no haya WebGL.
+{
+  const $ = id => document.getElementById(id);
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ESC = ['esencia', 'persona', 'organizacion', 'equipos', 'ahora', 'rewire', 'participa'];
+  const E = { i: 0, presion: false, sentido: -1, desde: 0, pilar: 0, giro: 0, con: false, puerta: 0, dia: 0 };
+
+  /* ---------- Interfaz ---------- */
+  const PIL = [
+    ['Liderazgo', 'Jefes que cuidan primero y piden después.'],
+    ['Claridad y confianza', 'Cada persona sabe para qué sirve su trabajo.'],
+    ['Conexión humana', 'Nadie rinde bien sintiéndose solo.'],
+    ['Diseño del trabajo', 'Carga sostenible y tiempo para pensar.'],
+    ['Entorno', 'Luz, silencio y espacio para moverse.'],
+    ['Cambio con sentido humano', 'A un ritmo que la gente pueda absorber.'],
+    ['Humanos con IA', 'La máquina hace lo rutinario. El tiempo vuelve a la gente.']
+  ];
+  const DIAS = [
+    'Día 1. Medimos cómo llegas y empezamos por el porqué.',
+    'Día 2. Movimiento, meditación, descanso y comida.',
+    'Día 3. Ejercicios cognitivos y tu actividad cerebral en tiempo real.',
+    'Día 4. Comunicación, creatividad y tu forma de dirigir.',
+    'Día 5. Volvemos a medir y te llevas un plan de 90 días.'
+  ];
+  const SEN = [
+    'Tiempo de verdad para comer, también en el turno de noche.',
+    'Horarios que dejen entrenar y un día que obligue a moverse.',
+    'Noches sin mensajes. El cerebro ordena el día mientras duerme.',
+    'Una carga que se pueda sostener y jefes que bajen la tensión.',
+    'Chequeos a tiempo. Los resultados son de la persona, nunca de la empresa.'
+  ];
+  const pinta = () => {
+    ESC.forEach((id, k) => { $(id).classList.toggle('activa', k === E.i); });
+    document.querySelectorAll('#ruta a').forEach((a, k) => k === E.i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+    document.body.classList.toggle('claro', E.i === 2 || E.i === 5 || (E.i === 1 && E.sentido === 2));
+    [...$('sentidos').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.sentido));
+    $('dice-persona').textContent = E.sentido < 0 ? 'Con un cuerpo y un cerebro que tienen reglas propias.' : SEN[E.sentido];
+    [...$('dias').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.dia)); $('dice-dia').textContent = DIAS[E.dia];
+    $('pilar').textContent = PIL[E.pilar][0]; $('dice-pilar').textContent = PIL[E.pilar][1];
+    $('con').setAttribute('aria-pressed', E.con); $('contra').setAttribute('aria-pressed', !E.con);
+  };
+  const ve = k => {
+    k = Math.max(0, Math.min(6, k)); if (k === E.i) return;
+    E.i = k; E.sentido = -1; E.presion = false; if (k === 4) E.con = false; if (k === 5) E.dia = 0;
+    voz(0); pinta();
+    if (location.hash !== '#' + ESC[k]) history.replaceState(null, '', '#' + ESC[k]);
+  };
+  const lee = () => { const k = ESC.indexOf(location.hash.slice(1)); if (k >= 0) ve(k); };
+  addEventListener('hashchange', lee);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ve(ESC.indexOf(a.hash.slice(1))); }));
+
+  // Presionar la organización
+  let vuelve = 0;
+  const voz = n => [...$('voz').children].forEach((x, k) => x.classList.toggle('dice', k === n));
+  const presiona = v => {
+    if (E.i !== 0 || v === E.presion) return;
+    E.presion = v; document.body.classList.toggle('presion', v); clearTimeout(vuelve);
+    voz(v ? 1 : 2); $('aviso').textContent = v ? 'Bajo presión, se cierran.' : 'Cuando las cuidas, crecen.';
+    if (!v) vuelve = setTimeout(() => voz(0), 3200);
+  };
+  const bp = $('presiona');
+  bp.addEventListener('pointerdown', e => { bp.setPointerCapture(e.pointerId); presiona(true); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => bp.addEventListener(t, () => presiona(false)));
+  bp.addEventListener('contextmenu', e => e.preventDefault());
+  bp.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); presiona(true); } });
+  bp.addEventListener('keyup', () => presiona(false));
+
+  $('sentidos').addEventListener('click', e => {
+    const k = [...$('sentidos').children].indexOf(e.target); if (k < 0) return;
+    E.sentido = E.sentido === k ? -1 : k; E.desde = performance.now(); pinta();
+  });
+  const pasaDia = d => { E.dia = Math.max(0, Math.min(4, E.dia + d)); pinta(); };
+  $('dias').addEventListener('click', e => { const k = [...$('dias').children].indexOf(e.target); if (k >= 0) { E.dia = k; pinta(); } });
+  const gira = d => { E.giro += d; E.pilar = ((E.giro % 7) + 7) % 7; pinta(); };
+  $('antes').addEventListener('click', () => gira(-1)); $('despues').addEventListener('click', () => gira(1));
+  $('con').addEventListener('click', () => { E.con = true; pinta(); });
+  $('contra').addEventListener('click', () => { E.con = false; pinta(); });
+  document.querySelectorAll('.puertas button').forEach((b, k) => { ['pointerenter', 'focus'].forEach(t => b.addEventListener(t, () => E.puerta = k + 1)); ['pointerleave', 'blur'].forEach(t => b.addEventListener(t, () => E.puerta = 0)); });
+
+  // Moverse: rueda, teclado y dedo. El arrastre horizontal gira la organización
+  const abierto = () => document.querySelector('dialog[open]');
+  let freno = 0;
+  addEventListener('wheel', e => {
+    if (abierto() || e.ctrlKey) return;
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0, n = performance.now();
+    if (Math.abs(d) < 12) return;
+    if (n - freno > 1100) { freno = n; ve(E.i + Math.sign(d)); }
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (abierto() || e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') ve(E.i + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') ve(E.i - 1);
+    else if (e.key === 'ArrowRight') E.i === 2 ? gira(1) : E.i === 5 && E.dia < 4 ? pasaDia(1) : ve(E.i + 1);
+    else if (e.key === 'ArrowLeft') E.i === 2 ? gira(-1) : E.i === 5 && E.dia > 0 ? pasaDia(-1) : ve(E.i - 1);
+  });
+  const cv = $('lienzo'); let arr = null, extra = 0, inercia = 0;
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId); arr = { x: e.clientX, y: e.clientY, u: e.clientX, eje: 0 };
+    if (E.i === 0) arr.t = setTimeout(() => { if (arr && !arr.eje) presiona(true); }, 160);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!arr) return;
+    const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (!arr.eje && !E.presion && Math.hypot(dx, dy) > 9) arr.eje = Math.abs(dx) > Math.abs(dy) ? 1 : 2;
+    if (arr.eje === 1) { inercia = (e.clientX - arr.u) * .0055; extra += inercia; }
+    arr.u = e.clientX;
+  });
+  const suelta = e => {
+    if (!arr) return; clearTimeout(arr.t); presiona(false);
+    const dx = e.clientX - arr.x, dy = e.clientY - arr.y;
+    if (e.type === 'pointerup') {
+      if (arr.eje === 2 && Math.abs(dy) > 50) ve(E.i - Math.sign(dy));
+      if (E.i === 2 && arr.eje === 1 && Math.abs(dx) > 40) gira(-Math.sign(dx));
+      if (E.i === 5 && arr.eje === 1 && Math.abs(dx) > 40) pasaDia(-Math.sign(dx));
+    }
+    arr = null;
+  };
+  cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
+
+  // Paneles
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-panel]');
+    if (b) { abierto()?.close(); if (b.dataset.interes) $('f-interes').value = b.dataset.interes; $(b.dataset.panel).showModal(); return; }
+    if (e.target.matches('.cerrar')) e.target.closest('dialog').close();
+    if (e.target.matches('dialog') && e.clientX < e.target.getBoundingClientRect().left) e.target.close();
+  });
+  const form = $('form-solicitud'), est = $('estado');
+  const di = (c, t) => { est.className = 'estado ancho ' + c; est.textContent = t; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.nombre.value.trim() || !form.apellido.value.trim() || !form.correo.value || !form.correo.validity.valid) return di('error', 'Revisa tu nombre, apellido y correo.');
+    if (!/(^|\.)evohumanscience\.com$/.test(location.hostname)) return di('', 'Vista previa: el formulario enviará mensajes cuando la página esté publicada.');
+    const b = form.querySelector('.accion'); b.disabled = true; di('', 'Enviando…');
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const d = await r.json(); if (!r.ok || !d.ok) throw new Error(d.error);
+      form.reset(); di('', 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.');
+    } catch (err) { di('error', 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.'); }
+    finally { b.disabled = false; }
+  });
+  pinta(); lee();
+
+  /* ---------- Mundo: una multitud de pie que se reorganiza con cada idea ---------- */
+  const BG = ['#FF7A45', '#EEF1EC', '#0E3B30', '#FFFFFF', '#D5D8D4', '#13201B', '#FF7A45'];
+  let ren;
+  try { ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+  catch (err) { const f = () => { document.body.style.background = BG[E.i]; requestAnimationFrame(f); }; f(); }
+  if (ren) {
+    const C = h => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2;
+    ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap;
+    const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 80), mundo = new THREE.Group(); esc.add(mundo);
+    esc.background = C(BG[0]); esc.fog = new THREE.Fog(BG[0], 12, 26);
+
+    // Luz de estudio
+    {
+      const s = new THREE.Scene(), caja = (w, h, x, y, z, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+      s.background = C('#8a8a8a'); caja(7, 7, -3, 6, 3, 4); caja(3, 7, 7, 1, 2, 2.2); caja(9, 3, 0, -6, 1, .3);
+      esc.environment = new THREE.PMREMGenerator(ren).fromScene(s, .04).texture;
+    }
+    const sol = new THREE.DirectionalLight('#fff', 1.75); sol.position.set(-6, 8, 3.5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+    Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 9, bottom: -9, near: 1, far: 26 }); sol.shadow.bias = -.0005; sol.shadow.normalBias = .03; sol.shadow.radius = 4; esc.add(sol);
+
+    // Suelo vivo
+    const suelo = new THREE.Mesh(new THREE.PlaneGeometry(60, 44, 110, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ roughness: .95, envMapIntensity: .62 }));
+    suelo.receiveShadow = true; suelo.frustumCulled = false; mundo.add(suelo);
+
+    // La figura del logo, 420 veces
+    const N = 420, mat = new THREE.MeshStandardMaterial({ roughness: .42, envMapIntensity: .8 });
+    const cuerpo = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.1, .24, 6, 18).translate(0, .22, 0), mat, N);
+    const cabeza = new THREE.InstancedMesh(new THREE.SphereGeometry(.1, 20, 14).translate(0, .57, 0), mat, N);
+    const NC = 96, cubos = new THREE.InstancedMesh(new THREE.BoxGeometry(.34, .34, .34).translate(0, .17, 0), new THREE.MeshStandardMaterial({ color: '#13201B', roughness: .3, metalness: .3 }), NC);
+    [cuerpo, cabeza, cubos].forEach(m => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mundo.add(m); });
+    let sem = 11; const az = () => (sem = sem * 16807 % 2147483647) / 2147483647;
+    const G = Array.from({ length: N }, () => ({ x: 0, z: 0, v: 0, f: az() * TAU, t: .88 + az() * .3, r: az(), r2: az(), chispa: az() < .09, luz: 0, s: 1 }));
+    const Q = Array.from({ length: NC }, () => ({ x: 0, y: 6, z: 0, f: az(), s: 0 }));
+
+    // Formaciones: cada idea es una manera de estar juntos
+    const giraA = (r, a) => [Math.cos(a) * r, Math.sin(a) * r];
+    const nube = (k, n, r) => giraA(r * Math.sqrt((k + .5) / n), k * 2.399963);
+    const reja = (k, col, p, fil) => [((k % col) - (col - 1) / 2) * p, (Math.floor(k / col) - (fil - 1) / 2) * p];
+    const anillos = (k, r0, paso, sep) => { let r = r0, i = k; for (;;) { const n = Math.floor(TAU * r / sep); if (i < n) return giraA(r, i / n * TAU + r); i -= n; r += paso; } };
+    let lejos = 4;                            // separación de los tres grupos finales
+    let pasoDia = 2.75, zigzag = .9;
+    const conecta = k => k < 380 ? Math.floor(k / 76) <= E.dia : Math.floor((k - 380) / 10) < E.dia;
+    const F = {
+      vivo: (k, g) => { const p = nube(k, N, 1); return [p[0] * 9.4 + (g.r - .5) * .35, p[1] * 5.6 + .4 + (g.r2 - .5) * .35]; },
+      presion: k => { const p = reja(k, 30, .29, 14); return [p[0], p[1] + .6]; },
+      persona: k => k ? giraA(20 + (k % 7), k * 2.4) : [0, 0],
+      // Liderazgo: alguien en el centro y todos alrededor, a la misma altura
+      p0: k => k ? anillos(k - 1, 1.15, .5, .46) : [0, 0],
+      // Claridad: todos en la misma dirección
+      p1: k => { const f = Math.floor(k / 20), c = k % 20 - 9.5; return [(f - 10) * .56 - Math.abs(c) * .3 + 1.4, c * .42]; },
+      // Conexión: círculos pequeños
+      p2: k => { const c = Math.floor(k / 12), a = nube(c, 35, 5.1), p = giraA(.44, k % 12 / 12 * TAU + c); return [a[0] * 1.35 + p[0], a[1] * .95 + p[1]]; },
+      // Diseño del trabajo: grupos con aire entre ellos
+      p3: k => { const b = Math.floor(k / 20), q = k % 20; return [(b % 7 - 3) * 2 + (q % 5 - 2) * .3, (Math.floor(b / 7) - 1) * 2.3 + (Math.floor(q / 5) - 1.5) * .34]; },
+      // Entorno: caminos que serpentean
+      p4: k => { const f = k % 6, u = (Math.floor(k / 6) / 69 - .5) * 13; return [u, (f - 2.5) * .95 + Math.sin(u * .95) * .75]; },
+      // Cambio: una espiral que avanza
+      p5: k => { const a = Math.sqrt(k + 6) * 1.02; return giraA(.27 * a, a * 1.0 + 0); },
+      // Humanos con IA: cada cubo rodeado de gente
+      p6: k => { const c = k % 35, a = [(c % 7 - 3) * 1.75, (Math.floor(c / 7) - 2) * 1.35], p = giraA(.52, Math.floor(k / 35) / 12 * TAU); return [a[0] + p[0], a[1] + p[1]]; },
+      // Equipos: 42 cuñas de diez, todas hacia el mismo lado
+      equipos: k => { const e = Math.floor(k / 10), q = k % 10, f = q < 1 ? 0 : q < 3 ? 1 : q < 6 ? 2 : 3, c = q - f * (f + 1) / 2 - f / 2, fila = Math.floor(e / 7); return [(e % 7 - 3) * 2.15 + (fila % 2 - .5) * 1.05 + .55 - f * .36, (fila - 2.5) * 1.55 + c * .36]; },
+      // Rewire: cinco círculos que se van conectando, uno por día
+      rewire: k => {
+        const cx = d => (d - 2) * pasoDia, cz = d => (d % 2 ? -1 : 1) * zigzag;
+        if (k < 380) { const d = Math.floor(k / 76), q = k % 76, [r, n, j] = q < 30 ? [1.15, 30, q] : q < 52 ? [.85, 22, q - 30] : q < 66 ? [.55, 14, q - 52] : [.27, 10, q - 66], p = giraA(r, j / n * TAU); return [cx(d) + p[0], cz(d) + p[1]]; }
+        const e = Math.floor((k - 380) / 10), q = (k - 380) % 10, dx = cx(e + 1) - cx(e), dz = cz(e + 1) - cz(e), L = Math.hypot(dx, dz), u = (1.32 + (Math.floor(q / 2) + .5) / 5 * (L - 2.64)) / L, w = (q % 2 - .5) * .26;
+        return [cx(e) + dx * u - dz / L * w, cz(e) + dz * u + dx / L * w];
+      },
+      // Contra: la masa negra ocupa el centro y la gente se aparta
+      contra: (k, g) => { const p = nube(k, N, 1), a = Math.atan2(p[1], p[0]), r = 3.5 + Math.hypot(p[0], p[1]) * 3.3; return [Math.cos(a) * r * 1.25 + (g.r - .5) * .2, Math.sin(a) * r * .82 + .3]; },
+      con: (k, g) => { const p = nube(k, N, 1); return [p[0] * 8 + (g.r - .5) * .2, p[1] * 5 + .3]; },
+      // Tres grupos: quienes siguen, quienes escuchan a una persona, y dos mitades que se juntan
+      puertas: k => { const c = k % 3, n = Math.floor(k / 3), p = c === 1 ? (n ? nube(n + 9, 150, 1.6) : [0, 0]) : c ? [(n % 14 - 6.5) * .22, (Math.floor(n / 14) - 4.5) * .3] : nube(n, 140, 1.5); return [p[0] + (c - 1) * lejos, p[1] * .9 + .2]; }
+    };
+    { // Espiral con separación constante entre personas
+      const pts = []; let a = 2.2; for (let k = 0; k < N; k++) { const r = .2 * a; pts.push(giraA(r, a)); a += .4 / r; } F.p5 = k => pts[k];
+    }
+    const FC = {
+      contra: k => { const p = [(k % 8 - 3.5) * .347, (Math.floor(k / 8) % 4 - 1.5) * .347]; return [p[0], Math.floor(k / 32) * .347, p[1] + .3]; },
+      con: k => { const p = nube(k, NC, 1); return [p[0] * 7.6 + .2, 0, p[1] * 4.7 + .55]; },
+      p6: k => k < 35 ? [(k % 7 - 3) * 1.75, 0, (Math.floor(k / 7) - 2) * 1.35] : null
+    };
+
+    // fondo, suelo, gente, acento
+    const PAL = {
+      vivo: ['#FF7A45', '#FF7A45', '#FF7F4C', '#FFFFFF'], gris: ['#C3C7C4', '#C3C7C4', '#8D9591', '#8D9591'],
+      persona: ['#EEF1EC', '#EEF1EC', '#EEF1EC', '#FF7A45'], noche: ['#122A3A', '#17364A', '#17364A', '#FF7A45'],
+      rewire: ['#13201B', '#1B2C25', '#FF7A45', '#FFFFFF'],
+      equipo: ['#FFFFFF', '#FFFFFF', '#FF7A45', '#0E3B30'],
+      org: ['#0E3B30', '#124639', '#FF7A45', '#FFFFFF'], contra: ['#D5D8D4', '#D5D8D4', '#A9B0AB', '#A9B0AB'], con: ['#FFC9AE', '#FFC9AE', '#FF7A45', '#FFFFFF']
+    };
+    for (const k in PAL) PAL[k] = PAL[k].map(C);
+    const pal = PAL.vivo.map(c => c.clone());
+
+    let W = 0, Ht = 0;
+    const mide = () => { W = innerWidth; Ht = innerHeight; ren.setPixelRatio(Math.min(devicePixelRatio || 1, W < 760 ? 2 : 1.75)); ren.setSize(W, Ht, false); cam.aspect = W / Ht; pasoDia = cam.aspect < .8 ? 1.75 : cam.aspect < 1.4 ? 2.1 : 2.75; zigzag = cam.aspect < 1.4 ? 1.5 : .9; lejos = cam.aspect < .8 ? 2.9 : Math.min(6.4, 2.7 * cam.aspect); };
+    addEventListener('resize', mide); mide();
+
+    // Cámara por escena: distancia, altura, x del encuadre, corte vertical (dónde cae el centro)
+    const CAM = { vivo: [10.5, 3.3, 0, .27], presion: [10.5, 3.3, 0, .2], persona: [4.7, .9, .13, .2], org: [15.5, 6, 0, .215], equipos: [14, 5.2, 0, .24], ahora: [13.5, 4, 0, .24], rewire: [17, 7, 0, .16], puertas: [17, 5, 0, .22] };
+    const CAMm = { vivo: [16, 5, 0, .23], presion: [21, 7, 0, .14], persona: [7.4, 1.1, 0, .12], org: [32, 16, 0, .07], equipos: [27, 12, 0, .12], ahora: [24, 8, 0, .15], rewire: [40, 19, 0, .1], puertas: [36, 14, 0, .16] };
+    const est = { c: 0, p: 0, a: 0, w: 0, rot: 0, dist: 10.5, alto: 3.3, sx: 0, sy: .21, acuesta: 0 };
+    const sua = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+    let T = 0, ult = performance.now(), amp = 1, primera = true;
+
+    // El cursor es cuidado: la gente cercana crece. Un toque manda una ola a todos.
+    const rayo = new THREE.Raycaster(), plano = new THREE.Plane(V(0, 1, 0), -.25), aqui = V(99, 0, 99), nd = new THREE.Vector2(9, 9), olas = [];
+    addEventListener('pointermove', e => nd.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2));
+    document.addEventListener('pointerleave', () => nd.set(9, 9));
+    const ola = (x, z, f) => { olas.push({ x, z, t: T, f }); if (olas.length > 5) olas.shift(); };
+    cv.addEventListener('pointerup', e => { nd.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); if (e.pointerType !== 'mouse') setTimeout(() => nd.set(9, 9), 500); apunta(); if (aqui.x < 90) ola(aqui.x, aqui.z, .35); });
+    const apunta = () => { if (nd.x > 2) return aqui.set(99, 0, 99); rayo.setFromCamera(nd, cam); if (!rayo.ray.intersectPlane(plano, aqui) || aqui.length() > 16) aqui.set(99, 0, 99); else mundo.worldToLocal(aqui); };
+    const alt = (x, z) => amp * (.2 * Math.sin(.62 * x + T * .55) + .17 * Math.sin(.8 * z - T * .45 + .5 * x) + .08 * Math.sin(1.3 * x - .9 * z + T * .8));
+    const salto = (x, z) => { let y = 0; for (const o of olas) { const e = T - o.t, d = Math.hypot(x - o.x, z - o.z) - e * 5.2; if (d < 0 && d > -1.5) y += Math.sin(-d / 1.5 * Math.PI) * o.f * Math.exp(-e * .75); } return y; };
+
+    const m4 = new THREE.Matrix4(), q1 = new THREE.Quaternion(), eu = new THREE.Euler(), P = V(0, 0, 0), S = V(1, 1, 1), K = C('#fff');
+    let antes = false, pilAntes = 0;
+
+    const cuadro = ahora => {
+      requestAnimationFrame(cuadro);
+      if (document.hidden) { ult = ahora; return; }
+      const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; if (!quieto) T += dt;
+      const ya = quieto || primera, ap = l => ya ? 1 : 1 - Math.exp(-dt * l), va = (k, m, l) => est[k] += (m - est[k]) * ap(l);
+      const i = E.i, movil = W / Ht < .8, noche = i === 1 && E.sentido === 2, seg = (ahora - E.desde) / 1000;
+      if (antes && !E.presion && i === 0 && !quieto) ola(0, .5, .6); antes = E.presion;
+      if (i === 2 && pilAntes !== E.pilar) pilAntes = E.pilar;
+      va('c', E.presion ? 1 : 0, 6); va('p', i === 1 ? 1 : 0, 3); va('a', i === 4 ? 1 : 0, 3); va('w', i === 4 && E.con ? 1 : 0, 3); va('acuesta', noche ? 1 : 0, 4);
+      amp += ((i === 0 && !E.presion ? 1 : i === 4 && E.con ? .7 : i === 6 ? .4 : 0) - amp) * ap(4);
+
+      const des = i === 0 ? (E.presion ? PAL.gris : PAL.vivo) : i === 1 ? (noche ? PAL.noche : PAL.persona) : i === 2 ? PAL.org : i === 3 ? PAL.equipo : i === 4 ? (E.con ? PAL.con : PAL.contra) : i === 5 ? PAL.rewire : PAL.vivo;
+      pal.forEach((c, k) => c.lerp(des[k], ap(4)));
+      esc.background.copy(pal[0]); esc.fog.color.copy(pal[0]); suelo.material.color.copy(pal[1]); document.body.style.backgroundColor = '#' + pal[0].getHexString();
+
+      const nom = i === 0 ? (E.presion ? 'presion' : 'vivo') : i === 1 ? 'persona' : i === 2 ? 'org' : i === 3 ? 'equipos' : i === 4 ? 'ahora' : i === 5 ? 'rewire' : 'puertas';
+      const L = i === 5 && !movil && W / Ht < 1.4 ? [25, 10, 0, .16] : (movil ? CAMm : CAM)[nom];
+      va('dist', L[0], 2.6); va('alto', L[1], 2.6); va('sx', L[2], 2.6); va('sy', L[3], 2.6);
+      esc.fog.near = est.dist * 1.02; esc.fog.far = est.dist + 12;
+      cam.position.set(0, est.alto, est.dist); cam.lookAt(0, .3, 0); cam.setViewOffset(W, Ht, -est.sx * W, -est.sy * Ht, W, Ht); cam.updateMatrixWorld();
+      if (!arr) { extra += inercia; inercia *= .93; extra *= Math.exp(-dt * 1.6); }
+      va('rot', i === 2 && E.pilar === 5 ? est.rot + dt * 1.2 : 0, 2.6); mundo.rotation.y = est.rot + extra * (i === 1 ? .15 : .6); mundo.updateMatrixWorld();
+      apunta();
+
+      // Suelo
+      const a = suelo.geometry.attributes.position; for (let k = 0; k < a.count; k++) a.setY(k, alt(a.getX(k), a.getZ(k)) * Math.max(0, 1 - Math.hypot(a.getX(k), a.getZ(k)) / 22)); a.needsUpdate = true; suelo.geometry.computeVertexNormals();
+
+      // Gente
+      const f = i === 0 ? F[nom] : i === 1 ? F.persona : i === 2 ? F['p' + E.pilar] : i === 3 ? F.equipos : i === 4 ? (E.con ? F.con : F.contra) : i === 5 ? F.rewire : F.puertas;
+      G.forEach((g, k) => {
+        const o = f(k, g), dx = o[0] - g.x, dz = o[1] - g.z, l = E.presion ? 7 : 1.7 + g.r * 2, x0 = g.x, z0 = g.z;
+        g.x += dx * ap(l); g.z += dz * ap(l);
+        const paso = Math.hypot(g.x - x0, g.z - z0) / Math.max(dt, .001); g.v += (Math.min(1, paso * .45) - g.v) * ap(8);
+        const cerca = i === 1 || E.presion ? 0 : Math.max(0, 1 - Math.hypot(g.x - aqui.x, g.z - aqui.z) / 1.5); g.luz += (cerca - g.luz) * ap(cerca > g.luz ? 9 : 2);
+        let s = g.t + (.8 - g.t) * est.c, ancho = 1, y = alt(g.x, g.z) + (i === 1 ? 0 : salto(g.x, g.z)), rz = quieto ? 0 : Math.sin(T * 1.3 + g.f) * .05 * (1 - est.c) * (1 - est.p) + Math.sin(T * 13 + g.f) * .12 * g.v, x = g.x;
+        y += Math.abs(Math.sin(T * 9 + g.f)) * .1 * g.v; s *= 1 + g.luz * .4;
+        if (i === 4 && !E.con) { rz -= Math.sign(g.x) * .16 * est.a; s *= 1 - .16 * est.a; }
+        if (i === 6 && E.puerta === k % 3 + 1) { s *= 1.12; if (!quieto) y += Math.max(0, Math.sin(T * 5 - Math.hypot(g.x - lejos * (E.puerta - 2), g.z - .2) * 2.4)) * .2; }
+        if (i === 5 && k < 380 && Math.floor(k / 76) === E.dia) { s *= 1.25; if (!quieto) y += Math.max(0, Math.sin(T * 3.2 - g.f * .3)) * .07; }
+        if (i === 3 && !quieto) y += Math.max(0, Math.sin(T * 3.4 - Math.floor(k / 10) * .55)) ** 2 * .16; // cada equipo se mueve a una
+        if (k === 0 && i === 1) {
+          s += (1.7 - s) * est.p;
+          if (!quieto) {
+            if (E.sentido === 0) { ancho = 1 + .12 * Math.sin(Math.min(seg, 1) * Math.PI); s *= 1 + .1 * sua(0, .8, seg); }
+            if (E.sentido === 1) { const b = Math.abs(Math.sin(seg * 5)); y += b * .22; ancho = 1.08 - b * .1; }
+            if (E.sentido === 3) { x += Math.sin(seg * 46) * .02 * Math.max(0, 1 - seg / 1.8); s *= 1 - .2 * Math.max(0, 1 - seg / 2.2); }
+            if (E.sentido === 4) s *= 1 + Math.pow(Math.max(0, Math.sin(seg * 6.2)), 6) * .07;
+          }
+          if (est.acuesta > .001) { rz = rz * (1 - est.acuesta) - Math.PI / 2 * est.acuesta; y += .17 * est.acuesta; x -= .55 * est.acuesta; }
+        }
+        g.s += (s - g.s) * ap(14);
+        P.set(x, y, g.z); q1.setFromEuler(eu.set(0, 0, rz)); S.set(g.s * ancho, g.s, g.s * ancho); m4.compose(P, q1, S); cuerpo.setMatrixAt(k, m4); cabeza.setMatrixAt(k, m4);
+        const blanco = i === 1 ? (k === 0 ? 1 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (E.pilar === 0 ? k === 0 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
+        K.copy(pal[2]).lerp(pal[3], blanco); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
+      });
+      [cuerpo, cabeza].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });
+
+      // Cubos
+      const fc = i === 4 ? (E.con ? FC.con : FC.contra) : i === 2 && E.pilar === 6 ? FC.p6 : null; let hay = false;
+      Q.forEach((c, k) => {
+        const o = fc && fc(k), l = 2 + c.f * 2.4, on = !!o;
+        if (o) { if (c.s < .02) { c.x = o[0]; c.z = o[2]; c.y = 5 + c.f * 2; } const d = Math.hypot(o[0] - c.x, o[2] - c.z); c.x += (o[0] - c.x) * ap(l); c.z += (o[2] - c.z) * ap(l); c.y += (o[1] + Math.min(1.1, d * .5) - c.y) * ap(l + 1); }
+        c.s += ((on ? 1 : 0) - c.s) * ap(6); if (c.s > .01) hay = true;
+        P.set(c.x, c.y + alt(c.x, c.z), c.z); q1.identity(); S.setScalar(Math.max(.0001, c.s)); m4.compose(P, q1, S); cubos.setMatrixAt(k, m4);
+      });
+      cubos.visible = hay; cubos.instanceMatrix.needsUpdate = true;
+      ren.render(esc, cam); primera = false;
+    };
+    requestAnimationFrame(cuadro);
+  }
+}
