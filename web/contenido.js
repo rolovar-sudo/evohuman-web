@@ -209,6 +209,31 @@ const ORGANIZACION = [
     dice: [['kleingeld', 'Los grupos con metas específicas y difíciles rindieron más que los que tenían metas vagas. Las metas individuales centradas en uno mismo bajaron el rendimiento del grupo.'], ['biggs', 'Quienes veían su trabajo conectado con las prioridades de la organización mantenían más compromiso con el tiempo.'], ['bloom', 'Las fábricas que recibieron asesoría para mejorar sus prácticas de gestión subieron su productividad 17% en el primer año.']] }
 ];
 
+// Los siete pilares del modelo. nec: factores de la persona que cuida (del Healthy Mind Platter) · org: elementos de la organización, por su clave f
+const PILARES = [
+  { n: 'Liderazgo', l: 'Los jefes dan el ejemplo y cuidan primero.', nec: ['Conexión', 'Tiempo interior'], org: ['p0', 'p7'],
+    que: 'Los jefes modelan el cuidado y crean la seguridad para hablar. El equipo aprende de lo que hacen.',
+    ejemplo: 'El líder no escribe de noche y le pide retroalimentación a su equipo.' },
+  { n: 'Propósito, claridad y confianza', l: 'Cada persona sabe cómo su trabajo crea valor.', nec: ['Concentración', 'Descanso'], org: ['p1', 'p8', 'p12'],
+    que: 'Cada persona sabe cómo su trabajo crea valor, entiende los objetivos y los cambios, y confía en lo que se le dice.',
+    ejemplo: 'Cada cambio se explica antes de ejecutarse, con espacio para preguntas.' },
+  { n: 'Conexión humana', l: 'Pertenencia, comunidad y relaciones de calidad.', nec: ['Conexión', 'Juego'], org: ['p2'],
+    que: 'Pertenencia, relaciones de calidad y una comunidad que ayuda cuando hace falta.',
+    ejemplo: 'Rituales de equipo y encuentros presenciales con un motivo.' },
+  { n: 'Diseño del trabajo', l: 'Carga sostenible y tiempo para pensar.', nec: ['Concentración', 'Descanso', 'Sueño'], org: ['p3', 'p9'],
+    que: 'Una carga que se puede sostener, tiempo para pensar y reuniones con sentido.',
+    ejemplo: 'Bloques de concentración protegidos y pausas entre reuniones.' },
+  { n: 'Entorno e infraestructura', l: 'Espacios físicos y digitales hechos para el cerebro.', nec: ['Movimiento', 'Concentración', 'Descanso'], org: ['p4'],
+    que: 'Los espacios físicos y digitales se diseñan a partir de cómo funciona el cerebro de quien los usa.',
+    ejemplo: 'Luz natural, zonas silenciosas y notificaciones bajo control.' },
+  { n: 'Cambio con sentido humano', l: 'Cada cambio, a un ritmo que la gente pueda absorber.', nec: ['Concentración', 'Conexión', 'Tiempo interior'], org: ['p5', 'p10'],
+    que: 'Cada cambio se diseña y se lidera pensando en cómo lo vive la gente: qué certeza tiene, cuánto puede decidir y si le parece justo.',
+    ejemplo: 'Patrocinio visible, líderes formados para acompañar y un ritmo que se puede absorber.' },
+  { n: 'Integración humano-IA', l: 'La IA acelera y el tiempo liberado vuelve a la gente.', nec: ['Concentración', 'Juego'], org: ['p6'],
+    que: 'La organización acelera con la IA y las personas aprenden a usarla sin vivirla como amenaza. El tiempo liberado va a trabajo humano.',
+    ejemplo: 'Reconvertir los puestos antes de automatizarlos.' }
+];
+
 // El nombre en español es la clave que usa mundo.js, también en la versión en inglés
 PERSONA.forEach(t => { t.id = t.n; });
 
@@ -219,6 +244,7 @@ const TXT = {
   necesidad: 'Qué necesidad atiende', verNecesidades: 'Ver las cinco necesidades de Maslow', pone: 'Lo que pone la organización',
   gana: 'Qué gana la organización', cambia: 'Qué puede cambiar la organización', evidencia: 'Qué dice la evidencia',
   anterior: 'Anterior', siguiente: 'Siguiente', verReferencias: 'Ver todas las referencias',
+  pilar: 'Pilar', cimiento: 'Es el cimiento del modelo', ejemplo: 'Cómo se ve en la práctica', elementos: 'Elementos de la organización que reúne', cerebro: 'Qué cuida en cada persona', delPlatter: 'Necesidades diarias del cerebro, según el Healthy Mind Platter.', verModelo: 'Ver cómo encaja en el modelo',
   cierran: 'Bajo presión, se cierran.', crecen: 'Cuando las cuidas, crecen.',
   dias: [
     'Día 1. Medimos cómo llegas y empezamos por el porqué.',
