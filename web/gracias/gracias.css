@@ -1,0 +1,27 @@
+:root{color-scheme:light;--tinta:#13201B;--pad:clamp(20px,3.4vw,56px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#FF7A45;color:var(--tinta);font:17px/1.45 'Instrument Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:4px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.marca{display:flex;align-items:center;min-height:44px}.marca svg{display:block;width:196px;height:auto;fill:currentColor}
+.idiomas{display:flex}
+.idiomas a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:15px;font-weight:500;text-decoration:none;opacity:.78}
+.idiomas a[aria-current]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px clamp(32px,6vw,110px);align-content:start;padding:clamp(12px,4vh,48px) var(--pad) 40px}
+h1{font-size:min(8.2vw,15vh,136px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin-left:-.04em}
+.listo{font-weight:500;max-width:30ch;margin-top:26px}
+.redes{list-style:none;border-top:1.5px solid}
+.redes a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px;padding:clamp(10px,1.7vh,18px) 0;border-bottom:1.5px solid;text-decoration:none}
+.redes b{font-size:clamp(26px,2.7vw,40px);line-height:1.15;letter-spacing:-.035em;font-weight:500}
+.redes span{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.redes a:hover b{color:#fff}.redes a:hover span{text-decoration-thickness:2px}
+.sigue{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}
+.sigue a{display:flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+.gente{display:block;width:100%;height:clamp(90px,18vh,190px)}
+@media (max-width:760px){
+  header{padding:14px var(--pad)}.marca svg{width:180px}
+  main{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:14px}
+  h1{font-size:min(14.5vw,64px)}.listo{margin-top:16px}
+  .redes b{font-size:24px}.redes span{font-size:15px}
+}
