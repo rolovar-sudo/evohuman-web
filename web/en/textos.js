@@ -5,6 +5,7 @@ Object.assign(TXT, {
   necesidad: 'The need it meets', verNecesidades: 'See Maslow’s five needs', pone: 'What the organization brings',
   gana: 'What the organization gains', cambia: 'What the organization can change', evidencia: 'What the evidence says',
   anterior: 'Previous', siguiente: 'Next', verReferencias: 'See all references',
+  pilar: 'Pillar', cimiento: 'It is the foundation of the model', ejemplo: 'What it looks like in practice', elementos: 'Elements of the organization it brings together', cerebro: 'What it cares for in each person', delPlatter: 'Daily needs of the brain, according to the Healthy Mind Platter.', verModelo: 'See how it fits in the model',
   cierran: 'Under pressure, they close up.', crecen: 'Cared for, they grow.',
   dias: [
     'Day 1. We measure how you arrive and start with the why.',
@@ -154,6 +155,29 @@ const EN = {
       gana: 'Teams that decide without waiting for instructions, because they know what matters and how they are doing.',
       dice: ['Groups with specific, difficult goals performed better than those with vague goals. Self-centered individual goals lowered the group’s performance.', 'People who saw their work connected to the organization’s priorities stayed more engaged over time.', 'Plants that received consulting to improve their management practices raised productivity by 17% in the first year.'] }
   ],
+  pilares: [
+    { n: 'Leadership', l: 'Managers lead by example and care first.',
+      que: 'Managers model care and create the safety to speak up. The team learns from what they do.',
+      ejemplo: 'The leader doesn’t write at night and asks the team for feedback.' },
+    { n: 'Purpose, clarity and trust', l: 'Each person knows how their work creates value.',
+      que: 'Each person knows how their work creates value, understands the goals and the changes, and trusts what they are told.',
+      ejemplo: 'Every change is explained before it is carried out, with room for questions.' },
+    { n: 'Human connection', l: 'Belonging, community and quality relationships.',
+      que: 'Belonging, quality relationships and a community that helps when it is needed.',
+      ejemplo: 'Team rituals and in-person gatherings with a reason.' },
+    { n: 'Work design', l: 'A sustainable workload and time to think.',
+      que: 'A workload that can be sustained, time to think and meetings that make sense.',
+      ejemplo: 'Protected focus blocks and breaks between meetings.' },
+    { n: 'Environment and infrastructure', l: 'Physical and digital spaces made for the brain.',
+      que: 'Physical and digital spaces are designed around how the brain of the person using them works.',
+      ejemplo: 'Daylight, quiet zones and notifications under control.' },
+    { n: 'Human-centered change', l: 'Every change, at a pace people can absorb.',
+      que: 'Every change is designed and led with people’s experience in mind: how much certainty they have, how much they can decide and whether it feels fair to them.',
+      ejemplo: 'Visible sponsorship, leaders trained to support people and a pace that can be absorbed.' },
+    { n: 'Human-AI integration', l: 'AI speeds things up and the time freed goes back to people.',
+      que: 'The organization speeds up with AI and people learn to use it without experiencing it as a threat. The time freed up goes into human work.',
+      ejemplo: 'Redesign roles before automating them.' }
+  ],
   notas: {
     platter: 'A model of seven daily mental activities. It is a proposal by its authors, not an experiment.', maslow: 'The founding text of the theory. It rests on clinical observation, not on an experiment.', tay: 'Surveys in 123 countries. Shows association, not cause.',
     jensen: 'Review of 30 studies.', chellappa: '14-day laboratory experiment.', conn: 'Meta-analysis, about 38,000 people.', uehli: 'Meta-analysis of 27 studies, 268,332 people.', rosekind: 'Survey of 4,188 people at four companies.',
@@ -167,6 +191,7 @@ const EN = {
     kleingeld: 'Meta-analysis. The negative effect of individual goals comes from six comparisons.', biggs: '1,011 people in an Australian state police service, three surveys over 30 months.', bloom: 'Field experiment at large textile firms in India. It tests management practices in general, not only strategy deployment.'
   }
 };
+EN.pilares.forEach((t, k) => Object.assign(PILARES[k], t));
 EN.necesidades.forEach(([n, que, org], k) => Object.assign(NECESIDADES[k], { n, que, org }));
 [[PERSONA, EN.persona], [ORGANIZACION, EN.organizacion]].forEach(([base, textos]) => textos.forEach((t, k) => Object.assign(base[k], t, { dice: base[k].dice.map(([c], j) => [c, t.dice[j]]) })));
 Object.entries(EN.notas).forEach(([c, nota]) => { REF[c][0] = REF[c][0].replace(' y otros', ' et al.'); REF[c][5] = nota; });
