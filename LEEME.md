@@ -15,3 +15,7 @@ Sitio de EvoHuman · Organizational Wellness. Siete pantallas con una multitud e
 - Se dice "organizational wellness", nunca "corporate wellness".
 - Sin precios ni programas de pago por ahora (decisión del 22-dic-2026).
 - NyrvoOS no aparece en este sitio.
+
+## Contenido con evidencia
+
+Los factores de la persona, los elementos de la organización y todas las referencias viven en `web/contenido.js`. La numeración y la lista de referencias se arman solas a partir de ahí. Antes de agregar un estudio hay que leer al menos su resumen, comprobar el DOI y escribir hasta dónde llega el hallazgo. Si cambia `contenido.js` o `mundo.js`, sube el `?v=` en `index.html`.
