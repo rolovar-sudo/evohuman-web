@@ -271,5 +271,5 @@ const TXT = {
   ],
   datos: 'Revisa tu nombre, apellido y correo.', previa: 'Vista previa: el formulario enviará mensajes cuando la página esté publicada.',
   enviando: 'Enviando…', recibido: 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.', fallo: 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.',
-  correoMal: 'Revisa tu correo.', suscrito: 'Listo. Te enviamos un correo: ábrelo y confirma tu suscripción.', noSuscrito: 'No pudimos guardar tu suscripción. Intenta de nuevo.', confirmado: 'Tu suscripción está confirmada. Gracias.'
+  correoMal: 'Revisa tu correo.', suscrito: 'Listo. Te enviamos un correo: ábrelo y confirma tu suscripción.', noSuscrito: 'No pudimos guardar tu suscripción. Intenta de nuevo.'
 };

@@ -241,12 +241,12 @@
 
   // Newsletter: el formulario es de Brevo y pide confirmar por correo
   const news = $('form-news'), enNews = (c, t) => { $('estado-news').className = 'estado ancho ' + c; $('estado-news').textContent = t; };
-  const idioma = v => { try { return v ? localStorage.setItem('newsletter', v) : localStorage.getItem('newsletter'); } catch { return null; } };
+  const recuerda = v => { try { localStorage.setItem('newsletter', v); } catch {} }; // para que gracias/ abra en el mismo idioma
   news.addEventListener('submit', async e => {
     e.preventDefault();
     if (!news.EMAIL.value || !news.EMAIL.validity.valid) return enNews('error', TXT.correoMal);
     if (!/(^|\.)evohumanscience\.com$/.test(location.hostname)) return enNews('', TXT.previa);
-    const b = news.querySelector('.accion'); b.disabled = true; enNews('', TXT.enviando); idioma(document.documentElement.lang);
+    const b = news.querySelector('.accion'); b.disabled = true; enNews('', TXT.enviando); recuerda(document.documentElement.lang);
     let r;
     try { r = await fetch(news.action + '?isAjax=1', { method: 'POST', body: new FormData(news) }); }
     catch { b.disabled = false; return news.submit(); } // si el navegador no deja enviarlo desde aquí, va por la página de Brevo
@@ -257,10 +257,7 @@
     b.disabled = false;
   });
   pinta(); lee();
-  if (new URLSearchParams(location.search).get('suscripcion') === 'confirmada') { // Brevo siempre devuelve a la portada en español
-    if (idioma() === 'en' && document.documentElement.lang === 'es') location.replace('en/' + location.search);
-    else { history.replaceState(null, '', location.pathname + location.hash); $('p-proceso').showModal(); enNews('', TXT.confirmado); $('estado-news').scrollIntoView({ block: 'center' }); }
-  }
+  if (new URLSearchParams(location.search).get('suscripcion') === 'confirmada') location.replace('gracias/'); // destino anterior del correo de Brevo
 
   /* ---------- Mundo: una multitud de pie que se reorganiza con cada idea ---------- */
   const BG = ['#FF7A45', '#FFC9AE', '#EEF1EC', '#0E3B30', '#FFFFFF', '#D5D8D4', '#13201B', '#FF7A45'];
