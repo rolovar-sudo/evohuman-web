@@ -10,7 +10,7 @@ export const PAISES = {
 export const TEXTOS = [
   // Cabecera del documento
   ['<html lang="es">', '<html lang="en">'],
-  ['EvoHuman hace organizational wellness: potenciamos el desarrollo organizacional para alcanzar resultados sostenibles a través de organizaciones infinitas.', 'EvoHuman does organizational wellness: we power organizational development to achieve sustainable results through infinite organizations.'],
+  ['EvoHuman hace organizational wellness: potenciamos el desarrollo organizacional para alcanzar resultados sostenibles a través de organizaciones infinitas.', 'EvoHuman does organizational wellness: we drive organizational development to achieve sustainable results through infinite organizations.'],
   ['<link rel="canonical" href="https://evohumanscience.com/">', '<link rel="canonical" href="https://evohumanscience.com/en/">'],
   ['<meta property="og:url" content="https://evohumanscience.com/">', '<meta property="og:url" content="https://evohumanscience.com/en/">'],
   ['content="Las organizaciones son sistemas vivos."', 'content="Organizations are living systems."'],
@@ -23,7 +23,7 @@ export const TEXTOS = [
   ['>Esencia</a>', '>Essence</a>'], ['>Persona</a>', '>Person</a>'], ['>Modelo</a>', '>Model</a>'], ['>Organización</a>', '>Organization</a>'], ['>Equipos</a>', '>Teams</a>'], ['>Ahora</a>', '>Now</a>'], ['>Participa</a>', '>Join in</a>'],
   ['>Hablemos<', '>Let’s talk<'], ['>Cerrar<', '>Close<'],
   // Pantallas
-  ['>Potenciamos el desarrollo organizacional para alcanzar resultados sostenibles a través de organizaciones infinitas. <', '>We power organizational development to achieve sustainable results through infinite organizations. <'],
+  ['>Potenciamos el desarrollo organizacional para alcanzar resultados sostenibles a través de organizaciones infinitas. <', '>We drive organizational development to achieve sustainable results through infinite organizations. <'],
    ['¿Tu trabajo te gasta o te renueva?', 'Does your work drain you or renew you?'], ['Haz tu diagnóstico', 'Take your assessment'], ['Evalúa tu organización', 'Assess your organization'],
   ['Bajo presión, se cierran.', 'Under pressure, they close up.'], ['Cuando las cuidas, crecen.', 'Cared for, they grow.'], ['Mantén<br>presionado', 'Press<br>and hold'],
   ['Todo empieza en una persona.', 'It all starts with one person.'],
