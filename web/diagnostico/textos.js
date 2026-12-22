@@ -5,7 +5,12 @@ const D = {
     inicio: 'EvoHuman, ir a la portada', atras: 'Atrás', de: 'de', nose: 'No sé o no aplica', otraVez: 'Responder otra vez', otro: { persona: 'Hacer el de mi organización', organizacion: 'Hacer el mío' },
     compartir: 'Copiar enlace para compartir', copiado: 'Enlace copiado', nocopia: 'Copia esta dirección: ', guardar: 'Guardar como PDF',
     evidencia: 'Qué dice la evidencia', probar: 'Prueba esta semana', conversar: 'Conversa en el trabajo', senal: 'Señal de que falla', pregunta: 'Lleva esta pregunta a la dirección', paso: 'Primer cambio posible', dato: 'Dato que conviene mirar',
-    sinDato: 'Sin dato', nivel: 'Nivel', gente: 'Lo que vives', practica: 'Lo que hace la organización', tabla: 'Ver todas mis respuestas', continuar: 'Continuar', seguir: 'Sigue la construcción del modelo', hablar: 'Escribirnos'
+    sinDato: 'Sin dato', nivel: 'Nivel', gente: 'Lo que vives', practica: 'Lo que hace la organización', tabla: 'Ver todas mis respuestas', continuar: 'Continuar'
+  },
+  boletin: {
+    titulo: 'Sigue cómo se construye el modelo', texto: 'Un newsletter sobre organizational wellness. Solo enviamos tu correo, nunca tus respuestas.', correo: 'Tu correo', boton: 'Suscribirme',
+    acepta: 'Al suscribirte aceptas recibir el newsletter de EvoHuman. Te enviaremos un correo para confirmar y puedes darte de baja cuando quieras.',
+    revisa: 'Revisa tu correo.', enviando: 'Enviando…', listo: 'Listo. Te enviamos un correo: ábrelo y confirma tu suscripción.', error: 'No pudimos guardar tu suscripción. Intenta de nuevo.', previa: 'Vista previa: la suscripción funcionará cuando la página esté publicada.'
   },
   escala: ['Casi nunca', 'Pocas veces', 'A veces', 'Muchas veces', 'Casi siempre'],
   portada: {

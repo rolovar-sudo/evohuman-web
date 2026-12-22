@@ -1,6 +1,6 @@
 // Interfaz de los dos diagnósticos. Todo se calcula aquí: ninguna respuesta sale del navegador.
 {
-  const $ = document.getElementById('app'), base = document.body.dataset.base, U = D.ui, CLAVE = 'evohuman-diagnostico';
+  const $ = document.getElementById('app'), U = D.ui, CLAVE = 'evohuman-diagnostico';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const vacio = () => ({ tipo: null, i: 0, r: [], rol: null, causas: [], fase: 'portada' });
   let S = vacio();
@@ -61,10 +61,31 @@
   const evidencia = dice => { const [c, h] = dice[0], R = REF[c]; return `<h4>${U.evidencia}</h4><p>${h}</p><small><a href="${R[4]}" target="_blank" rel="noopener">${R[0]}${R[3] ? ', ' + R[3] : ''}</a>. ${R[5]}</small>`; };
   const figura = (n, v, pie, foco) => `<div class="${foco ? 'foco' : ''}"><small>${pie}</small><span class="cu${v === null ? ' vacio' : ''}" style="${v === null ? '--h:26%' : `--h:${[26, 34, 43, 52, 62][v]}%`}"></span><b lang="${document.documentElement.lang}">${n}</b></div>`;
   const tabla = () => `<section><details><summary>${U.tabla}</summary><table>${preguntas[S.tipo].map((p, k) => `<tr><td>${p}</td><td>${S.r[k] === null ? U.nose : D.escala[S.r[k]]}</td></tr>`).join('')}</table></details></section>`;
-  const cierre = T => `<section class="nopdf"><h2>${T.cierre[0]}</h2><p>${T.cierre[1]}</p><div class="acciones">
-      <button type="button" class="accion otro">${U.otro[S.tipo]}</button><a class="enlace" href="${base}#participa">${U.seguir}</a>
+  // Newsletter en Brevo: solo viaja el correo. La persona confirma desde el mensaje que recibe.
+  const BREVO = 'https://8cfcf2f1.sibforms.com/serve/MUIFANpRtTVQtkKGd3ubCTaF88zOGrSDWqJG2MOgSMMPVYPFPT1iAo4QKzJkbFleasJwcfYO4KTl--Gv6wo68qWy4xNuFcJYoAn7Mw7ppbQuV0s8CTis8JO2MKgJ_CeUyHB7mgDir0yMVsmrk9OsHxY-VyaW_fzg3Jidr0mBjIHHvNxmnpwBNtEAGVMkrco5A7HRBckd87rWhYsUaw==', B = D.boletin;
+  const boletin = () => `<section class="nopdf"><h2>${B.titulo}</h2><p>${B.texto}</p><form class="boletin" action="${BREVO}" method="post" novalidate>
+      <label for="b-correo">${B.correo}</label><div><input id="b-correo" name="EMAIL" type="email" autocomplete="email" maxlength="160" required><button class="accion">${B.boton}</button></div>
+      <input class="trampa" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple">
+      <p class="alcance">${B.acepta}</p><p class="estado" role="status"></p></form></section>`;
+  function conectaBoletin() {
+    const f = $.querySelector('.boletin'), di = t => { f.querySelector('.estado').textContent = t; }, b = f.querySelector('button');
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!f.EMAIL.checkValidity()) { di(B.revisa); return f.EMAIL.focus(); }
+      if ('previa' in document.body.dataset) return di(B.previa);
+      b.disabled = true; di(B.enviando);
+      let r;
+      try { r = await fetch(BREVO + '?isAjax=1', { method: 'POST', body: new FormData(f) }); } catch (x) { return f.submit(); } // sin respuesta: envío normal
+      const j = await r.json().catch(() => null), bien = r.ok && j && !(j.errors && Object.keys(j.errors).length) && j.success !== false;
+      di(bien ? B.listo : B.error); b.disabled = false;
+      if (bien) f.EMAIL.value = '';
+    };
+  }
+  const cierre = T => `${boletin()}<section class="nopdf"><h2>${T.cierre[0]}</h2><p>${T.cierre[1]}</p><div class="acciones">
+      <button type="button" class="accion otro">${U.otro[S.tipo]}</button>
       <button type="button" class="enlace copiar">${U.compartir}</button>${self === top ? `<button type="button" class="enlace guardar">${U.guardar}</button>` : ''}<button type="button" class="enlace repetir">${U.otraVez}</button></div><p class="copia" role="status"></p></section>`;
   const siguiente = T => {
+    conectaBoletin();
     alPulsar('.otro', () => empezar(S.tipo === 'persona' ? 'organizacion' : 'persona'));
     alPulsar('.repetir', () => empezar(S.tipo));
     alPulsar('.guardar', () => print());

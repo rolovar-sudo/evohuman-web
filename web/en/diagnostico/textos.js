@@ -4,7 +4,12 @@ const D = {
     inicio: 'EvoHuman, go to the home page', atras: 'Back', de: 'of', nose: 'I don’t know or it doesn’t apply', otraVez: 'Answer again', otro: { persona: 'Do the one for my organization', organizacion: 'Do my own' },
     compartir: 'Copy link to share', copiado: 'Link copied', nocopia: 'Copy this address: ', guardar: 'Save as PDF',
     evidencia: 'What the evidence says', probar: 'Try this week', conversar: 'Raise at work', senal: 'Sign that it is failing', pregunta: 'Take this question to leadership', paso: 'A possible first change', dato: 'A number worth checking',
-    sinDato: 'No data', nivel: 'Level', gente: 'What people experience', practica: 'What the organization does', tabla: 'See all my answers', continuar: 'Continue', seguir: 'Follow how the model is built', hablar: 'Write to us'
+    sinDato: 'No data', nivel: 'Level', gente: 'What people experience', practica: 'What the organization does', tabla: 'See all my answers', continuar: 'Continue'
+  },
+  boletin: {
+    titulo: 'Follow how the model is built', texto: 'A newsletter on organizational wellness. We only send your email address, never your answers.', correo: 'Your email', boton: 'Subscribe',
+    acepta: 'By subscribing you agree to receive the EvoHuman newsletter. We will email you to confirm, and you can unsubscribe at any time.',
+    revisa: 'Please check your email address.', enviando: 'Sending…', listo: 'Done. We sent you an email: open it and confirm your subscription.', error: 'We could not save your subscription. Please try again.', previa: 'Preview: subscribing will work once the page is live.'
   },
   escala: ['Almost never', 'Rarely', 'Sometimes', 'Often', 'Almost always'],
   portada: {

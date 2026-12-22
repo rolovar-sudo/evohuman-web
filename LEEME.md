@@ -35,3 +35,4 @@ Viven en `/diagnostico/` y `/en/diagnostico/`. Con `#persona` u `#organizacion` 
 - Preguntas y lecturas: `web/diagnostico/textos.js` y `web/en/diagnostico/textos.js`, en el mismo orden. Los nombres de los factores y la evidencia salen de `contenido.js`.
 - Reglas de lectura: `web/diagnostico/calculo.js`. Tras cambiar textos o reglas corre `node herramientas/probar-diagnostico.mjs` y sube el `?v=` en los dos `index.html`.
 - Las respuestas no salen del navegador y la página lo promete. Si algún día se guardan o se envían, hay que cambiar ese texto y pedir consentimiento antes.
+- El newsletter del final envía solo el correo al formulario de Brevo, con confirmación por correo. La dirección es pública; ninguna clave va en este repositorio.

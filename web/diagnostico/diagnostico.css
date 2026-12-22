@@ -102,6 +102,12 @@ td{border-top:1px solid #C9D2CC;padding:10px 16px 10px 0;vertical-align:top}td:l
 .accion{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;background:var(--tinta);color:#fff;font-weight:500;text-decoration:none}
 .accion:hover{background:var(--verde)}
 .enlace{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center}
+.boletin{margin-top:22px;max-width:640px}
+.boletin label{font-weight:600}
+.boletin div{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+.boletin input[type=email]{flex:1 1 240px;min-height:54px;padding:0 16px;font:inherit;color:inherit;background:#fff;border:1px solid #6B7A72;border-radius:4px}
+.boletin .estado{font-weight:500;min-height:1.5em;margin-top:8px}
+.trampa{position:absolute;left:-9999px}
 .alcance{color:#4C5A53;font-size:15px}
 .hoja .alcance{max-width:70ch;margin-left:0}
 
