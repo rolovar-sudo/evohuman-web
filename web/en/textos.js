@@ -147,7 +147,12 @@ const EN = {
       que: 'Policies say what the company truly values. Complying with the law on psychosocial risk is the starting point; after that comes reviewing the rules that no longer make sense.',
       cambia: ['Comply with each country’s regulations and use what they measure.', 'Rewrite with HR and legal the rules nobody understands.', 'Put psychological health on the leadership agenda.'],
       gana: 'Less legal risk and care that continues even when the manager changes.',
-      dice: ['Where senior management protected psychological health, a year later there was less exhaustion and more engagement, because work demands were more reasonable.', 'It recommends acting on working conditions, as well as supporting each person.'] }
+      dice: ['Where senior management protected psychological health, a year later there was less exhaustion and more engagement, because work demands were more reasonable.', 'It recommends acting on working conditions, as well as supporting each person.'] },
+    { n: 'Strategy deployment and results', l: 'Each person knows which goal they contribute to and sees how it is going.',
+      que: 'Strategy is useful when it reaches everyday work. Deploying it means turning a few priorities into goals that each team understands, discusses and can track. Business results and people’s wellbeing are reviewed together.',
+      cambia: ['Choose a few priorities a year and explain why those.', 'Talk goals through with each team before setting them.', 'Set team goals as well as individual ones.', 'Review progress in short meetings and solve what is in the way right there.', 'Track results and wellbeing on the same board.'],
+      gana: 'Teams that decide without waiting for instructions, because they know what matters and how they are doing.',
+      dice: ['Groups with specific, difficult goals performed better than those with vague goals. Self-centered individual goals lowered the group’s performance.', 'People who saw their work connected to the organization’s priorities stayed more engaged over time.', 'Plants that received consulting to improve their management practices raised productivity by 17% in the first year.'] }
   ],
   notas: {
     platter: 'A model of seven daily mental activities. It is a proposal by its authors, not an experiment.', maslow: 'The founding text of the theory. It rests on clinical observation, not on an experiment.', tay: 'Surveys in 123 countries. Shows association, not cause.',
@@ -158,7 +163,8 @@ const EN = {
     edmondson: '51 teams at a manufacturing company.', frazier: 'Meta-analysis of 136 samples, more than 22,000 people.', chiaburu: 'Meta-analysis of 161 samples, 77,954 people.', colquitt: 'Meta-analysis of 493 samples.', bradler: 'More than 300 people on a three-hour task.',
     humphrey: 'Meta-analysis of 259 studies, 219,625 people.', pencavel: 'Historical data from a munitions factory.', fan: '2,896 people at 141 organizations, six months.', allen: '24 people over six working days.', boubekri: 'Pilot study with 49 people.', bernstein: 'Before and after at two corporate headquarters.',
     degrip: 'Field experiment at a call center.', coch: 'Experiment with small groups at a clothing factory.', oreg: 'Review of 79 studies, from 1948 to 2007.', brynjolfsson: '5,172 customer service agents.', wu: 'Four online experiments, 3,562 people.', ocde: 'Surveys of employers and workers in finance and manufacturing in seven countries.',
-    dollard: 'Staff at 18 schools in Australia, 12 months.', harter: 'Meta-analysis of 7,939 business units at 36 companies.', bellet: 'Natural experiment at one company’s telephone sales centers.', woolley: '699 people in groups of two to five.', song: 'Randomized trial, 32,974 people, 18 months.', fleming: '46,336 people; compares groups, does not prove cause.'
+    dollard: 'Staff at 18 schools in Australia, 12 months.', harter: 'Meta-analysis of 7,939 business units at 36 companies.', bellet: 'Natural experiment at one company’s telephone sales centers.', woolley: '699 people in groups of two to five.', song: 'Randomized trial, 32,974 people, 18 months.', fleming: '46,336 people; compares groups, does not prove cause.',
+    kleingeld: 'Meta-analysis. The negative effect of individual goals comes from six comparisons.', biggs: '1,011 people in an Australian state police service, three surveys over 30 months.', bloom: 'Field experiment at large textile firms in India. It tests management practices in general, not only strategy deployment.'
   }
 };
 EN.necesidades.forEach(([n, que, org], k) => Object.assign(NECESIDADES[k], { n, que, org }));
