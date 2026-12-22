@@ -1,5 +1,5 @@
 <?php
-// Recibe el formulario "Solicitar entrada a la comunidad" de index.html y lo envía por correo.
+// Recibe el formulario de contacto de index.html y lo envía por correo.
 // No guarda nada en el servidor. Destino: hola@evohumanscience.com (cámbialo en $DESTINO).
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -48,7 +48,7 @@ $cuerpo = "Nueva solicitud desde evohumanscience.com\n\n"
         . "WhatsApp: " . $una_linea($whatsapp) . "\n"
         . "Rol: " . $una_linea($rol) . "\n"
         . "Le interesa: " . $una_linea($interes) . "\n\n"
-        . "Qué le gustaría cambiar:\n$mensaje\n";
+        . "Mensaje:\n$mensaje\n";
 $asunto = '=?UTF-8?B?' . base64_encode('Solicitud EvoHuman: ' . $una_linea("$nombre $apellido")) . '?=';
 $cabeceras = "From: EvoHuman <$REMITENTE>\r\n"
            . "Reply-To: $correo\r\n"
