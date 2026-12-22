@@ -50,7 +50,23 @@ const REF = {
   fleming: ['Fleming W. J.', 'Employee well-being outcomes from individual-level mental health interventions', 'Industrial Relations Journal', 2024, 'https://onlinelibrary.wiley.com/doi/10.1111/irj.12418', '46.336 personas; compara grupos, no prueba causa.'],
   kleingeld: ['Kleingeld A., van Mierlo H., Arends L.', 'The effect of goal setting on group performance: a meta-analysis', 'Journal of Applied Psychology', 2011, 'https://doi.org/10.1037/a0024315', 'Metaanálisis. El efecto negativo de las metas individuales sale de seis comparaciones.'],
   biggs: ['Biggs A., Brough P., Barbour J. P.', 'Strategic alignment with organizational priorities and work engagement: a multi-wave analysis', 'Journal of Organizational Behavior', 2014, 'https://doi.org/10.1002/job.1866', '1.011 personas de una policía estatal en Australia, tres encuestas en 30 meses.'],
-  bloom: ['Bloom N. y otros', 'Does management matter? Evidence from India', 'The Quarterly Journal of Economics', 2013, 'https://doi.org/10.1093/qje/qjs044', 'Experimento de campo en grandes empresas textiles de India. Evalúa prácticas de gestión en general, no solo el despliegue de la estrategia.']
+  bloom: ['Bloom N. y otros', 'Does management matter? Evidence from India', 'The Quarterly Journal of Economics', 2013, 'https://doi.org/10.1093/qje/qjs044', 'Experimento de campo en grandes empresas textiles de India. Evalúa prácticas de gestión en general, no solo el despliegue de la estrategia.'],
+  jdr: ['Bakker A. B., Demerouti E., Sanz-Vergel A.', 'Job demands-resources theory: ten years later', 'Annual Review of Organizational Psychology and Organizational Behavior', 2023, 'https://doi.org/10.1146/annurev-orgpsych-120920-053933', 'Revisión de la teoría y de una década de estudios.'],
+  siempre: ['Wendsche J. y otros', 'Always on, never done? How the mind recovers after a stressful workday?', 'German Journal of Human Resource Management', 2021, 'https://doi.org/10.1177/23970022211004598', 'Editorial que resume la investigación sobre desconexión y recuperación.'],
+  repenning: ['Repenning N. P., Sterman J. D.', 'Nobody ever gets credit for fixing problems that never happened', 'California Management Review', 2001, 'https://doi.org/10.2307/41166101', 'Modelo construido con casos de empresas. Trata de procesos, no de personas.'],
+  pletzer: ['Pletzer J. L. y otros', 'Constructive and destructive leadership in job demands-resources theory', 'Organizational Psychology Review', 2023, 'https://pure.eur.nl/ws/files/138412619/pletzer-et-al-2023-constructive-and-destructive-leadership-in-job-demands-resources-theory-a-meta-analytic-test-of-the.pdf', 'Metaanálisis. Muestra relación, no causa.'],
+  aust: ['Aust B. y otros', 'How effective are organizational-level interventions in improving the psychosocial work environment, health, and retention of workers?', 'Scandinavian Journal of Work, Environment & Health', 2023, 'https://doi.org/10.5271/sjweh.4097', 'Revisión de 52 revisiones. Evidencia fuerte en tiempos de trabajo y contradictoria en formación de líderes.'],
+  smart: ['Parker S. K., Knight C.', 'The SMART model of work design', 'Human Resource Management', 2024, 'https://doi.org/10.1002/hrm.22200', 'Tres estudios con encuestas; el mayor, de 1.107 personas.'],
+  flovik: ['Fløvik L., Knardahl S., Christensen J. O.', 'The effect of organizational changes on the psychosocial work environment', 'Frontiers in Psychology', 2019, 'https://doi.org/10.3389/fpsyg.2019.02845', '12.652 empleados en Noruega, con seguimiento a dos años.'],
+  ranganathan: ['Ranganathan A., Ye X. M.', 'AI doesn’t reduce work, it intensifies it', 'Harvard Business Review', 2026, 'https://www.physicianleaders.org/articles/ai-doesnt-reduce-work-it-intensifies-it', 'Ocho meses en una sola empresa tecnológica. Artículo de divulgación.'],
+  eldor: ['Eldor L., Hodor M., Cappelli P.', 'The limits of psychological safety: nonlinear relationships with performance', 'Organizational Behavior and Human Decision Processes', 2023, 'https://doi.org/10.1016/j.obhdp.2023.104255', 'Cinco estudios. El efecto aparece en tareas rutinarias.'],
+  mcewen: ['McEwen B. S.', 'Protective and damaging effects of stress mediators: central role of the brain', 'Dialogues in Clinical Neuroscience', 2006, 'https://doi.org/10.31887/DCNS.2006.8.4/bmcewen', 'Revisión.'],
+  niosh: ['NIOSH', 'Hierarchy of controls applied to Total Worker Health', 'Centers for Disease Control and Prevention', '', 'https://www.cdc.gov/niosh/twh/php/hierarchy/', 'Marco conceptual para ordenar acciones, no un estudio.'],
+  giovanis: ['Giovanis E. y otros', 'Systematic review update of organisational-level mental health promotion interventions', 'International Archives of Occupational and Environmental Health', 2026, 'https://doi.org/10.1007/s00420-025-02193-0', 'Revisión de seis ensayos controlados, casi todos en salud.'],
+  iso: ['ISO', 'ISO 45003: Psychological health and safety at work', 'International Organization for Standardization', 2021, 'https://www.iso.org/standard/64283.html', 'Norma con directrices, no un estudio.'],
+  hero: ['Salanova M. y otros', 'Contributions from positive organizational psychology to develop healthy and resilient organizations', 'Papeles del Psicólogo', 2016, 'https://www.papelesdelpsicologo.es/English/2773.pdf', 'Presenta el modelo HERO y los estudios de sus autores.'],
+  shingo: ['Shingo Institute', 'The Shingo Model', 'Utah State University', '', 'https://shingo.org/shingo-model/', 'Modelo de excelencia organizacional, no un estudio.'],
+  bennett: ['Bennett J. B., Banks C., Chan A.', 'An integrated framework for organizational well-being', 'Handbook of Occupational Health Psychology', 2024, 'https://healthyworkplaces.berkeley.edu/sites/default/files/publications/an_integrated_framework_for_organizational_well-being.pdf', 'Capítulo que propone un marco teórico.']
 };
 
 // n: nombre · que: qué es · cambia: qué puede cambiar la organización · gana: qué gana · dice: [estudio, hallazgo con su límite] · hmp: está en el Healthy Mind Platter
@@ -217,12 +233,12 @@ const PILARES = [
   { n: 'Propósito, claridad y confianza', l: 'Cada persona sabe cómo su trabajo crea valor.', nec: ['Concentración', 'Descanso'], org: ['p1', 'p8', 'p12'],
     que: 'Cada persona sabe cómo su trabajo crea valor, entiende los objetivos y los cambios, y confía en lo que se le dice.',
     ejemplo: 'Cada cambio se explica antes de ejecutarse, con espacio para preguntas.' },
-  { n: 'Conexión humana', l: 'Pertenencia, comunidad y relaciones de calidad.', nec: ['Conexión', 'Juego'], org: ['p2'],
-    que: 'Pertenencia, relaciones de calidad y una comunidad que ayuda cuando hace falta.',
-    ejemplo: 'Rituales de equipo y encuentros presenciales con un motivo.' },
   { n: 'Diseño del trabajo', l: 'Carga sostenible y tiempo para pensar.', nec: ['Concentración', 'Descanso', 'Sueño'], org: ['p3', 'p9'],
     que: 'Una carga que se puede sostener, tiempo para pensar y reuniones con sentido.',
     ejemplo: 'Bloques de concentración protegidos y pausas entre reuniones.' },
+  { n: 'Conexión humana', l: 'Pertenencia, comunidad y relaciones de calidad.', nec: ['Conexión', 'Juego'], org: ['p2'],
+    que: 'Pertenencia, relaciones de calidad y una comunidad que ayuda cuando hace falta.',
+    ejemplo: 'Rituales de equipo y encuentros presenciales con un motivo.' },
   { n: 'Entorno e infraestructura', l: 'Espacios físicos y digitales hechos para el cerebro.', nec: ['Movimiento', 'Concentración', 'Descanso'], org: ['p4'],
     que: 'Los espacios físicos y digitales se diseñan a partir de cómo funciona el cerebro de quien los usa.',
     ejemplo: 'Luz natural, zonas silenciosas y notificaciones bajo control.' },
@@ -244,7 +260,7 @@ const TXT = {
   necesidad: 'Qué necesidad atiende', verNecesidades: 'Ver las cinco necesidades de Maslow', pone: 'Lo que pone la organización',
   gana: 'Qué gana la organización', cambia: 'Qué puede cambiar la organización', evidencia: 'Qué dice la evidencia',
   anterior: 'Anterior', siguiente: 'Siguiente', verReferencias: 'Ver todas las referencias',
-  pilar: 'Pilar', cimiento: 'Es el cimiento del modelo', ejemplo: 'Cómo se ve en la práctica', elementos: 'Elementos de la organización que reúne', cerebro: 'Qué cuida en cada persona', delPlatter: 'Necesidades diarias del cerebro, según el Healthy Mind Platter.', verModelo: 'Ver cómo encaja en el modelo',
+  pilar: 'Pilar', ejemplo: 'Cómo se ve en la práctica', elementos: 'Elementos de la organización que reúne', cerebro: 'Qué cuida en cada persona', delPlatter: 'Necesidades diarias del cerebro, según el Healthy Mind Platter.', verModelo: 'Ver cómo encaja en el modelo',
   cierran: 'Bajo presión, se cierran.', crecen: 'Cuando las cuidas, crecen.',
   dias: [
     'Día 1. Medimos cómo llegas y empezamos por el porqué.',
@@ -254,5 +270,6 @@ const TXT = {
     'Día 5. Volvemos a medir y te llevas un plan de 90 días.'
   ],
   datos: 'Revisa tu nombre, apellido y correo.', previa: 'Vista previa: el formulario enviará mensajes cuando la página esté publicada.',
-  enviando: 'Enviando…', recibido: 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.', fallo: 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.'
+  enviando: 'Enviando…', recibido: 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.', fallo: 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.',
+  correoMal: 'Revisa tu correo.', suscrito: 'Listo. Te enviamos un correo: ábrelo y confirma tu suscripción.', noSuscrito: 'No pudimos guardar tu suscripción. Intenta de nuevo.', confirmado: 'Tu suscripción está confirmada. Gracias.'
 };
