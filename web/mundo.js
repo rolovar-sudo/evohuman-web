@@ -243,6 +243,15 @@
       p10: k => { const f = Math.floor((Math.sqrt(8 * k + 1) - 1) / 2), c = k - f * (f + 1) / 2; return [(f - 14) * .4, (c - f / 2) * .24]; },
       // Políticas: un marco que sostiene
       p11: k => { const m = k % 3, q = Math.floor(k / 3), a = 5.4 - m * .5, b = 2.5 - m * .42, L = 4 * (a + b); let u = (q + .5) / 140 * L; if (u < 2 * a) return [u - a, -b]; u -= 2 * a; if (u < 2 * b) return [a, u - b]; u -= 2 * b; if (u < 2 * a) return [a - u, b]; return [-a, b - (u - 2 * a)]; },
+      // Despliegue: una meta adelante, tres frentes y nueve equipos que se abren hacia el fondo
+      p12: k => {
+        const z0 = 3.3, z1 = 1.75, z2 = .55, frente = m => (m - 1) * 3.9, equipo = e => (e - 4) * 1.3;
+        if (k < 6) { const p = giraA(k ? .34 : 0, k / 5 * TAU); return [p[0], z0 + p[1]]; }
+        if ((k -= 6) < 39) { const q = k % 13, p = q ? giraA(q < 5 ? .24 : .48, q < 5 ? q / 4 * TAU : (q - 5) / 8 * TAU) : [0, 0]; return [frente(Math.floor(k / 13)) + p[0], z1 + p[1]]; }
+        if ((k -= 39) < 51) { const m = k < 5 ? 1 : k % 2 * 2, u = m === 1 ? .32 + k / 4 * .3 : .13 + Math.floor((k - 5) / 2) / 22 * .72; return [frente(m) * u, z0 + (z1 - z0) * u]; }
+        if ((k -= 51) < 45) { const e = Math.floor(k / 5), a = frente(Math.floor(e / 3)), u = .45 + k % 5 / 4 * .45; return [a + (equipo(e) - a) * u, z1 + (z2 - z1) * u]; }
+        k -= 45; const e = k % 9, q = Math.floor(k / 9); return [equipo(e) + (q % 3 - 1) * .3, z2 - Math.floor(q / 3) * .33];
+      },
       // Equipos: 42 cuñas de diez, todas hacia el mismo lado
       equipos: k => { const e = Math.floor(k / 10), q = k % 10, f = q < 1 ? 0 : q < 3 ? 1 : q < 6 ? 2 : 3, c = q - f * (f + 1) / 2 - f / 2, fila = Math.floor(e / 7); return [(e % 7 - 3) * 2.15 + (fila % 2 - .5) * 1.05 + .55 - f * .36, (fila - 2.5) * 1.55 + c * .36]; },
       // Rewire: cinco círculos que se van conectando, uno por día
@@ -361,7 +370,7 @@
         }
         g.s += (s - g.s) * ap(14);
         P.set(x, y, g.z); q1.setFromEuler(eu.set(0, 0, rz)); S.set(g.s * ancho, g.s, g.s * ancho); m4.compose(P, q1, S); cuerpo.setMatrixAt(k, m4); cabeza.setMatrixAt(k, m4);
-        const n = piramide ? nivel(k) : -1, blanco = piramide ? (n < 0 ? 0 : E.nec < 0 ? (quieto ? 1 : .15 + .85 * sua(.7 + n * .5, 1.4 + n * .5, seg)) : n === E.nec ? 1 : .22) : i === 1 ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
+        const n = piramide ? nivel(k) : -1, blanco = piramide ? (n < 0 ? 0 : E.nec < 0 ? (quieto ? 1 : .15 + .85 * sua(.7 + n * .5, 1.4 + n * .5, seg)) : n === E.nec ? 1 : .22) : i === 1 ? (k === 0 ? 1 : k < 29 && E.sentido > 8 ? .55 : 0) : i === 3 ? (k % 10 ? g.luz : 1) : i === 5 ? (conecta(k) ? 1 : g.luz) : i === 2 ? (forma === 'p0' ? k === 0 : forma === 'p7' ? k < 30 : forma === 'p12' ? k < 45 : g.chispa) ? 1 : g.luz : i === 6 && k % 3 ? (k === 1 || k % 3 === 2 && Math.floor(k / 3) % 14 > 6 ? 1 : g.luz) : Math.max(g.chispa ? 1 : 0, g.luz);
         K.copy(pal[2]).lerp(pal[3], blanco); cuerpo.setColorAt(k, K); cabeza.setColorAt(k, K);
       });
       [cuerpo, cabeza].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });

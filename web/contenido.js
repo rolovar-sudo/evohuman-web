@@ -47,7 +47,10 @@ const REF = {
   bellet: ['Bellet C. S., De Neve J.-E., Ward G.', 'Does employee happiness have an impact on productivity?', 'Management Science', 2024, 'https://doi.org/10.1287/mnsc.2023.4766', 'Experimento natural en los centros de venta telefónica de una empresa.'],
   woolley: ['Woolley A. W. y otros', 'Evidence for a collective intelligence factor in the performance of human groups', 'Science', 2010, 'https://doi.org/10.1126/science.1193147', '699 personas en grupos de dos a cinco.'],
   song: ['Song Z., Baicker K.', 'Effect of a workplace wellness program on employee health and economic outcomes', 'JAMA', 2019, 'https://doi.org/10.1001/jama.2019.3307', 'Ensayo aleatorizado, 32.974 personas, 18 meses.'],
-  fleming: ['Fleming W. J.', 'Employee well-being outcomes from individual-level mental health interventions', 'Industrial Relations Journal', 2024, 'https://onlinelibrary.wiley.com/doi/10.1111/irj.12418', '46.336 personas; compara grupos, no prueba causa.']
+  fleming: ['Fleming W. J.', 'Employee well-being outcomes from individual-level mental health interventions', 'Industrial Relations Journal', 2024, 'https://onlinelibrary.wiley.com/doi/10.1111/irj.12418', '46.336 personas; compara grupos, no prueba causa.'],
+  kleingeld: ['Kleingeld A., van Mierlo H., Arends L.', 'The effect of goal setting on group performance: a meta-analysis', 'Journal of Applied Psychology', 2011, 'https://doi.org/10.1037/a0024315', 'Metaanálisis. El efecto negativo de las metas individuales sale de seis comparaciones.'],
+  biggs: ['Biggs A., Brough P., Barbour J. P.', 'Strategic alignment with organizational priorities and work engagement: a multi-wave analysis', 'Journal of Organizational Behavior', 2014, 'https://doi.org/10.1002/job.1866', '1.011 personas de una policía estatal en Australia, tres encuestas en 30 meses.'],
+  bloom: ['Bloom N. y otros', 'Does management matter? Evidence from India', 'The Quarterly Journal of Economics', 2013, 'https://doi.org/10.1093/qje/qjs044', 'Experimento de campo en grandes empresas textiles de India. Evalúa prácticas de gestión en general, no solo el despliegue de la estrategia.']
 };
 
 // n: nombre · que: qué es · cambia: qué puede cambiar la organización · gana: qué gana · dice: [estudio, hallazgo con su límite] · hmp: está en el Healthy Mind Platter
@@ -198,7 +201,12 @@ const ORGANIZACION = [
     que: 'Las políticas dicen lo que la empresa de verdad valora. Cumplir la ley de riesgo psicosocial es el punto de partida; después toca revisar las reglas que perdieron el sentido.',
     cambia: ['Cumplir la norma de cada país y usar lo que mide.', 'Reescribir con Recursos Humanos y legal las reglas que nadie entiende.', 'Poner la salud psicológica en la agenda de la dirección.'],
     gana: 'Menos riesgo legal y un cuidado que sigue aunque cambie el jefe.',
-    dice: [['dollard', 'Donde la dirección protegía la salud psicológica, un año después había menos agotamiento y más compromiso, porque las exigencias del trabajo eran más razonables.'], ['oms', 'Recomienda actuar sobre las condiciones de trabajo, además de apoyar a cada persona.']] }
+    dice: [['dollard', 'Donde la dirección protegía la salud psicológica, un año después había menos agotamiento y más compromiso, porque las exigencias del trabajo eran más razonables.'], ['oms', 'Recomienda actuar sobre las condiciones de trabajo, además de apoyar a cada persona.']] },
+  { n: 'Despliegue estratégico y resultados', f: 'p12', l: 'Cada persona sabe a qué meta aporta y ve cómo va.',
+    que: 'La estrategia sirve cuando llega al trabajo de todos los días. Desplegarla es convertir pocas prioridades en metas que cada equipo entiende, discute y puede seguir. Los resultados del negocio y el bienestar de la gente se revisan juntos.',
+    cambia: ['Elegir pocas prioridades al año y explicar por qué esas.', 'Conversar las metas con cada equipo antes de fijarlas.', 'Poner metas de equipo además de las individuales.', 'Revisar el avance en reuniones cortas y resolver ahí lo que frena.', 'Llevar resultados y bienestar en el mismo tablero.'],
+    gana: 'Equipos que deciden sin esperar instrucciones, porque saben qué importa y cómo van.',
+    dice: [['kleingeld', 'Los grupos con metas específicas y difíciles rindieron más que los que tenían metas vagas. Las metas individuales centradas en uno mismo bajaron el rendimiento del grupo.'], ['biggs', 'Quienes veían su trabajo conectado con las prioridades de la organización mantenían más compromiso con el tiempo.'], ['bloom', 'Las fábricas que recibieron asesoría para mejorar sus prácticas de gestión subieron su productividad 17% en el primer año.']] }
 ];
 
 // El nombre en español es la clave que usa mundo.js, también en la versión en inglés

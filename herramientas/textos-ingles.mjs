@@ -2,9 +2,9 @@
 export const IGUALES = ['EvoHuman · Organizational Wellness', 'Organizational Wellness', 'Healthy Mind Platter', 'High Performance Teams', 'Rewire', 'Coming soon', '@rolovar', 'hola@evohumanscience.com', 'Organizational Wellness, the key enabler for sustainable excellence', 'ES', 'EN'];
 
 export const PAISES = {
-  Alemania: 'Germany', Argentina: 'Argentina', Bélgica: 'Belgium', Brasil: 'Brazil', Chile: 'Chile', China: 'China', Colombia: 'Colombia', 'Costa Rica': 'Costa Rica', Ecuador: 'Ecuador', Egipto: 'Egypt',
-  'El Salvador': 'El Salvador', 'Emiratos Árabes Unidos': 'United Arab Emirates', España: 'Spain', 'Estados Unidos': 'United States', Francia: 'France', Guatemala: 'Guatemala', India: 'India', Inglaterra: 'England', Japón: 'Japan', Malasia: 'Malaysia',
-  Marruecos: 'Morocco', México: 'Mexico', 'Países Bajos': 'Netherlands', Panamá: 'Panama', Perú: 'Peru', Rumania: 'Romania', Singapur: 'Singapore'
+  Alemania: 'Germany', Argentina: 'Argentina', Brasil: 'Brazil', Chile: 'Chile', China: 'China', Colombia: 'Colombia', 'Costa Rica': 'Costa Rica', Ecuador: 'Ecuador', Egipto: 'Egypt',
+  'El Salvador': 'El Salvador', 'Emiratos Árabes Unidos': 'United Arab Emirates', España: 'Spain', 'Estados Unidos': 'United States', Francia: 'France', Guatemala: 'Guatemala', India: 'India', Inglaterra: 'England', Italia: 'Italy', Japón: 'Japan', Malasia: 'Malaysia',
+  Marruecos: 'Morocco', México: 'Mexico', 'Países Bajos': 'Netherlands', Panamá: 'Panama', Perú: 'Peru', 'Puerto Rico': 'Puerto Rico', Rumania: 'Romania'
 };
 
 export const TEXTOS = [
@@ -40,7 +40,7 @@ export const TEXTOS = [
   ['Quién está detrás', 'Who is behind it'], ['Referencias científicas', 'Scientific references'],
   // Seguir el proceso
   ['Un modelo que se construye a la vista', 'A model built in plain sight'], ['Contamos lo que vamos haciendo, también lo que no sale a la primera.', 'We share what we are doing, including what doesn’t work the first time.'],
-  ['Lo que ya está', 'What is done'], ['La tesis, doce factores de la persona y doce elementos de la organización.', 'The thesis, twelve factors of the person and twelve elements of the organization.'],
+  ['Lo que ya está', 'What is done'], ['La tesis, doce factores de la persona y trece elementos de la organización.', 'The thesis, twelve factors of the person and thirteen elements of the organization.'],
   ['En lo que estamos', 'What we are working on'], ['Construir el modelo y la forma de medirlo.', 'Building the model and the way to measure it.'],
   ['Lo que sigue', 'What comes next'], ['Ponerlo a prueba con organizaciones aliadas y contar lo que salga.', 'Testing it with partner organizations and sharing what comes out.'],
   ['Puedes seguirlo en Instagram, en <a', 'You can follow it on Instagram, at <a'], ['</a>, o pedir que te escribamos.', '</a>, or ask us to write to you.'], ['Quiero recibir los avances', 'Send me the updates'],
