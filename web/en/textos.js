@@ -15,7 +15,8 @@ Object.assign(TXT, {
     'Day 5. We measure again and you leave with a 90-day plan.'
   ],
   datos: 'Please check your first name, last name and email.', previa: 'Preview: the form will send messages once the page is live.',
-  enviando: 'Sending…', recibido: 'We got your message. We’ll reply within 48 hours.', fallo: 'We couldn’t send it. Please write to hola@evohumanscience.com.'
+  enviando: 'Sending…', recibido: 'We got your message. We’ll reply within 48 hours.', fallo: 'We couldn’t send it. Please write to hola@evohumanscience.com.',
+  correoMal: 'Please check your email.', suscrito: 'Done. We sent you an email: open it and confirm your subscription.', noSuscrito: 'We could not save your subscription. Please try again.', confirmado: 'Your subscription is confirmed. Thank you.'
 });
 
 const EN = {

@@ -199,6 +199,7 @@ dialog dd{color:#4C5A53;margin-top:2px}
 .accion:hover{background:#0E3B30}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
 .campo{display:grid;gap:4px}.ancho{grid-column:1/-1}
+#form-news{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-top:10px}.permiso{font-size:14px;margin:0}
 label{font-size:15px;font-weight:500}
 input,select,textarea{width:100%;font:17px 'Instrument Sans',Arial,sans-serif;color:var(--tinta);background:#fff;border:0;border-bottom:1.5px solid #75857C;border-radius:0;padding:10px 0;min-height:48px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:#FF7A45;box-shadow:0 1.5px 0 #FF7A45}
@@ -256,7 +257,7 @@ textarea{min-height:92px;resize:vertical}
   .puertas small{font-size:15px;margin-top:4px;max-width:none}
   .pie{bottom:14px;gap:0 20px;font-size:15px}
   #participa .redes{bottom:102px;gap:0;flex-wrap:nowrap;justify-content:space-between;font-size:min(14.5px,3.75vw);letter-spacing:-.01em}
-  form{grid-template-columns:minmax(0,1fr)}
+  form,#form-news{grid-template-columns:minmax(0,1fr)}#form-news .accion{justify-self:start}
 }
 @media (max-width:760px) and (max-height:680px){.puertas{top:calc(118px + 1.88*min(12.4vw,9vh))}.puertas button{padding:4px 0}.puertas small{font-size:14px;line-height:1.25;margin-top:2px}.pie{bottom:6px}#participa .redes{bottom:92px}}
 @media (max-width:760px) and (max-height:600px){.puertas small{display:none}}
@@ -342,7 +343,7 @@ textarea{min-height:92px;resize:vertical}
   <section class="escena" id="participa">
     <h2>Lo estamos construyendo.</h2>
     <div class="puertas">
-      <button data-panel="p-proceso"><b>Sigue el proceso</b><small>Contamos en público cómo se construye el modelo.</small></button>
+      <button data-panel="p-proceso"><b>Sigue el proceso</b><small>En redes y en nuestro newsletter.</small></button>
       <button data-panel="p-conferencia"><b>¿Te interesa una conferencia?</b><small>Para tu evento o tu equipo directivo.</small></button>
       <button data-panel="p-alianza"><b>Crea una alianza</b><small>Con quien quiera ponerlo a prueba con nosotros.</small></button>
     </div>
@@ -363,10 +364,18 @@ textarea{min-height:92px;resize:vertical}
     <div><dt>En lo que estamos</dt><dd>Construir el índice con el que se va a medir.</dd></div>
     <div><dt>Lo que sigue</dt><dd>Ponerlo a prueba con organizaciones aliadas y contar lo que salga.</dd></div>
   </dl>
+  <h4 id="t-news">Recibe el newsletter</h4>
+  <form id="form-news" action="https://8cfcf2f1.sibforms.com/serve/MUIFANpRtTVQtkKGd3ubCTaF88zOGrSDWqJG2MOgSMMPVYPFPT1iAo4QKzJkbFleasJwcfYO4KTl--Gv6wo68qWy4xNuFcJYoAn7Mw7ppbQuV0s8CTis8JO2MKgJ_CeUyHB7mgDir0yMVsmrk9OsHxY-VyaW_fzg3Jidr0mBjIHHvNxmnpwBNtEAGVMkrco5A7HRBckd87rWhYsUaw==" method="post" aria-labelledby="t-news" novalidate>
+    <div class="campo"><label for="n-correo">Correo</label><input id="n-correo" type="email" name="EMAIL" required maxlength="160" autocomplete="email"></div>
+    <button class="accion" type="submit">Suscribirme</button>
+    <div class="trampa" aria-hidden="true"><label for="n-trampa">No llenar</label><input id="n-trampa" type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple">
+    <p class="ancho permiso">Al suscribirte aceptas recibir el newsletter de EvoHuman. Te enviaremos un correo para confirmar y puedes darte de baja cuando quieras.</p>
+    <p class="estado ancho" id="estado-news" role="status"></p>
+  </form>
   <h4>Síguelo en redes</h4>
   <nav class="redes" aria-label="EvoHuman en redes sociales"><a href="https://www.linkedin.com/company/evohuman-organizational-wellness/" target="_blank" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/evohuman_ow/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@EvoHuman_OW" target="_blank" rel="me noopener">YouTube</a><a href="https://www.tiktok.com/@evohuman.org.well" target="_blank" rel="me noopener">TikTok</a><a href="https://www.facebook.com/61597593853649" target="_blank" rel="me noopener">Facebook</a></nav>
   <p>Rolando cuenta el día a día en Instagram, en <a href="https://www.instagram.com/rolovar/">@rolovar</a>.</p>
-  <p><button class="accion" data-panel="p-contacto" data-interes="Seguir el proceso">Quiero recibir los avances</button></p>
 </dialog>
 
 <dialog id="p-conferencia" aria-labelledby="t2"><button class="cerrar">Cerrar</button>
@@ -474,9 +483,9 @@ textarea{min-height:92px;resize:vertical}
 </dialog>
 
 <script src="three.min.js?v=20261222"></script>
-<script src="contenido.js?v=20261222h"></script>
-<script src="modelo.js?v=20261222h"></script>
-<script src="mundo.js?v=20261222h"></script>
+<script src="contenido.js?v=20261222i"></script>
+<script src="modelo.js?v=20261222i"></script>
+<script src="mundo.js?v=20261222i"></script>
 <!-- Metricool: cuenta las visitas -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"be5baa44183108897832c2c3dbc425f8"})});</script>
 </body>
