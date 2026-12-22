@@ -6,26 +6,19 @@
   const E = { i: 0, presion: false, sentido: -1, nec: -1, desde: 0, pilar: 0, giro: 0, con: false, puerta: 0, dia: 0 };
 
   /* ---------- Interfaz ---------- */
-  const DIAS = [
-    'Día 1. Medimos cómo llegas y empezamos por el porqué.',
-    'Día 2. Movimiento, meditación, descanso y comida.',
-    'Día 3. Ejercicios cognitivos y tu actividad cerebral en tiempo real.',
-    'Día 4. Comunicación, creatividad y tu forma de dirigir.',
-    'Día 5. Volvemos a medir y te llevas un plan de 90 días.'
-  ];
-  const SUENO = PERSONA.findIndex(t => t.n === 'Sueño');
+  const SUENO = PERSONA.findIndex(t => t.id === 'Sueño');
   const NE = ORGANIZACION.length;
   const boton = t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.n; b.setAttribute('aria-pressed', false); return b; };
   const botP = PERSONA.map(boton), botO = ORGANIZACION.map(boton);
   ['Cuerpo', 'Mente', 'Vida'].forEach(g => {
-    const d = document.createElement('div'), h = document.createElement('h3'); h.textContent = g; d.append(h);
+    const d = document.createElement('div'), h = document.createElement('h3'); h.textContent = TXT.grupos[g]; d.append(h);
     PERSONA.forEach((t, k) => { if (t.g === g) d.append(botP[k]); }); $('factores').append(d);
   });
   botO.forEach(b => { const li = document.createElement('li'); li.append(b); $('elementos').append(li); });
 
   // Referencias: se numeran en el orden en que aparecen en la página
   const cita = [...new Set(['platter', 'maslow', 'tay', ...[...PERSONA, ...ORGANIZACION].flatMap(t => t.dice.map(d => d[0])), ...Object.keys(REF)])];
-  const sube = c => `<a class="sube" href="${REF[c][4]}" target="_blank" rel="noopener" aria-label="Referencia ${cita.indexOf(c) + 1}: ${REF[c][0]}">${cita.indexOf(c) + 1}</a>`;
+  const sube = c => `<a class="sube" href="${REF[c][4]}" target="_blank" rel="noopener" aria-label="${TXT.referencia} ${cita.indexOf(c) + 1}: ${REF[c][0]}">${cita.indexOf(c) + 1}</a>`;
   document.querySelectorAll('cite[data-ref]').forEach(x => { x.outerHTML = sube(x.dataset.ref); });
   $('refs').innerHTML = cita.map((c, k) => { const [au, ti, re, an, url, no] = REF[c]; return `<li><span>${k + 1}</span><span>${au} <a href="${url}" target="_blank" rel="noopener" lang="en">${ti}</a>. ${re}${an ? ', ' + an : ''}.<small>${no}</small></span></li>`; }).join('');
 
@@ -33,14 +26,14 @@
   const tema = (lista, k) => {
     const n = lista.length, t = lista[k = (k + n) % n], ant = (k + n - 1) % n, sig = (k + 1) % n;
     if (lista === PERSONA) { E.sentido = k; E.desde = performance.now(); } else { E.giro = E.pilar = k; }
-    $('tema').innerHTML = `<span class="donde">${k + 1} de ${n}${t.g ? ', ' + t.g.toLowerCase() : ''}</span>
-      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${t.hmp ? `<p>Es una de las siete actividades del Healthy Mind Platter.${sube('platter')}</p>` : ''}
-      ${t.atiende ? `<h4>Qué necesidad atiende</h4><p>${NECESIDADES[t.nec].n}. ${t.atiende}${sube('maslow')}</p><button type="button" class="enlace" data-panel="p-maslow">Ver las cinco necesidades de Maslow</button>` : ''}
-      <h4>Qué gana la organización</h4><p class="gana">${t.gana}</p>
-      <h4>Qué puede cambiar la organización</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>
-      <h4>Qué dice la evidencia</h4><dl class="estudios">${t.dice.map(([c, x]) => `<div><dt>${REF[c][0]}${REF[c][3] ? ', ' + REF[c][3] : ''}${sube(c)}</dt><dd>${x}</dd></div>`).join('')}</dl>
-      <div class="paso"><button type="button" data-ir="${ant}">Anterior<br>${lista[ant].n}</button><button type="button" data-ir="${sig}">Siguiente<br>${lista[sig].n}</button></div>
-      <button type="button" class="enlace" data-panel="p-referencias">Ver todas las referencias</button>`;
+    $('tema').innerHTML = `<span class="donde">${k + 1} ${TXT.de} ${n}${t.g ? ', ' + TXT.grupos[t.g].toLowerCase() : ''}</span>
+      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${t.hmp ? `<p>${TXT.platter}${sube('platter')}</p>` : ''}
+      ${t.atiende ? `<h4>${TXT.necesidad}</h4><p>${NECESIDADES[t.nec].n}. ${t.atiende}${sube('maslow')}</p><button type="button" class="enlace" data-panel="p-maslow">${TXT.verNecesidades}</button>` : ''}
+      <h4>${TXT.gana}</h4><p class="gana">${t.gana}</p>
+      <h4>${TXT.cambia}</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h4>${TXT.evidencia}</h4><dl class="estudios">${t.dice.map(([c, x]) => `<div><dt>${REF[c][0]}${REF[c][3] ? ', ' + REF[c][3] : ''}${sube(c)}</dt><dd>${x}</dd></div>`).join('')}</dl>
+      <div class="paso"><button type="button" data-ir="${ant}">${TXT.anterior}<br>${lista[ant].n}</button><button type="button" data-ir="${sig}">${TXT.siguiente}<br>${lista[sig].n}</button></div>
+      <button type="button" class="enlace" data-panel="p-referencias">${TXT.verReferencias}</button>`;
     $('tema').querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => { tema(lista, +b.dataset.ir); $('p-tema').querySelector('.cerrar').focus({ preventScroll: true }); }));
     pinta(); if (!$('p-tema').open) $('p-tema').showModal(); $('p-tema').scrollTop = 0;
   };
@@ -55,7 +48,7 @@
     const li = document.createElement('li'), d = document.createElement('div');
     li.innerHTML = `<h4>${k + 1}. ${t.n}</h4><p>${t.que}</p>`;
     PERSONA.forEach((f, j) => { if (f.nec !== k) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = f.n; b.addEventListener('click', () => { $('p-maslow').close(); tema(PERSONA, j); }); d.append(b); });
-    li.append(d); li.insertAdjacentHTML('beforeend', `<small>Lo que pone la organización: ${t.org}.</small>`);
+    li.append(d); li.insertAdjacentHTML('beforeend', `<small>${TXT.pone}: ${t.org}.</small>`);
     li.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') E.nec = k; }); li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') E.nec = -1; });
     li.addEventListener('focusin', () => { E.nec = k; }); $('niveles').append(li);
   });
@@ -69,7 +62,7 @@
     document.querySelectorAll('#ruta a').forEach((a, k) => k === E.i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
     document.body.classList.toggle('claro', E.i === 2 || E.i === 5 || (E.i === 1 && E.sentido === SUENO));
     botP.forEach((b, k) => b.setAttribute('aria-pressed', k === E.sentido)); botO.forEach((b, k) => b.setAttribute('aria-pressed', k === E.pilar));
-    [...$('dias').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.dia)); $('dice-dia').textContent = DIAS[E.dia];
+    [...$('dias').children].forEach((b, k) => b.setAttribute('aria-pressed', k === E.dia)); $('dice-dia').textContent = TXT.dias[E.dia];
     $('dice-elemento').textContent = ORGANIZACION[E.pilar].l;
     $('con').setAttribute('aria-pressed', E.con); $('contra').setAttribute('aria-pressed', !E.con);
   };
@@ -83,13 +76,16 @@
   addEventListener('hashchange', lee);
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ve(ESC.indexOf(a.hash.slice(1))); }));
 
+  // El selector de idioma conserva la pantalla en la que estás
+  document.querySelectorAll('.idiomas a').forEach(a => a.addEventListener('click', () => { a.hash = ESC[E.i]; }));
+
   // Presionar la organización
   let vuelve = 0;
   const voz = n => [...$('voz').children].forEach((x, k) => x.classList.toggle('dice', k === n));
   const presiona = v => {
     if (E.i !== 0 || v === E.presion) return;
     E.presion = v; document.body.classList.toggle('presion', v); clearTimeout(vuelve);
-    voz(v ? 1 : 2); $('aviso').textContent = v ? 'Bajo presión, se cierran.' : 'Cuando las cuidas, crecen.';
+    voz(v ? 1 : 2); $('aviso').textContent = v ? TXT.cierran : TXT.crecen;
     if (!v) vuelve = setTimeout(() => voz(0), 3200);
   };
   const bp = $('presiona');
@@ -157,14 +153,14 @@
   const di = (c, t) => { est.className = 'estado ancho ' + c; est.textContent = t; };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.nombre.value.trim() || !form.apellido.value.trim() || !form.correo.value || !form.correo.validity.valid) return di('error', 'Revisa tu nombre, apellido y correo.');
-    if (!/(^|\.)evohumanscience\.com$/.test(location.hostname)) return di('', 'Vista previa: el formulario enviará mensajes cuando la página esté publicada.');
-    const b = form.querySelector('.accion'); b.disabled = true; di('', 'Enviando…');
+    if (!form.nombre.value.trim() || !form.apellido.value.trim() || !form.correo.value || !form.correo.validity.valid) return di('error', TXT.datos);
+    if (!/(^|\.)evohumanscience\.com$/.test(location.hostname)) return di('', TXT.previa);
+    const b = form.querySelector('.accion'); b.disabled = true; di('', TXT.enviando);
     try {
       const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       const d = await r.json(); if (!r.ok || !d.ok) throw new Error(d.error);
-      form.reset(); di('', 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.');
-    } catch (err) { di('error', 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.'); }
+      form.reset(); di('', TXT.recibido);
+    } catch (err) { di('error', TXT.fallo); }
     finally { b.disabled = false; }
   });
   pinta(); lee();
@@ -350,7 +346,7 @@
         if (k === 0 && i === 1 && !piramide) {
           s += (1.7 - s) * est.p;
           if (!quieto) {
-            const que = E.sentido < 0 ? '' : PERSONA[E.sentido].n;
+            const que = E.sentido < 0 ? '' : PERSONA[E.sentido].id;
             if (que === 'Alimentación') { ancho = 1 + .12 * Math.sin(Math.min(seg, 1) * Math.PI); s *= 1 + .1 * sua(0, .8, seg); }
             if (que === 'Movimiento') { const b = Math.abs(Math.sin(seg * 5)); y += b * .22; ancho = 1.08 - b * .1; }
             if (que === 'Prevención') s *= 1 + Math.pow(Math.max(0, Math.sin(seg * 6.2)), 6) * .07;

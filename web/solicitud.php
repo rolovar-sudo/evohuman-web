@@ -28,6 +28,7 @@ $whatsapp = campo('whatsapp', 40);
 $rol      = campo('rol', 80);
 $interes  = campo('interes', 80);
 $mensaje  = campo('mensaje', 2000);
+$idioma   = campo('idioma', 20);
 
 if ($nombre === '' || $apellido === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) responder(false, 'datos', 400);
 
@@ -47,7 +48,8 @@ $cuerpo = "Nueva solicitud desde evohumanscience.com\n\n"
         . "Correo: $correo\n"
         . "WhatsApp: " . $una_linea($whatsapp) . "\n"
         . "Rol: " . $una_linea($rol) . "\n"
-        . "Le interesa: " . $una_linea($interes) . "\n\n"
+        . "Le interesa: " . $una_linea($interes) . "\n"
+        . "Escribe desde la web en: " . $una_linea($idioma) . "\n\n"
         . "Mensaje:\n$mensaje\n";
 $asunto = '=?UTF-8?B?' . base64_encode('Solicitud EvoHuman: ' . $una_linea("$nombre $apellido")) . '?=';
 $cabeceras = "From: EvoHuman <$REMITENTE>\r\n"

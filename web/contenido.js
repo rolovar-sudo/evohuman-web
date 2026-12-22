@@ -200,3 +200,25 @@ const ORGANIZACION = [
     gana: 'Menos riesgo legal y un cuidado que sigue aunque cambie el jefe.',
     dice: [['dollard', 'Donde la dirección protegía la salud psicológica, un año después había menos agotamiento y más compromiso, porque las exigencias del trabajo eran más razonables.'], ['oms', 'Recomienda actuar sobre las condiciones de trabajo, además de apoyar a cada persona.']] }
 ];
+
+// El nombre en español es la clave que usa mundo.js, también en la versión en inglés
+PERSONA.forEach(t => { t.id = t.n; });
+
+// Textos de la interfaz. La versión en inglés los reemplaza en en/textos.js
+const TXT = {
+  grupos: { Cuerpo: 'Cuerpo', Mente: 'Mente', Vida: 'Vida' }, de: 'de', referencia: 'Referencia',
+  platter: 'Es una de las siete actividades del Healthy Mind Platter.',
+  necesidad: 'Qué necesidad atiende', verNecesidades: 'Ver las cinco necesidades de Maslow', pone: 'Lo que pone la organización',
+  gana: 'Qué gana la organización', cambia: 'Qué puede cambiar la organización', evidencia: 'Qué dice la evidencia',
+  anterior: 'Anterior', siguiente: 'Siguiente', verReferencias: 'Ver todas las referencias',
+  cierran: 'Bajo presión, se cierran.', crecen: 'Cuando las cuidas, crecen.',
+  dias: [
+    'Día 1. Medimos cómo llegas y empezamos por el porqué.',
+    'Día 2. Movimiento, meditación, descanso y comida.',
+    'Día 3. Ejercicios cognitivos y tu actividad cerebral en tiempo real.',
+    'Día 4. Comunicación, creatividad y tu forma de dirigir.',
+    'Día 5. Volvemos a medir y te llevas un plan de 90 días.'
+  ],
+  datos: 'Revisa tu nombre, apellido y correo.', previa: 'Vista previa: el formulario enviará mensajes cuando la página esté publicada.',
+  enviando: 'Enviando…', recibido: 'Recibimos tu mensaje. Te respondemos en menos de 48 horas.', fallo: 'No pudimos enviarlo. Escríbenos a hola@evohumanscience.com.'
+};
