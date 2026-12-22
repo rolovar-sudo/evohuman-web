@@ -2,7 +2,7 @@
 {
   const $ = id => document.getElementById(id);
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const ESC = ['esencia', 'persona', 'modelo', 'organizacion', 'equipos', 'ahora', 'rewire', 'participa'];
+  const ESC = ['esencia', 'modelo', 'persona', 'organizacion', 'equipos', 'ahora', 'rewire', 'participa'];
   const I = Object.fromEntries(ESC.map((id, k) => [id, k]));
   const E = { i: 0, presion: false, sentido: -1, nec: -1, desde: 0, elem: 0, giro: 0, pilar: 0, con: false, puerta: 0, dia: 0 };
 
@@ -198,7 +198,7 @@
   pinta(); lee();
 
   /* ---------- Mundo: una multitud de pie que se reorganiza con cada idea ---------- */
-  const BG = ['#FF7A45', '#EEF1EC', '#FFC9AE', '#0E3B30', '#FFFFFF', '#D5D8D4', '#13201B', '#FF7A45'];
+  const BG = ['#FF7A45', '#FFC9AE', '#EEF1EC', '#0E3B30', '#FFFFFF', '#D5D8D4', '#13201B', '#FF7A45'];
   let ren;
   try { ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
   catch (err) { const f = () => { document.body.style.background = BG[E.i]; requestAnimationFrame(f); }; f(); }
