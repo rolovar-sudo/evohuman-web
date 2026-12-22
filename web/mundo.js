@@ -251,7 +251,7 @@
     try { r = await fetch(news.action + '?isAjax=1', { method: 'POST', body: new FormData(news) }); }
     catch { b.disabled = false; return news.submit(); } // si el navegador no deja enviarlo desde aquí, va por la página de Brevo
     try {
-      const d = await r.json(); if (!r.ok || d.success === false || Object.keys(d.errors || {}).length) throw 0;
+      const d = await r.json(); if (!r.ok || !d.success) throw 0;
       news.reset(); enNews('', TXT.suscrito);
     } catch { enNews('error', TXT.noSuscrito); }
     b.disabled = false;
