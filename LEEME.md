@@ -27,3 +27,12 @@ Vive en `evohumanscience.com/en/` y se cambia con el selector ES / EN, que conse
 - `web/en/index.html` se genera; no se edita a mano. Después de cambiar `web/index.html` corre `node herramientas/ingles.mjs`. Si un texto nuevo no tiene traducción, el programa se detiene y dice cuál falta en `herramientas/textos-ingles.mjs`.
 - Los factores, elementos y estudios se traducen en `web/en/textos.js`, en el mismo orden que `web/contenido.js`.
 - El correo del formulario indica desde qué idioma escribieron.
+
+## Diagnósticos
+
+Viven en `/diagnostico/` y `/en/diagnostico/`. Con `#persona` u `#organizacion` se entra directo a uno de los dos.
+
+- Preguntas y lecturas: `web/diagnostico/textos.js` y `web/en/diagnostico/textos.js`, en el mismo orden. Los nombres de los factores y la evidencia salen de `contenido.js`.
+- Reglas de lectura: `web/diagnostico/calculo.js`. Tras cambiar textos o reglas corre `node herramientas/probar-diagnostico.mjs` y sube el `?v=` en los dos `index.html`.
+- Las respuestas no salen del navegador y la página lo promete. Si algún día se guardan o se envían, hay que cambiar ese texto y pedir consentimiento antes.
+- El newsletter del final envía solo el correo al formulario de Brevo, con confirmación por correo. La dirección es pública; ninguna clave va en este repositorio.
