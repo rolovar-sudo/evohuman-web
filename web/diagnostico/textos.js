@@ -1,5 +1,6 @@
 // Preguntas y lecturas de los dos diagnósticos, en español. La versión en inglés está en ../en/diagnostico/textos.js, en el mismo orden.
 // Los factores y las piezas toman su nombre y su evidencia de ../contenido.js (fac = nombre en PERSONA, org = clave f en ORGANIZACION).
+// Una pieza puede traer su propia evidencia en dice, con la clave del estudio en REF.
 const D = {
   ui: {
     inicio: 'EvoHuman, ir a la portada', atras: 'Atrás', de: 'de', nose: 'No sé o no aplica', otraVez: 'Responder otra vez', otro: { persona: 'Hacer el de mi organización', organizacion: 'Hacer el mío' },
@@ -16,7 +17,7 @@ const D = {
   portada: {
     titulo: '¿Tu trabajo te gasta o te renueva?',
     texto: 'Dos diagnósticos breves, basados en el modelo EvoHuman. Uno mira cómo estás. El otro, cómo está diseñada tu organización.',
-    persona: ['Cómo estoy', '15 preguntas, unos 3 minutos'], organizacion: ['Cómo está mi organización', '17 preguntas, unos 4 minutos'],
+    persona: ['Cómo estoy', '15 preguntas, unos 3 minutos'], organizacion: ['Cómo está mi organización', '19 preguntas, unos 4 minutos'],
     privado: 'Tus respuestas no se envían a nadie. Se quedan en este navegador y se borran al cerrar la pestaña.'
   },
   persona: {
@@ -72,6 +73,9 @@ const D = {
         s: 'La gente pide ayuda cuando ya es tarde.', q: '¿La forma de trabajar acerca a la gente o la aísla?', c: 'Asignar a cada persona nueva alguien que la acompañe sus primeros tres meses, con tiempo reservado para hacerlo.', d: 'Salidas durante el primer año.' },
       { org: 'p4', g: 'Trabajar', n: 'Entorno e infraestructura', p: 'El espacio y las herramientas ayudan a trabajar.', x: 'Hay lugares para concentrarse y para descansar, y la gente los usa.',
         s: 'Quien necesita concentrarse se lleva el trabajo a casa.', q: '¿El lugar y las herramientas ayudan a pensar, moverse y descansar?', c: 'Eliminar una aplicación o un canal de avisos que repite lo que ya hace otro.', d: 'Aplicaciones y avisos por puesto.' },
+      { g: 'Trabajar', n: 'Salud y vitalidad', p: 'El trabajo le permite a la gente cuidar su salud.', x: 'La jornada deja tiempo para comer bien, moverse y hacerse chequeos.',
+        s: 'Hay actividades de bienestar y nadie tiene tiempo de usarlas.', q: '¿Cuidarse aquí es lo fácil, o depende de la voluntad de cada quien?', c: 'Dejar libre de reuniones el tiempo de comida, en todos los turnos.', d: 'Uso real de las pausas, la comida y los chequeos por turno, solo en grupos de cinco o más.',
+        dice: [['song', 'Un programa que enseñaba hábitos saludables cambió algunos hábitos, pero no los indicadores clínicos ni el desempeño después de 18 meses. Por eso este pilar mira las condiciones del trabajo.']] },
       { org: 'p5', g: 'Evolucionar', n: 'Cambio con sentido humano', p: 'La gente entiende los cambios y puede opinar a tiempo.', x: 'Existe un calendario único con los cambios que vive cada equipo.',
         s: 'El proyecto se entrega y meses después nadie lo usa.', q: '¿Cuántos cambios vive a la vez el mismo equipo, y quién lo está contando?', c: 'Poner todos los cambios en marcha en una sola hoja, por equipo, y pausar uno donde coincidan demasiados.', d: 'Cambios simultáneos por equipo.' },
       { org: 'p6', g: 'Evolucionar', n: 'Integración humano-IA', p: 'La IA ayuda a la gente más de lo que la amenaza.', x: 'Cuando una herramienta ahorra tiempo, se decide para qué se usa ese tiempo.',
@@ -89,7 +93,7 @@ const D = {
     ],
     lectura: 'Desde tu puesto, se parece al nivel {n} de 5:', falta: ['Todavía no hay suficiente para leer un nivel', 'Marcaste «No sé o no aplica» en varias preguntas. Responde con alguien que vea otra parte de la organización.'],
     puertaTitulo: 'Primero, el cimiento', puertaTexto: 'Respondiste que la organización pocas veces actúa ante un acoso, una violencia o un riesgo grave. Ningún pilar compensa un daño que se permite, así que la lectura queda en nivel 1 hasta resolverlo.',
-    figuras: 'Los siete pilares y el cimiento', figurasTexto: 'Cada figura va del nivel 1 al 5. Un pilar no puede quedar más de un nivel por encima de su respuesta más baja: una buena percepción no tapa una mala práctica.',
+    figuras: 'Los ocho pilares y el cimiento', figurasTexto: 'Cada figura va del nivel 1 al 5. Un pilar no puede quedar más de un nivel por encima de su respuesta más baja: una buena percepción no tapa una mala práctica.',
     focos: 'Por dónde empezar', focosTexto: 'Son las piezas más bajas. El modelo pide trabajar como máximo dos a la vez.',
     sinFocos: ['Ninguna pieza está por debajo de la mitad', 'Contrasta esta lectura con personas de otros niveles antes de darla por buena.'],
     encajeTitulo: 'Combinaciones que hay que revisar',

@@ -73,7 +73,7 @@ main{flex:1;display:flex;flex-direction:column}
 .gente .vacio::before,.gente .vacio::after{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
 .gente b{font-weight:500;font-size:15px;line-height:1.15;text-align:center;height:4.7em;padding-top:10px;overflow-wrap:break-word;hyphens:auto}
 .gente small{text-align:center;line-height:1.15;font-size:15px;font-weight:600;margin-bottom:8px}
-.gente .foco b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.gente .foco b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;line-height:1.6}
 .organizacion .gente .foco .cu{color:var(--naranja)}
 .persona .gente .cu{color:var(--tinta)}.persona .gente .foco .cu{color:#fff}
 .hoja{background:#fff;color:var(--tinta);margin-top:0;padding:clamp(40px,6vw,84px) var(--pad)}

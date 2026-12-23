@@ -1,6 +1,6 @@
 // Interfaz de los dos diagnósticos. Todo se calcula aquí: ninguna respuesta sale del navegador.
 {
-  const $ = document.getElementById('app'), U = D.ui, CLAVE = 'evohuman-diagnostico';
+  const $ = document.getElementById('app'), U = D.ui, CLAVE = 'evohuman-diagnostico-2';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const vacio = () => ({ tipo: null, i: 0, r: [], rol: null, causas: [], fase: 'portada' });
   let S = vacio();
@@ -120,11 +120,11 @@
   function resultadoOrganizacion() {
     const R = leerOrganizacion(S.r);
     const foco = i => {
-      const z = O.piezas[i], f = ORGANIZACION.find(x => x.f === z.org);
-      return `<div><h3>${z.n}</h3><h4>${U.senal}</h4><p>${z.s}</p><h4>${U.pregunta}</h4><p class="grande">${z.q}</p><h4>${U.paso}</h4><p>${z.c}</p><h4>${U.dato}</h4><p>${z.d}</p>${evidencia(f.dice)}</div>`;
+      const z = O.piezas[i], dice = z.dice || ORGANIZACION.find(x => x.f === z.org).dice;
+      return `<div><h3>${z.n}</h3><h4>${U.senal}</h4><p>${z.s}</p><h4>${U.pregunta}</h4><p class="grande">${z.q}</p><h4>${U.paso}</h4><p>${z.c}</p><h4>${U.dato}</h4><p>${z.d}</p>${evidencia(dice)}</div>`;
     };
     pinta(`<section class="lectura">${R.nivel === null ? `<h1>${O.falta[0]}</h1><p>${O.falta[1]}</p>` : `<p class="marco">${O.lectura.replace('{n}', R.nivel)}</p><h1>${O.niveles[R.nivel - 1][0]}</h1><p>${O.niveles[R.nivel - 1][1]}</p>`}</section>
-      <section class="grafico"><h2>${O.figuras}</h2><p>${O.figurasTexto}</p><div class="gente" style="--n:8;--m:4">${R.piezas.map((v, i) => figura(O.piezas[i].n, v === null ? null : v - 1, v === null ? U.sinDato : `${U.nivel} ${v}`, R.focos.includes(i))).join('')}</div></section>
+      <section class="grafico"><h2>${O.figuras}</h2><p>${O.figurasTexto}</p><div class="gente" style="--n:9;--m:3">${R.piezas.map((v, i) => figura(O.piezas[i].n, v === null ? null : v - 1, v === null ? U.sinDato : `${U.nivel} ${v}`, R.focos.includes(i))).join('')}</div></section>
       <div class="hoja">
         ${R.puerta ? `<section class="aviso"><h2>${O.puertaTitulo}</h2><p>${O.puertaTexto}</p></section>` : ''}
         <section>${R.focos.length ? `<h2>${O.focos}</h2><p>${O.focosTexto}</p><div class="focos">${R.focos.map(foco).join('')}</div>` : `<h2>${O.sinFocos[0]}</h2><p>${O.sinFocos[1]}</p>`}</section>
