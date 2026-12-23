@@ -47,6 +47,8 @@ const REF = {
   bellet: ['Bellet C. S., De Neve J.-E., Ward G.', 'Does employee happiness have an impact on productivity?', 'Management Science', 2024, 'https://doi.org/10.1287/mnsc.2023.4766', 'Experimento natural en los centros de venta telefónica de una empresa.'],
   woolley: ['Woolley A. W. y otros', 'Evidence for a collective intelligence factor in the performance of human groups', 'Science', 2010, 'https://doi.org/10.1126/science.1193147', '699 personas en grupos de dos a cinco.'],
   song: ['Song Z., Baicker K.', 'Effect of a workplace wellness program on employee health and economic outcomes', 'JAMA', 2019, 'https://doi.org/10.1001/jama.2019.3307', 'Ensayo aleatorizado, 32.974 personas, 18 meses.'],
+  penalvo: ['Peñalvo J. L. y otros', 'Effectiveness of workplace wellness programmes for dietary habits, overweight, and cardiometabolic health', 'The Lancet Public Health', 2021, 'https://doi.org/10.1016/S2468-2667(21)00140-7', 'Metaanálisis de 121 estudios.'],
+  olson: ['Olson R. y otros', 'A workplace intervention improves sleep: results from the Work, Family, and Health Study', 'Sleep Health', 2015, 'https://doi.org/10.1016/j.sleh.2014.11.003', 'Ensayo aleatorizado en una sola empresa de tecnología. El sueño se midió en unas 470 personas.'],
   fleming: ['Fleming W. J.', 'Employee well-being outcomes from individual-level mental health interventions', 'Industrial Relations Journal', 2024, 'https://onlinelibrary.wiley.com/doi/10.1111/irj.12418', '46.336 personas; compara grupos, no prueba causa.'],
   kleingeld: ['Kleingeld A., van Mierlo H., Arends L.', 'The effect of goal setting on group performance: a meta-analysis', 'Journal of Applied Psychology', 2011, 'https://doi.org/10.1037/a0024315', 'Metaanálisis. El efecto negativo de las metas individuales sale de seis comparaciones.'],
   biggs: ['Biggs A., Brough P., Barbour J. P.', 'Strategic alignment with organizational priorities and work engagement: a multi-wave analysis', 'Journal of Organizational Behavior', 2014, 'https://doi.org/10.1002/job.1866', '1.011 personas de una policía estatal en Australia, tres encuestas en 30 meses.'],
@@ -73,7 +75,7 @@ const REF = {
 // Las cinco necesidades de Maslow, de la base a la cima. Cada factor dice cuál atiende con nec (0 a 4).
 // La asignación de factores a necesidades es nuestra; Maslow no los clasificó así.
 const NECESIDADES = [
-  { n: 'Fisiológicas', que: 'Lo que el cuerpo necesita para funcionar.', org: 'Carga y descanso, Entorno' },
+  { n: 'Fisiológicas', que: 'Lo que el cuerpo necesita para funcionar.', org: 'Salud y vitalidad, Carga y descanso, Entorno' },
   { n: 'Seguridad', que: 'Sentir que la salud, el ingreso y el día de mañana no están en riesgo.', org: 'Claridad y confianza, Seguridad psicológica, Políticas humanas' },
   { n: 'Pertenencia', que: 'Tener un lugar en el grupo y personas en quienes confiar.', org: 'Conexión humana, Liderazgo' },
   { n: 'Estima', que: 'Saberse capaz y recibir el respeto de los demás.', org: 'Reconocimiento y justicia, Diseño del trabajo' },
@@ -198,6 +200,11 @@ const ORGANIZACION = [
     cambia: ['Luz natural y buena ventilación donde la gente pasa más horas.', 'Zonas de silencio junto a zonas de encuentro.', 'Áreas de descanso dignas también en planta.', 'Un entorno digital con menos avisos y menos herramientas.'],
     gana: 'Mejor concentración, mejor sueño y espacios que se usan para lo que fueron hechos.',
     dice: [['allen', 'Con mejor ventilación y aire más limpio, los resultados en pruebas de pensamiento complejo fueron mucho más altos. Participaron 24 personas.'], ['boubekri', 'Quienes trabajaban con ventanas dormían más y reportaban más vitalidad que quienes no las tenían.'], ['bernstein', 'Al pasar a oficinas abiertas, la conversación cara a cara bajó cerca de 70% y aumentaron los mensajes.']] },
+  { n: 'Salud y vitalidad', f: 'p13', l: 'Que cuidarse sea lo fácil.',
+    que: 'Cada persona decide sobre sus hábitos. La organización decide a qué hora se come, cuánto se está en la silla, a qué hora termina el turno y cuánto cuesta pedir ayuda. Esa es la parte que le toca.',
+    cambia: ['Buena comida disponible en el trabajo, en todos los turnos.', 'Espacios y tiempo para moverse dentro de la jornada.', 'Horarios y turnos que respetan el sueño.', 'Chequeos preventivos en horario laboral, con resultados que solo ve la persona.', 'Apoyo en salud mental fácil de pedir y confidencial.'],
+    gana: 'Gente con más energía, que puede cuidarse sin pelear con su horario.',
+    dice: [['song', 'Un programa de hábitos saludables cambió algunas conductas, pero a los 18 meses no mejoró los indicadores clínicos ni el desempeño. Por eso proponemos cambiar también las condiciones del trabajo.'], ['olson', 'Al dar más control sobre el horario y formar a los jefes para apoyar, la gente durmió 8 minutos más por día. Es una sola empresa.'], ['conn', 'Los programas de actividad física en el trabajo mejoraron la condición física y la asistencia, con efectos de pequeños a medianos.'], ['jensen', 'Los programas de alimentación bien enfocados podrían mejorar la productividad entre 1% y 2%. Hay pocos estudios.']] },
   { n: 'Aprendizaje', f: 'p10', l: 'Crecer aquí, sin tener que irse.',
     que: 'El cerebro sigue cambiando toda la vida si tiene retos y práctica. Una organización que enseña le da a su gente una razón para quedarse.',
     cambia: ['Tiempo de aprendizaje dentro de la jornada.', 'Práctica con problemas reales y alguien que acompañe.', 'Rutas de crecimiento visibles para todos los puestos.'],
@@ -225,7 +232,7 @@ const ORGANIZACION = [
     dice: [['kleingeld', 'Los grupos con metas específicas y difíciles rindieron más que los que tenían metas vagas. Las metas individuales centradas en uno mismo bajaron el rendimiento del grupo.'], ['biggs', 'Quienes veían su trabajo conectado con las prioridades de la organización mantenían más compromiso con el tiempo.'], ['bloom', 'Las fábricas que recibieron asesoría para mejorar sus prácticas de gestión subieron su productividad 17% en el primer año.']] }
 ];
 
-// Los siete pilares del modelo. nec: factores de la persona que cuida (del Healthy Mind Platter) · org: elementos de la organización, por su clave f
+// Los ocho pilares del modelo. nec: factores de la persona que cuida (del Healthy Mind Platter) · org: elementos de la organización, por su clave f
 const PILARES = [
   { n: 'Liderazgo', l: 'Los jefes dan el ejemplo y cuidan primero.', nec: ['Conexión', 'Tiempo interior'], org: ['p0', 'p7'],
     que: 'Los jefes modelan el cuidado y crean la seguridad para hablar. El equipo aprende de lo que hacen.',
@@ -242,6 +249,9 @@ const PILARES = [
   { n: 'Entorno e infraestructura', l: 'Espacios físicos y digitales hechos para el cerebro.', nec: ['Movimiento', 'Concentración', 'Descanso'], org: ['p4'],
     que: 'Los espacios físicos y digitales se diseñan a partir de cómo funciona el cerebro de quien los usa.',
     ejemplo: 'Luz natural, zonas silenciosas y notificaciones bajo control.' },
+  { n: 'Salud y vitalidad', l: 'La organización hace que cuidarse sea fácil durante la jornada.', nec: ['Alimentación', 'Movimiento', 'Sueño', 'Prevención', 'Estrés'], org: ['p13'],
+    que: 'La persona es la base y decide sobre sus hábitos. Este pilar es la parte que le toca a la organización: que comer bien, moverse, dormir y prevenir sean posibles. Participar es voluntario, y los datos de salud de cada persona nunca llegan a la empresa.',
+    ejemplo: 'El tiempo de comida queda libre de reuniones en todos los turnos.' },
   { n: 'Cambio con sentido humano', l: 'Cada cambio, a un ritmo que la gente pueda absorber.', nec: ['Concentración', 'Conexión', 'Tiempo interior'], org: ['p5', 'p10'],
     que: 'Cada cambio se diseña y se lidera pensando en cómo lo vive la gente: qué certeza tiene, cuánto puede decidir y si le parece justo.',
     ejemplo: 'Patrocinio visible, líderes formados para acompañar y un ritmo que se puede absorber.' },

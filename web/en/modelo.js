@@ -27,6 +27,10 @@ Object.assign(TXT, {
     disena: 'Light, air, noise, ergonomics, rest areas on the plant floor too, and how many apps and alerts each job receives.',
     falla: 'Anyone who needs to concentrate takes the work home.', motor: ['Lowers noise and interruptions.', 'Light, air and tools that work.', 'Places to rest.'],
     dice: [['boubekri', 'Having windows is associated with more sleep and vitality. It is a pilot study.'], ['bernstein', 'Moving to an open office cut face-to-face conversation by about 70%, at two sites.']] },
+  { g: 1, pregunta: 'Is taking care of yourself the easy choice here, or does it depend on each person’s willpower?',
+    disena: 'The food available at work, space and time to move, schedules that respect sleep, preventive checkups and mental health support.',
+    falla: 'There are wellness activities and nobody has time to use them.', motor: ['Removes schedules that clash with eating and sleeping.', 'Good food, movement and prevention within reach.', 'Protects sleep and breaks.'],
+    dice: [['song', 'A habits program changed some behaviors, but not clinical measures or job performance after 18 months. That is why this pillar starts with conditions.'], ['penalvo', 'Across 121 studies, workplace wellness programs slightly improved diet and weight.'], ['olson', 'With more control over their schedule and managers trained to support them, people slept 8 more minutes a day. The effect is small, and the pillar as a whole still has to be tested.']] },
   { g: 2, pregunta: 'How many changes is the same team living through at once, and who is keeping count?',
     disena: 'A single calendar of changes, participation from the start, support from managers and learning within working hours.',
     falla: 'The project is delivered and months later nobody uses it.', motor: ['Paces the changes.', 'Participation and learning.', 'One change settles before the next.'],
@@ -69,13 +73,14 @@ const MODELO = [
       <p>The first two variables come from job demands-resources theory.{jdr} We separate recovery because it is the first to be sacrificed, and switching off is hardest right after the toughest days.{siempre}{wendsche}</p>
       <p>Repenning and Sterman called it the capability trap: a process answers pressure by working harder and cutting improvement, so the number goes up today and falls later.{repenning} Our proposal extends that trap to people. Rest that is cut wears people out, and the two kinds of wear feed each other. It is a hypothesis and it can be tested.</p>
       <p>It helps to know this before starting: on the way out of the wear cycle, results usually dip a little before they improve.</p>` },
-  { id: 'pilares', ve: 'modelo', luz: 'columnas', n: 'The seven pillars', l: 'Lead, work and evolve.',
-    h: `<p>The balance of the engine is designed from three places: how the organization leads, how it works and how it evolves. That is where the seven pillars live.</p>[pilares]
+  { id: 'pilares', ve: 'modelo', luz: 'columnas', n: 'The eight pillars', l: 'Lead, work and evolve.',
+    h: `<p>The balance of the engine is designed from three places: how the organization leads, how it works and how it evolves. That is where the eight pillars live.</p>[pilares]
       <h4>Rules of fit</h4><p>A strong pillar next to a weak one can do harm. These are the combinations we always check. They are our own proposals.</p>
       <dl><div><dt>Safety to speak up without clear goals</dt><dd>The team is comfortable and stops pushing itself.</dd></div>
       <div><dt>Autonomy without clear priorities</dt><dd>Everyone pushes in a different direction.</dd></div>
       <div><dt>Purpose without a sustainable workload</dt><dd>The most committed people are the first to burn out.</dd></div>
       <div><dt>Leadership training without time to lead</dt><dd>The manager knows what to do and can’t do it.</dd></div>
+      <div><dt>Health programs without time to use them</dt><dd>The offer exists, the workload stays the same and taking care of yourself is left to each person again.</dd></div>
       <div><dt>AI without work redesign</dt><dd>The time freed fills up with more tasks.</dd></div>
       <div><dt>Demanding goals without recovery</dt><dd>There is a great quarter and then a fall.</dd></div></dl>` },
   { id: 'cimiento', ve: 'modelo', luz: 'cimiento', n: 'The foundation', l: 'Humane policies that are upheld.',
@@ -116,7 +121,7 @@ const MODELO = [
       <h4>What we add</h4><ul><li>Double wear, of the process and of the people.</li><li>High performance that counts the capacity a team ends with.</li><li>The rules of fit between pillars.</li><li>AI inside the model, with a decision about the time freed.</li></ul>
       <h4>What is left to prove</h4><p>The complete model has not yet been tested in any organization. These are our hypotheses:</p>
       <ol><li>The balance of the engine predicts wear better than workload alone.</li><li>Cutting rest and improvement comes before worse results later.</li><li>Changing the work improves things more than training alone.</li><li>An even profile performs better than an unbalanced one with the same average.</li><li>Deciding where the freed time goes improves AI adoption.</li><li>Teams that keep their capacity sustain their goals better.</li></ol>
-      <p>If the data says otherwise, we change the model. Seven pillars could end up being five.</p><p><button type="button" class="accion" data-panel="p-alianza">Help us test it</button></p>` }
+      <p>If the data says otherwise, we change the model. Eight pillars could end up being five.</p><p><button type="button" class="accion" data-panel="p-alianza">Help us test it</button></p>` }
 ];
 
 const CICLOS = [
