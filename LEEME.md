@@ -40,3 +40,14 @@ Viven en `/diagnostico/` y `/en/diagnostico/`. Con `#persona` u `#organizacion` 
 - Reglas de lectura: `web/diagnostico/calculo.js`. Tras cambiar textos o reglas corre `node herramientas/probar-diagnostico.mjs` y sube el `?v=` en los dos `index.html`.
 - Las respuestas no salen del navegador y la página lo promete. Si algún día se guardan o se envían, hay que cambiar ese texto y pedir consentimiento antes.
 - El newsletter del final envía solo el correo al formulario de Brevo, con confirmación por correo. La dirección es pública; ninguna clave va en este repositorio.
+
+## Plataforma de protocolos
+
+Vive en `/protocolos/`, solo en español y con registro. La persona crea su cuenta, elige protocolos en la red, los marca cada día, ve su avance y pregunta al coach.
+
+- Cuenta y datos: Firebase (correo y contraseña con confirmación, Firestore en `usuarios/{uid}`). Las reglas están en `reglas/firestore.rules` y se publican a mano en Firebase.
+- `api/contenido.php` entrega los protocolos y `api/coach.php` pregunta a Claude. Los dos comprueban la sesión.
+- Los protocolos, la clave de la IA y la lista de invitados NO van en este repositorio, que es público. Viven en el servidor, en `privado/`, fuera de la carpeta pública: `evohuman.php` y `evohuman-protocolos.json`.
+- Un protocolo sin evidencia revisada lleva `e` vacío y la página muestra «Aún sin evidencia revisada».
+- Los textos son propios; no se copia el libro ni el podcast. No se publican dosis de suplementos ni de fármacos.
+- Las reglas del coach están en `api/coach.txt`. Si cambia qué datos se guardan o quién los procesa, cambia también `privacidad.html`.
