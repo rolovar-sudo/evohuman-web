@@ -4,6 +4,6 @@ require __DIR__ . '/comun.php';
 $in = entrada();
 $cfg = configuracion();
 sesion($cfg, $in['token'] ?? null);
-$datos = $cfg['carpeta'] . '/evohuman-protocolos.json';
-if (!is_readable($datos)) { error_log('EvoHuman: falta privado/evohuman-protocolos.json'); fallo(503, 'La plataforma todavía no está activa.'); }
-readfile($datos);
+$datos = protocolos($cfg);
+if (!$datos) { error_log('EvoHuman: falta privado/evohuman-protocolos.json'); fallo(503, 'La plataforma todavía no está activa.'); }
+echo json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

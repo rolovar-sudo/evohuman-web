@@ -24,7 +24,7 @@ export const TEXTOS = [
   ['>Hablemos<', '>Let’s talk<'], ['>Cerrar<', '>Close<'],
   // Pantallas
   ['>Potenciamos el desarrollo organizacional para alcanzar resultados sostenibles a través de organizaciones infinitas. <', '>We drive organizational development to achieve sustainable results through infinite organizations. <'],
-   ['¿Tu trabajo te gasta o te renueva?', 'Does your work drain you or renew you?'], ['Haz tu diagnóstico', 'Take your assessment'], ['Evalúa tu organización', 'Assess your organization'],
+   ['¿Tu trabajo te gasta o te renueva?', 'Does your work drain you or renew you?'], ['<a class="prot" href="protocolos/">Protocolos</a>', '<a class="prot" href="../protocolos/" hreflang="es">Protocols</a>'], ['<a href="protocolos/">Elige tus protocolos</a>', '<a href="../protocolos/" hreflang="es">Choose your protocols (in Spanish)</a>'], ['Haz tu diagnóstico', 'Take your assessment'], ['Evalúa tu organización', 'Assess your organization'],
   ['Bajo presión, se cierran.', 'Under pressure, they close up.'], ['Cuando las cuidas, crecen.', 'Cared for, they grow.'], ['Mantén<br>presionado', 'Press<br>and hold'],
   ['Todo empieza en una persona.', 'It all starts with one person.'],
   ['Doce factores mueven a cada persona. Siete vienen del <a', 'Twelve factors drive every person. Seven come from Siegel and Rock’s <a'], ['</a> de Siegel y Rock; los otros cinco los sumamos nosotros.', '</a>; we added the other five.'], ['<a href="protocolos/">Mira cómo un hábito mueve a los demás.</a>', '<a href="../protocolos/" hreflang="es">See how one habit moves the rest (in Spanish).</a>'],
