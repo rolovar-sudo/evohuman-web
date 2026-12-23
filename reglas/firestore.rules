@@ -1,0 +1,14 @@
+rules_version = '2';
+// Plataforma de protocolos: cada persona, con el correo confirmado, lee y escribe solo lo suyo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/{col}/{doc} {
+      function mio() {
+        return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true
+          && col in ['perfil', 'plan', 'dias', 'semanas', 'chat'];
+      }
+      allow read, delete: if mio();
+      allow create, update: if mio() && doc.size() <= 40 && request.resource.data.keys().size() <= 12;
+    }
+  }
+}
