@@ -15,7 +15,7 @@ const D = {
   portada: {
     titulo: 'Does your work drain you or renew you?',
     texto: 'Two short assessments based on the EvoHuman model. One looks at how you are. The other looks at how your organization is designed.',
-    persona: ['How I am', '15 questions, about 3 minutes'], organizacion: ['How my organization is', '17 questions, about 4 minutes'],
+    persona: ['How I am', '15 questions, about 3 minutes'], organizacion: ['How my organization is', '19 questions, about 4 minutes'],
     privado: 'Your answers are not sent to anyone. They stay in this browser and are erased when you close the tab.'
   },
   persona: {
@@ -71,6 +71,9 @@ const D = {
         s: 'People ask for help when it is already late.', q: 'Does the way of working bring people closer or isolate them?', c: 'Give each new person a companion for their first three months, with time reserved for it.', d: 'Departures in the first year.' },
       { org: 'p4', g: 'Work', n: 'Environment and infrastructure', p: 'The space and the tools help people work.', x: 'There are places to concentrate and to rest, and people use them.',
         s: 'Those who need to concentrate take the work home.', q: 'Do the place and the tools help people think, move and rest?', c: 'Remove one app or notification channel that repeats what another already does.', d: 'Apps and notifications per role.' },
+      { g: 'Work', n: 'Health and vitality', p: 'Work lets people take care of their health.', x: 'The working day leaves time to eat well, move and have check-ups.',
+        s: 'There are wellness activities and nobody has time to use them.', q: 'Is taking care of yourself the easy option here, or does it depend on each person’s willpower?', c: 'Keep mealtimes free of meetings, on every shift.', d: 'Real use of breaks, meals and check-ups by shift, only in groups of five or more.',
+        dice: [['song', 'A program that taught healthy habits changed some habits, but not clinical measures or performance after 18 months. That is why this pillar looks at working conditions.']] },
       { org: 'p5', g: 'Evolve', n: 'Human-centered change', p: 'People understand the changes and can give their view in time.', x: 'There is a single calendar of the changes each team is going through.',
         s: 'The project is delivered and months later nobody uses it.', q: 'How many changes is the same team living through at once, and who is counting?', c: 'Put every ongoing change on one page, by team, and pause one where too many overlap.', d: 'Simultaneous changes per team.' },
       { org: 'p6', g: 'Evolve', n: 'Human-AI integration', p: 'AI helps people more than it threatens them.', x: 'When a tool saves time, someone decides what that time is for.',
@@ -88,7 +91,7 @@ const D = {
     ],
     lectura: 'From where you sit, it looks like level {n} of 5:', falta: ['There isn’t enough yet to read a level', 'You chose “I don’t know or it doesn’t apply” on several questions. Answer together with someone who sees another part of the organization.'],
     puertaTitulo: 'First, the foundation', puertaTexto: 'You answered that the organization rarely acts on harassment, violence or a serious risk. No pillar makes up for harm that is allowed, so the reading stays at level 1 until that is resolved.',
-    figuras: 'The seven pillars and the foundation', figurasTexto: 'Each figure goes from level 1 to 5. A pillar can’t sit more than one level above its lowest answer: a good perception doesn’t cover up a bad practice.',
+    figuras: 'The eight pillars and the foundation', figurasTexto: 'Each figure goes from level 1 to 5. A pillar can’t sit more than one level above its lowest answer: a good perception doesn’t cover up a bad practice.',
     focos: 'Where to start', focosTexto: 'These are the lowest pieces. The model asks you to work on two at most.',
     sinFocos: ['No piece is below the midpoint', 'Check this reading with people at other levels before taking it as settled.'],
     encajeTitulo: 'Combinations to review',
