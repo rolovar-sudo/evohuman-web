@@ -1,0 +1,57 @@
+:root{color-scheme:light;--tinta:#13201B;--verde:#0E3B30;--naranja:#FF7A45;--linea:#13201B33;--pad:clamp(20px,6vw,96px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:#fff;color:var(--tinta);font:18px/1.55 'Instrument Sans','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+.portada{background:var(--verde);color:#fff;padding:22px var(--pad) clamp(40px,7vw,84px)}
+.marca{display:inline-flex;align-items:center;min-height:44px}.marca svg{display:block;width:196px;height:auto;fill:currentColor}
+h1{font-size:clamp(44px,10.5vw,148px);line-height:.94;letter-spacing:-.05em;font-weight:500;margin:clamp(44px,9vw,110px) 0 0 -.04em}
+.baja{font-size:clamp(19px,2vw,25px);line-height:1.4;max-width:34em;margin-top:28px}
+.boton{display:inline-flex;align-items:center;min-height:52px;margin-top:30px;padding:0 26px;background:var(--naranja);color:var(--tinta);font-weight:600;text-decoration:none;border-radius:4px}
+.boton:hover{background:#fff}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,6vw,96px);padding:clamp(48px,7vw,96px) var(--pad)}
+section+section{border-top:1px solid var(--linea)}
+h2{font-size:clamp(30px,3.7vw,52px);line-height:1.04;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.texto{max-width:38em}
+.texto>*+*{margin-top:18px}
+.texto h3{margin-top:36px}
+.fuente{font-size:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--linea);vertical-align:bottom;font-weight:400}
+thead th{font-size:15px;line-height:1.3;border-color:var(--tinta)}
+.cifras tbody th{font-weight:600}.cifras td{font-size:32px;line-height:1;letter-spacing:-.03em}.cifras td:last-child{color:#B63F0D;font-weight:600}
+.plan{background:var(--verde);color:#fff}
+.plan ol{grid-column:1/-1;list-style:none;counter-reset:d;margin:20px 0}
+.plan li{counter-increment:d;display:grid;grid-template-columns:minmax(64px,1.2fr) minmax(0,3.8fr) minmax(0,7fr);gap:6px clamp(16px,3vw,48px);align-items:baseline;padding:22px 0;border-top:1px solid #ffffff45}
+.plan li::before{content:counter(d);font-size:44px;line-height:1;letter-spacing:-.04em;color:var(--naranja)}
+.plan li h3{font-size:25px;font-weight:500;letter-spacing:-.02em}.plan li p{max-width:36em}
+.plan>.texto:last-child{grid-column:2}
+.llenar dt{font-weight:600;margin-top:22px}.llenar dd{height:36px;border-bottom:1.5px solid var(--tinta)}
+blockquote{padding:22px 24px;background:#FFE3D7;font-size:19px}
+.registro td{border-left:1px solid var(--linea)}.registro tbody th{font-weight:600}
+.estudios{list-style:none}.estudios li+li{margin-top:22px}.estudios li>a{font-weight:600}
+footer{padding:40px var(--pad) 56px;border-top:1px solid var(--linea)}footer p+p{margin-top:10px;font-size:15px}
+.cerrada{min-height:100vh;min-height:100dvh;background:var(--verde)}
+@media (max-width:760px){
+  body{font-size:17px}
+  section{grid-template-columns:minmax(0,1fr)}
+  .plan li{grid-template-columns:44px minmax(0,1fr)}.plan li p{grid-column:2}.plan li::before{font-size:32px}.plan>.texto:last-child{grid-column:1}
+  .registro th,.registro td{padding-inline:6px}.registro thead th{font-size:14px;hyphens:auto}
+  .cifras td{font-size:26px}
+}
+@media print{
+  @page{size:A4;margin:15mm 16mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt;line-height:1.45}
+  .boton{display:none}
+  .portada{padding:9mm 10mm 11mm}h1{font-size:46pt;margin-top:22mm}.baja{font-size:13pt;margin-top:6mm}
+  section{padding:9mm 0;gap:4mm 10mm}h2{font-size:21pt;break-after:avoid}h3{font-size:12pt}
+  .plan{padding:9mm 10mm}.plan ol{margin:2mm 0}.plan li{padding:2.8mm 0;grid-template-columns:12mm 50mm minmax(0,1fr);gap:4mm}.plan li p{grid-column:3}.plan li h3{font-size:13pt}.plan li::before{font-size:20pt}
+  .cifras td{font-size:17pt}.fuente,thead th,footer p+p{font-size:9pt}
+  .llenar dt{margin-top:4mm}.llenar dd{height:8mm}blockquote{font-size:11pt;padding:5mm}
+  .registro td,.registro tbody th{height:9mm}
+  .plan,.nota,.equipo,.limites{break-before:page;border-top:0!important}
+  li,tr,blockquote,dl,.registro,.plan,.portada{break-inside:avoid}
+  footer{padding:6mm 0 0}
+}
