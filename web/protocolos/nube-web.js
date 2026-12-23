@@ -65,7 +65,7 @@ ${olvido?'':`<label for="clave">Contraseña${crear?', 8 caracteres o más':''}</
     async contenido(){
       const d=await pide('contenido.php',{});
       window.NODOS=d.nodos;window.LAZOS=d.lazos;window.EPISODIOS=d.episodios;
-      await new Promise((ok,mal)=>{const s=document.createElement('script');s.src='red.js?v=2';s.onload=ok;s.onerror=mal;document.body.append(s)});
+      await new Promise((ok,mal)=>{const s=document.createElement('script');s.src='red.js?v=3';s.onload=ok;s.onerror=mal;document.body.append(s)});
     },
     escucha(c,da,falla){col(c).onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());if(c==='perfil'&&s.metadata.fromCache&&s.empty)return;da(m)},falla)},
     guarda:(c,id,o)=>col(c).doc(id).set(o),

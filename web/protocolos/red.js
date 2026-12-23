@@ -1,10 +1,10 @@
 // Red de protocolos: dibuja la red y el día en un lienzo, y el detalle en el panel.
 {
 const AREAS={luz:'Luz',sueno:'Sueño',mover:'Movimiento',calma:'Calma',comer:'Comida',foco:'Foco y aprendizaje',crecer:'Vida con otros'};
-const PILARES=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Cambio con sentido humano','Integración humano-IA','Salud y vitalidad','La persona'];
+const PILARES=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Salud y vitalidad','Cambio con sentido humano','Integración humano-IA','La persona'];
 const MOMENTOS=['Al despertar','Por la mañana','A mediodía','Por la tarde','Por la noche','Cada semana','Cuando haga falta'];
 // Zona de cada pilar en la red: x, y, ancho, columnas. En fracciones del ancho y del alto
-const ZONA=[[0,0,.19,1],[.19,0,.19,1],[.38,0,.38,2],[.35,.5,.165,1],[.77,0,.23,1],[0,.5,.185,1],[.185,.5,.165,1],[.512,.5,.325,2],[.837,.5,.163,1]];
+const ZONA=[[0,0,.19,1],[.19,0,.19,1],[.38,0,.38,2],[.35,.5,.165,1],[.77,0,.23,1],[.512,.5,.325,2],[0,.5,.185,1],[.185,.5,.165,1],[.837,.5,.163,1]];
 const NIVEL={A:'La evidencia lo muestra',B:'La evidencia lo sugiere',C:'Plausible, sin prueba sólida'};
 const $=i=>document.getElementById(i),lienzo=$('c'),x=lienzo.getContext('2d'),nota=$('nota'),panel=$('panel'),lista=$('lista');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

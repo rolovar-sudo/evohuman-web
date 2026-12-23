@@ -1,7 +1,7 @@
 // Plan, dashboard y coach. Los datos llegan por Nube (nube-prueba.js o nube-web.js).
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-window.PILARES_COACH=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Cambio con sentido humano','Integración humano-IA','Salud y vitalidad','La persona'];
+window.PILARES_COACH=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Salud y vitalidad','Cambio con sentido humano','Integración humano-IA','La persona'];
 const MOMENTOS=['Al despertar','Por la mañana','A mediodía','Por la tarde','Por la noche','Cada semana','Cuando haga falta'];
 const EVID={A:'La evidencia lo muestra',B:'La evidencia lo sugiere',C:'Plausible, sin prueba sólida','':'Aún sin evidencia revisada'};
 const OBJETIVOS=[['Dormir mejor',['horario','poca-luz','cafeina']],['Concentrarme',['foco','pausas','repaso']],['Tener más calma',['presente','meditar','suspiro']],['Tener más energía',['luz-am','caminar','fuerza']],['Estar más con otros',['conexion','gratitud','juego']]];
