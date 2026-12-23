@@ -301,7 +301,7 @@
     let lejos = 4;                            // separación de los tres grupos finales
     let pasoDia = 2.75, zigzag = .9;
     const conecta = k => k < 380 ? Math.floor(k / 76) <= E.dia : Math.floor((k - 380) / 10) < E.dia;
-    const PASO = 1.68, PISO = .62;            // el modelo: distancia entre columnas y altura de una persona
+    const PASO = 1.47, PISO = .62;            // el modelo: distancia entre columnas y altura de una persona
     const DESDE = [84, 35, 10, 1, 0], nivel = k => k < 165 ? DESDE.findIndex(d => k >= d) : -1;   // la persona del centro queda en la cima
     const F = {
       vivo: (k, g) => { const p = nube(k, N, 1); return [p[0] * 9.4 + (g.r - .5) * .35, p[1] * 5.6 + .4 + (g.r2 - .5) * .35]; },
@@ -314,11 +314,11 @@
       },
       // Maslow: una pirámide de gente, cinco niveles de base cuadrada
       maslow: k => { const n = nivel(k); if (n < 0) return giraA(20 + (k % 7), k * 2.4); const L = 9 - n * 2, q = k - DESDE[n]; return [(q % L - (L - 1) / 2) * .46, (Math.floor(q / L) - (L - 1) / 2) * .46, n * .66]; },
-      // El modelo: un cimiento de gente, siete columnas y un techo
+      // El modelo: un cimiento de gente, ocho columnas y un techo
       modelo: k => {
-        if (k < 150) return [(k % 30 - 14.5) * .41, (Math.floor(k / 30) - 2) * .4];
-        if ((k -= 150) < 168) { const c = k % 7, q = Math.floor(k / 7), m = q % 6; return [(c - 3) * PASO + (m % 3 - 1) * .27, (Math.floor(m / 3) - .5) * .34, (1 + Math.floor(q / 6)) * PISO]; }
-        k -= 168; return [(k % 34 - 16.5) * .355, (Math.floor(k / 34) - 1) * .4, 5 * PISO];
+        if (k < 120) return [(k % 30 - 14.5) * .41, (Math.floor(k / 30) - 1.5) * .4];
+        if ((k -= 120) < 192) { const c = k % 8, q = Math.floor(k / 8), m = q % 6; return [(c - 3.5) * PASO + (m % 3 - 1) * .27, (Math.floor(m / 3) - .5) * .34, (1 + Math.floor(q / 6)) * PISO]; }
+        k -= 192; return [(k % 36 - 17.5) * .335, (Math.floor(k / 36) - 1) * .4, 5 * PISO];
       },
       // Liderazgo: alguien en el centro y todos alrededor, a la misma altura
       p0: k => k ? anillos(k - 1, 1.15, .5, .46) : [0, 0],
@@ -352,6 +352,12 @@
         if ((k -= 39) < 51) { const m = k < 5 ? 1 : k % 2 * 2, u = m === 1 ? .32 + k / 4 * .3 : .13 + Math.floor((k - 5) / 2) / 22 * .72; return [frente(m) * u, z0 + (z1 - z0) * u]; }
         if ((k -= 51) < 45) { const e = Math.floor(k / 5), a = frente(Math.floor(e / 3)), u = .45 + k % 5 / 4 * .45; return [a + (equipo(e) - a) * u, z1 + (z2 - z1) * u]; }
         k -= 45; const e = k % 9, q = Math.floor(k / 9); return [equipo(e) + (q % 3 - 1) * .3, z2 - Math.floor(q / 3) * .33];
+      },
+      // Salud y vitalidad: el pulso de toda la organización
+      p13: k => {
+        const q = Math.floor(k / 3), X = [-6.6, -2.7, -1.9, -.9, .3, 1.1, 1.9, 6.6], Z = [.7, .7, -.1, 2.5, -2, 1.5, .7, .7], L = X.slice(1).map((x, j) => Math.hypot(x - X[j], Z[j + 1] - Z[j]));
+        let u = (q + .5) / 140 * L.reduce((a, b) => a + b), j = 0; while (u > L[j]) u -= L[j++];
+        const dx = (X[j + 1] - X[j]) / L[j], dz = (Z[j + 1] - Z[j]) / L[j], lado = (k % 3 - 1) * .3; return [X[j] + dx * u - dz * lado, Z[j] + dz * u + dx * lado];
       },
       // Equipos: 42 cuñas de diez, todas hacia el mismo lado
       equipos: k => { const e = Math.floor(k / 10), q = k % 10, f = q < 1 ? 0 : q < 3 ? 1 : q < 6 ? 2 : 3, c = q - f * (f + 1) / 2 - f / 2, fila = Math.floor(e / 7); return [(e % 7 - 3) * 2.15 + (fila % 2 - .5) * 1.05 + .55 - f * .36, (fila - 2.5) * 1.55 + c * .36]; },
@@ -394,7 +400,7 @@
       // Los nombres de los pilares caen justo debajo de su columna
       pieM = Ht - $('pilares').getBoundingClientRect().top + 7;
       const m = Math.max(20, Math.min(56, W * .034)), libre = Math.max(120, Ht - pieM - $('modelo').querySelector('h2').getBoundingClientRect().bottom - 10); // que el techo no toque el título
-      lejosM = Math.max(W > 760 ? 4.05 * Ht / (.4987 * libre) : 0, 7 * PASO * Ht / (.4987 * (W - 2 * m)), W > 760 ? 16.4 : 0); $('pilares').style.setProperty('--paso', PASO * Ht / (.4987 * lejosM) + 'px');
+      lejosM = Math.max(W > 760 ? 4.05 * Ht / (.4987 * libre) : 0, 8 * PASO * Ht / (.4987 * (W - 2 * m)), W > 760 ? 16.4 : 0); $('pilares').style.setProperty('--paso', PASO * Ht / (.4987 * lejosM) + 'px');
       huecoM = ($('pilares').getBoundingClientRect().bottom + $('dice-pilar').getBoundingClientRect().top) / 2; }; // en el celular, el modelo va entre la lista y la frase
     addEventListener('resize', mide); mide();
 
@@ -404,13 +410,13 @@
     const est = { c: 0, p: 0, a: 0, w: 0, rot: 0, dist: 10.5, alto: 3.3, sx: 0, sy: .21, acuesta: 0, m: 0 };
     const sua = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
     // El modelo a fondo: cuánto se enciende cada persona de la figura según la pieza que se lee
-    const PERFIL = [3, 4, 1, 2, 3, 2, 1], GRIS = C('#8D9591');
+    const PERFIL = [3, 4, 1, 2, 3, 2, 2, 1], GRIS = C('#8D9591');
     const luzM = (k, g) => {
-      const col = k >= 150 && k < 318, c = (k - 150) % 7, piso = Math.floor((k - 150) / 42);
+      const col = k >= 120 && k < 312, c = (k - 120) % 8, piso = Math.floor((k - 120) / 48);
       if (E.pieza < 0) return col && c === E.pilar ? 1 : 0;
       const l = MODELO[E.pieza].luz;
-      if (l === 'techo') return k >= 318 ? 1 : 0;
-      if (l === 'cimiento') return k < 150 ? 1 : 0;
+      if (l === 'techo') return k >= 312 ? 1 : 0;
+      if (l === 'cimiento') return k < 120 ? 1 : 0;
       if (l === 'columnas') return col ? 1 : 0;
       if (l === 'niveles') return col && piso < PERFIL[c] ? 1 : 0;
       const sube = quieto ? .5 : Math.pow(Math.max(0, Math.sin(T * 1.9 - g.y * 1.5)), 2);

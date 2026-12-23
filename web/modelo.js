@@ -28,6 +28,10 @@ Object.assign(TXT, {
     disena: 'Luz, aire, ruido, ergonomía, áreas de descanso también en planta, y cuántas aplicaciones y avisos recibe cada puesto.',
     falla: 'Quien necesita concentrarse se lleva el trabajo a casa.', motor: ['Baja el ruido y las interrupciones.', 'Luz, aire y herramientas que sirven.', 'Lugares para descansar.'],
     dice: [['boubekri', 'Tener ventanas se asocia con más sueño y vitalidad. Es un estudio piloto.'], ['bernstein', 'Al pasar a oficina abierta bajó cerca de 70% la conversación cara a cara, en dos sedes.']] },
+  { g: 1, pregunta: '¿Cuidarse aquí es lo fácil, o depende de la voluntad de cada quien?',
+    disena: 'La comida disponible en el trabajo, los espacios y tiempos para moverse, los horarios que respetan el sueño, los chequeos preventivos y el apoyo en salud mental.',
+    falla: 'Hay actividades de bienestar y nadie tiene tiempo de usarlas.', motor: ['Quita horarios que chocan con comer y dormir.', 'Buena comida, movimiento y prevención a mano.', 'Protege el sueño y las pausas.'],
+    dice: [['song', 'Un programa de hábitos cambió algunas conductas, pero no los indicadores clínicos ni el desempeño a los 18 meses. Por eso este pilar empieza por las condiciones.'], ['penalvo', 'En 121 estudios, los programas de bienestar en el trabajo mejoraron un poco la dieta, el peso y la presión arterial. Los resultados varían mucho entre programas.'], ['olson', 'Al dar más control sobre el horario y formar a los jefes para apoyar, la gente durmió 8 minutos más por día. El efecto es pequeño, y falta probar el pilar completo.']] },
   { g: 2, pregunta: '¿Cuántos cambios vive a la vez el mismo equipo, y quién lo está contando?',
     disena: 'Un calendario único de cambios, participación desde el inicio, acompañamiento de los jefes y aprendizaje dentro de la jornada.',
     falla: 'El proyecto se entrega y meses después nadie lo usa.', motor: ['Dosifica los cambios.', 'Participación y aprendizaje.', 'Un cambio se asienta antes del siguiente.'],
@@ -71,13 +75,14 @@ const MODELO = [
       <p>Las dos primeras variables vienen de la teoría de demandas y recursos.{jdr} Separamos la recuperación porque es la primera que se sacrifica, y cuesta más desconectarse justo después de los días más duros.{siempre}{wendsche}</p>
       <p>Repenning y Sterman llamaron trampa de capacidad a lo que pasa cuando un proceso responde a la presión trabajando más duro y recortando la mejora: el número sube hoy y cae después.{repenning} Nuestra propuesta extiende esa trampa a las personas. El descanso que se recorta desgasta a la gente, y los dos desgastes se alimentan entre sí. Es una hipótesis y se puede probar.</p>
       <p>Conviene saberlo antes de empezar: al salir del ciclo de desgaste, el resultado suele bajar un poco antes de mejorar.</p>` },
-  { id: 'pilares', ve: 'modelo', luz: 'columnas', n: 'Los siete pilares', l: 'Dirigir, trabajar y evolucionar.',
-    h: `<p>El equilibrio del motor se diseña desde tres lugares: cómo se dirige, cómo se trabaja y cómo se evoluciona. Ahí viven los siete pilares.</p>[pilares]
+  { id: 'pilares', ve: 'modelo', luz: 'columnas', n: 'Los ocho pilares', l: 'Dirigir, trabajar y evolucionar.',
+    h: `<p>El equilibrio del motor se diseña desde tres lugares: cómo se dirige, cómo se trabaja y cómo se evoluciona. Ahí viven los ocho pilares.</p>[pilares]
       <h4>Reglas de encaje</h4><p>Un pilar fuerte junto a uno débil puede hacer daño. Estas son las combinaciones que revisamos siempre. Son propuestas nuestras.</p>
       <dl><div><dt>Seguridad para hablar sin metas claras</dt><dd>El equipo está cómodo y deja de exigirse.</dd></div>
       <div><dt>Autonomía sin prioridades claras</dt><dd>Cada quien empuja en una dirección.</dd></div>
       <div><dt>Propósito sin carga sostenible</dt><dd>La gente más comprometida es la primera que se agota.</dd></div>
       <div><dt>Formación de líderes sin tiempo para liderar</dt><dd>El jefe sabe qué hacer y no puede hacerlo.</dd></div>
+      <div><dt>Programas de salud sin tiempo para usarlos</dt><dd>La oferta existe, la carga sigue igual y cuidarse vuelve a depender de cada quien.</dd></div>
       <div><dt>IA sin rediseño del trabajo</dt><dd>El tiempo liberado se llena de más tareas.</dd></div>
       <div><dt>Metas exigentes sin recuperación</dt><dd>Hay un gran trimestre y luego una caída.</dd></div></dl>` },
   { id: 'cimiento', ve: 'modelo', luz: 'cimiento', n: 'El cimiento', l: 'Políticas humanas que se cumplen.',
@@ -118,7 +123,7 @@ const MODELO = [
       <h4>Lo que aportamos</h4><ul><li>El doble desgaste, del proceso y de la gente.</li><li>Un alto desempeño que cuenta la capacidad con la que termina el equipo.</li><li>Las reglas de encaje entre pilares.</li><li>La IA dentro del modelo, con una decisión sobre el tiempo liberado.</li></ul>
       <h4>Lo que falta demostrar</h4><p>El modelo completo todavía no se ha probado en ninguna organización. Estas son nuestras hipótesis:</p>
       <ol><li>El equilibrio del motor predice el desgaste mejor que la carga sola.</li><li>Recortar descanso y mejora anticipa peores resultados después.</li><li>Cambiar el trabajo mejora más que solo formar.</li><li>Un perfil parejo rinde más que uno desbalanceado con el mismo promedio.</li><li>Decidir el destino del tiempo liberado mejora la adopción de IA.</li><li>Los equipos que conservan su capacidad sostienen mejor sus metas.</li></ol>
-      <p>Si los datos dicen otra cosa, cambiamos el modelo. Siete pilares podrían terminar siendo cinco.</p><p><button type="button" class="accion" data-panel="p-alianza">Ayúdanos a probarlo</button></p>` }
+      <p>Si los datos dicen otra cosa, cambiamos el modelo. Ocho pilares podrían terminar siendo cinco.</p><p><button type="button" class="accion" data-panel="p-alianza">Ayúdanos a probarlo</button></p>` }
 ];
 
 // Los dos ciclos del motor

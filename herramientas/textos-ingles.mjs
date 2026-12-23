@@ -29,7 +29,7 @@ export const TEXTOS = [
   ['Todo empieza en una persona.', 'It all starts with one person.'],
   ['Doce factores mueven a cada persona. Siete vienen del <a', 'Twelve factors drive every person. Seven come from Siegel and Rock’s <a'], ['</a> de Siegel y Rock; los otros cinco los sumamos nosotros.', '</a>; we added the other five.'], ['<a href="protocolos/">Mira cómo un hábito mueve a los demás.</a>', '<a href="../protocolos/" hreflang="es">See how one habit moves the rest (in Spanish).</a>'],
   ['Pirámide de&nbsp;Maslow', 'Maslow’s pyramid'],
-  ['Siete pilares.', 'Seven pillars.'], ['Ver el modelo a fondo', 'See the model in depth'],
+  ['Ocho pilares.', 'Eight pillars.'], ['Ver el modelo a fondo', 'See the model in depth'],
   ['El bienestar se diseña.', 'Wellness is designed.'],
   ['El resultado del organizational wellness: equipos que rinden alto y pueden sostenerlo.', 'The outcome of organizational wellness: teams that perform high and can sustain it.'], ['Qué son y qué dice la evidencia', 'What they are, and the evidence'],
   ['La IA va a cambiar tu empresa.', 'AI will change your company.'], ['Tu gente puede cambiar', 'Your people can change'], ['>contra ella<', '>against it<'], ['>con ella<', '>with it<'], ['Cómo hacerlo con tu gente', 'How to do it with your people'],
@@ -42,7 +42,7 @@ export const TEXTOS = [
   ['Quién está detrás', 'Who is behind it'], ['Referencias científicas', 'Scientific references'],
   // Seguir el proceso
   ['Cómo va el modelo', 'How the model is going'], ['Contamos lo que vamos haciendo, también lo que no sale a la primera.', 'We share what we are doing, including what doesn’t work the first time.'],
-  ['Lo que ya está', 'What is done'], ['El modelo completo: su motor, siete pilares, doce factores de la persona y trece elementos de la organización.', 'The complete model: its engine, seven pillars, twelve factors of the person and thirteen elements of the organization.'],
+  ['Lo que ya está', 'What is done'], ['El modelo completo: su motor, ocho pilares, doce factores de la persona y catorce elementos de la organización.', 'The complete model: its engine, eight pillars, twelve factors of the person and fourteen elements of the organization.'],
   ['En lo que estamos', 'What we are working on'], ['Construir el índice con el que se va a medir.', 'Building the index that will measure it.'],
   ['Lo que sigue', 'What comes next'], ['Ponerlo a prueba con organizaciones aliadas y contar lo que salga.', 'Testing it with partner organizations and sharing what comes out.'],
   ['EvoHuman en redes sociales', 'EvoHuman on social media'], ['Redes sociales', 'Social media'], ['Síguelo en redes', 'Follow along'], ['Rolando cuenta el día a día en Instagram, en <a', 'Rolando shares the day to day on Instagram, at <a'], ['>Suscribirme<', '>Subscribe<'], ['Al suscribirte aceptas recibir el newsletter de EvoHuman. Te enviaremos un correo para confirmar y puedes darte de baja cuando quieras.', 'By subscribing you agree to receive the EvoHuman newsletter. We will email you to confirm, and you can unsubscribe at any time.'],
