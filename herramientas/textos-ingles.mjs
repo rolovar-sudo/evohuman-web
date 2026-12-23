@@ -27,7 +27,7 @@ export const TEXTOS = [
    ['¿Tu trabajo te gasta o te renueva?', 'Does your work drain you or renew you?'], ['<a class="prot" href="protocolos/">Protocolos</a>', '<a class="prot" href="../protocolos/" hreflang="es">Protocols</a>'], ['<a href="protocolos/">Elige tus protocolos</a>', '<a href="../protocolos/" hreflang="es">Choose your protocols (in Spanish)</a>'], ['Haz tu diagnóstico', 'Take your assessment'], ['Evalúa tu organización', 'Assess your organization'],
   ['Bajo presión, se cierran.', 'Under pressure, they close up.'], ['Cuando las cuidas, crecen.', 'Cared for, they grow.'], ['Mantén<br>presionado', 'Press<br>and hold'],
   ['Todo empieza en una persona.', 'It all starts with one person.'],
-  ['Doce factores mueven a cada persona. Siete vienen del <a', 'Twelve factors drive every person. Seven come from Siegel and Rock’s <a'], ['</a> de Siegel y Rock; los otros cinco los sumamos nosotros.', '</a>; we added the other five.'], ['<a href="protocolos/">Mira cómo un hábito mueve a los demás.</a>', '<a href="../protocolos/" hreflang="es">See how one habit moves the rest (in Spanish).</a>'],
+  ['Doce factores mueven a cada persona. Siete vienen del <a', 'Twelve factors drive every person. Seven come from Siegel and Rock’s <a'], ['</a> de Siegel y Rock; los otros cinco los sumamos nosotros.', '</a>; we added the other five.'], ['<a class="abre disena" href="protocolos/">Diseña tu protocolo</a>', '<a class="abre disena" href="../protocolos/" hreflang="es">Design your protocol</a>'],
   ['Pirámide de&nbsp;Maslow', 'Maslow’s pyramid'],
   ['Ocho pilares.', 'Eight pillars.'], ['Ver el modelo a fondo', 'See the model in depth'],
   ['El bienestar se diseña.', 'Wellness is designed.'],

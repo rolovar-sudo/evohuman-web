@@ -116,7 +116,7 @@ dialog .redes a{color:#A8400F;font-weight:600}
 a.abre{display:inline-flex;align-items:center;text-decoration:none}
 #esencia .lado a{display:block;width:fit-content;margin-top:16px;padding:11px 20px;border-radius:24px;background:#fff;font-size:16px;line-height:1.35;text-decoration:none}#esencia .lado a:hover{background:var(--tinta);color:#fff}
 #esencia .abre{position:absolute;left:var(--pad);bottom:44px}
-#persona .prueba{bottom:100px}
+#persona .prueba{bottom:100px}#persona .disena{bottom:164px}
 @media (min-width:761px){#persona button.abre{background:#fff;color:var(--tinta)}#persona button.abre:hover{background:#FF7A45}}
 #organizacion .prueba{position:absolute;right:var(--pad);bottom:36px;background:#fff;color:var(--tinta)}#organizacion .prueba:hover{background:#FF7A45}
 #equipos .abre{position:absolute;left:var(--pad);bottom:36px}
@@ -247,6 +247,7 @@ textarea{min-height:92px;resize:vertical}
   .temas button{font-size:15.5px;min-height:min(38px,4.8vh)}
   #modelo h2{top:112px;font-size:min(13vw,8.6vh)}
   #modelo p{left:var(--pad);right:var(--pad);top:auto;bottom:74px;max-width:none;font-size:15px}
+  #persona .disena{left:50%;transform:translateX(-50%);top:auto;bottom:calc(50px + 5*min(38px,4.8vh));width:max-content;padding:0 22px;background:var(--tinta);color:#fff;text-decoration:none;font-size:16px}
   #persona .prueba{left:auto;right:var(--pad)}#organizacion .prueba{right:auto;left:var(--pad);bottom:54px;min-height:46px}
   #modelo .abre{right:auto;left:var(--pad);top:auto;bottom:18px;min-height:46px}
   .pilares{left:var(--pad);right:var(--pad);transform:none;bottom:auto;height:auto;top:calc(120px + min(13vw,8.6vh));display:grid;grid-template-columns:auto 1fr;grid-template-rows:none;gap:0 16px;justify-items:start;font-size:16.5px}
@@ -315,10 +316,11 @@ textarea{min-height:92px;resize:vertical}
 
   <section class="escena" id="persona">
     <h2>It all starts with one person.</h2>
-    <p>Twelve factors drive every person. Seven come from Siegel and Rock’s <a href="https://drdansiegel.com/healthy-mind-platter/">Healthy Mind Platter</a>; we added the other five. <a href="../protocolos/" hreflang="es">See how one habit moves the rest (in Spanish).</a></p>
+    <p>Twelve factors drive every person. Seven come from Siegel and Rock’s <a href="https://drdansiegel.com/healthy-mind-platter/">Healthy Mind Platter</a>; we added the other five.</p>
     <div class="factores temas" id="factores"></div>
     <button class="abre" data-panel="p-maslow">Maslow’s pyramid</button>
     <a class="abre prueba" href="diagnostico/#persona">Take your assessment</a>
+    <a class="abre disena" href="../protocolos/" hreflang="es">Design your protocol</a>
   </section>
 
   <section class="escena" id="organizacion">
