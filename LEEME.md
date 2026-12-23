@@ -51,3 +51,13 @@ Vive en `/protocolos/`, solo en español y con registro. La persona crea su cuen
 - Un protocolo sin evidencia revisada lleva `e` vacío y la página muestra «Aún sin evidencia revisada».
 - Los textos son propios; no se copia el libro ni el podcast. No se publican dosis de suplementos ni de fármacos.
 - Las reglas del coach están en `api/coach.txt`. Si cambia qué datos se guardan o quién los procesa, cambia también `privacidad.html`.
+
+## Guías por enlace
+
+Viven en `/guias/`. Quien comenta la palabra clave de una publicación recibe por mensaje un enlace como `/guias/?g=foco-<clave>`, y solo con él se abre la guía o su PDF. Sin enlace, la página dice cómo conseguirlo y no lista nada.
+
+- Este repositorio es público, así que en `web/guias/datos/` las guías van cifradas (AES-256-GCM) y con nombres que no dicen cuáles son. La clave viaja en el enlace. **No subas aquí los textos, los enlaces ni las claves.**
+- Los textos, los PDF y las claves están en la carpeta del proyecto, `guias-evohuman/`. Para agregar o cambiar una guía: `node herramientas/guias.mjs <esa carpeta>` y sube lo que cambie en `datos/`.
+- Quien tiene el enlace puede reenviarlo. Para cerrar uno, cambia su clave en `claves.json`, borra los `.bin` viejos y vuelve a generar. Si algún día se entregan con membresía, la sesión de `/protocolos/` ya sabe comprobar quién entra.
+- `conteo.php` dice cuántas veces se abrió cada guía por día, sin datos de personas. Pide una clave; aquí está solo su huella. El conteo se guarda en `privado/evohuman-guias.json`, fuera de la carpeta pública.
+- Si cambia `guias.css`, sube su `?v=` en `index.php`.
