@@ -87,3 +87,19 @@ function toma_cupos(array $cfg, array $topes): ?string {
     flock($f, LOCK_UN); fclose($f);
     return $lleno;
 }
+
+/**
+ * Lee los protocolos privados. Los archivos anteriores al 23-dic-2026 tienen siete pilares (7 = La persona):
+ * aquí se pasan a ocho (7 = Salud y vitalidad, 8 = La persona) sin tener que volver a subir el archivo.
+ */
+function protocolos(array $cfg): ?array {
+    $d = json_decode((string)@file_get_contents($cfg['carpeta'] . '/evohuman-protocolos.json'), true);
+    if (!is_array($d) || empty($d['nodos'])) return null;
+    if (($d['pilares'] ?? 7) < 8) {
+        $salud = ['caminar', 'fuerza', 'cardio', 'movilidad', 'horario', 'cafeina', 'ventana', 'alcohol', 'reales', 'agua', 'verduras', 'proteina', 'grasas', 'fermentados', 'pescado'];
+        foreach ($d['nodos'] as &$n) $n['g'] = in_array($n['id'], $salud, true) ? 7 : ($n['g'] === 7 ? 8 : $n['g']);
+        unset($n);
+        $d['pilares'] = 8;
+    }
+    return $d;
+}

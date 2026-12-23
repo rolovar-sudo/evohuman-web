@@ -17,7 +17,7 @@ if (!$ultimo || $ultimo[0] !== 'Persona' || $ultimo[1] === '') fallo(400, 'Escri
 $datos = json_encode(is_array($in['datos'] ?? null) ? $in['datos'] : new stdClass(), JSON_UNESCAPED_UNICODE);
 if (strlen($datos) > 12000) fallo(413, 'Hay demasiados datos en esta pregunta.');
 
-$base = json_decode((string)@file_get_contents($cfg['carpeta'] . '/evohuman-protocolos.json'), true);
+$base = protocolos($cfg);
 $reglas = @file_get_contents(__DIR__ . '/coach.txt');
 if (!$base || !$reglas) fallo(503, 'El coach todavía no está activo.');
 
@@ -25,7 +25,7 @@ $lleno = toma_cupos($cfg, ['p:' . hash('sha256', $yo['uid']) => (int)($cfg['tope
 if ($lleno === 'fallo') fallo(503, 'El coach no está disponible ahora. Prueba en unos minutos.');
 if ($lleno !== null) fallo(429, $lleno === 'todos' ? 'El coach llegó a su límite de hoy. Vuelve mañana.' : 'Llegaste al máximo de mensajes de hoy. Vuelve mañana.');
 
-const PILARES = ['Liderazgo', 'Propósito, claridad y confianza', 'Diseño del trabajo', 'Conexión humana', 'Entorno e infraestructura', 'Cambio con sentido humano', 'Integración humano-IA', 'La persona'];
+const PILARES = ['Liderazgo', 'Propósito, claridad y confianza', 'Diseño del trabajo', 'Conexión humana', 'Entorno e infraestructura', 'Cambio con sentido humano', 'Integración humano-IA', 'Salud y vitalidad', 'La persona'];
 $catalogo = [];
 foreach ($base['nodos'] as $i => $n) {
     $une = [];

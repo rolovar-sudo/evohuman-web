@@ -1,10 +1,10 @@
 // Red de protocolos: dibuja la red y el día en un lienzo, y el detalle en el panel.
 {
 const AREAS={luz:'Luz',sueno:'Sueño',mover:'Movimiento',calma:'Calma',comer:'Comida',foco:'Foco y aprendizaje',crecer:'Vida con otros'};
-const PILARES=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Cambio con sentido humano','Integración humano-IA','La persona'];
+const PILARES=['Liderazgo','Propósito, claridad y confianza','Diseño del trabajo','Conexión humana','Entorno e infraestructura','Cambio con sentido humano','Integración humano-IA','Salud y vitalidad','La persona'];
 const MOMENTOS=['Al despertar','Por la mañana','A mediodía','Por la tarde','Por la noche','Cada semana','Cuando haga falta'];
 // Zona de cada pilar en la red: x, y, ancho, columnas. En fracciones del ancho y del alto
-const ZONA=[[0,0,.19,1],[.19,0,.19,1],[.38,0,.38,2],[.77,0,.23,1],[.38,.5,.345,2],[0,.5,.19,1],[.19,.5,.19,1],[.725,.5,.275,2]];
+const ZONA=[[0,0,.19,1],[.19,0,.19,1],[.38,0,.38,2],[.35,.5,.165,1],[.77,0,.23,1],[0,.5,.185,1],[.185,.5,.165,1],[.512,.5,.325,2],[.837,.5,.163,1]];
 const NIVEL={A:'La evidencia lo muestra',B:'La evidencia lo sugiere',C:'Plausible, sin prueba sólida'};
 const $=i=>document.getElementById(i),lienzo=$('c'),x=lienzo.getContext('2d'),nota=$('nota'),panel=$('panel'),lista=$('lista');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -108,7 +108,7 @@ function parte(t,w){const p=t.split(' '),r=[''];p.forEach(q=>{const s=(r[r.lengt
 // Panel
 function abre(i,saltar){
   sel=i;sobre=-1;const n=NODOS[i],v=vecinos[i].map(([k,l])=>[k,LAZOS[l]]).sort((a,b)=>(b[1].p?1:0)-(a[1].p?1:0)||b[1].q-a[1].q);
-  panel.innerHTML=`<div class="alto"><span>${n.g<7?'Pilar: ':''}${PILARES[n.g]}. ${MOMENTOS[n.m]}</span><button class="cerrar">Cerrar</button></div>
+  panel.innerHTML=`<div class="alto"><span>${n.g<8?'Pilar: ':''}${PILARES[n.g]}. ${MOMENTOS[n.m]}</span><button class="cerrar">Cerrar</button></div>
 <h2>${esc(n.n)}</h2>${n.e?'':`<div class="aun"><h3>Aún sin evidencia revisada</h3><p>${n.p?'Lo propone el libro':'Se trata en el podcast'}, pero EvoHuman todavía no ha contrastado los estudios. Tómalo como una idea, no como un hecho.</p></div>`}<p class="hacer">${esc(n.h)}</p><p class="para">${esc(n.w)}</p><div class="miplan"></div>
 ${n.o?`<div class="org"><h3>Lo que puede hacer la organización</h3><p>${esc(n.o)}</p></div>`:''}
 ${n.e?`<h3>${NIVEL[n.e]}</h3><p>${esc(n.t)}${n.u?` <a href="${esc(n.u)}" target="_blank" rel="noopener">Ver el estudio</a>`:' <small>Falta el enlace al estudio.</small>'}</p>`:''}
@@ -128,7 +128,7 @@ $('fuentes').onclick=()=>{sel=-1;const l=NODOS.filter(n=>n.e).length;
   panel.innerHTML=`<div class="alto"><span>Fuentes y límites</span><button class="cerrar">Cerrar</button></div><h2>De dónde sale esto</h2>
 <p class="hacer">Del libro Protocols (Andrew Huberman, 2025) y de ${EPISODIOS.length} publicaciones de su podcast, Huberman Lab, entre 2020 y diciembre de 2026.</p>
 <p class="para">Los textos son un resumen de EvoHuman con palabras propias. Esta página no es de Andrew Huberman ni cuenta con su aval.</p>
-<h3>Los pilares</h3><p>Cada protocolo está en el pilar desde el que la organización puede hacerlo más fácil. Los que dependen sobre todo de ti están en La persona, la base del modelo. Es una propuesta de EvoHuman.</p>
+<h3>Los pilares</h3><p>Cada protocolo está en el pilar desde el que la organización puede hacerlo más fácil. Salud y vitalidad reúne lo que hace que cuidarse sea fácil en el trabajo: la comida, el movimiento y los horarios que respetan el sueño. Los que dependen sobre todo de ti están en La persona, la base del modelo. Es una propuesta de EvoHuman.</p>
 <h3>Las conexiones</h3><p>${LAZOS.filter(l=>l.p).length} de las ${LAZOS.length} vienen del propio libro y llevan su página. Las demás las propone EvoHuman.</p>
 <h3>Los episodios</h3><p>Se enlazaron por los títulos de sus secciones, no por la transcripción completa. Puede haber alguno de más o de menos. ${EPISODIOS.filter(e=>!e[4].length).length} no coincidieron con ningún protocolo y no aparecen en la red.</p>
 <h3>La evidencia</h3><p>${l} de los ${NODOS.length} protocolos tienen ya una valoración de su evidencia, y ${NODOS.filter(n=>n.u).length} llevan el enlace al estudio. Los otros ${NODOS.length-l} se muestran con el aviso «Aún sin evidencia revisada» y con el borde punteado.</p>
