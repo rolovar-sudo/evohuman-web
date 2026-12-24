@@ -77,6 +77,7 @@ input,textarea{width:100%;min-height:54px;padding:13px 16px;border:0;border-radi
 input:focus-visible,textarea:focus-visible{outline-color:var(--naranja);outline-offset:2px;border-radius:12px}
 .permiso{font-size:15px;color:#C6D8D0;max-width:40em}
 .estado{min-height:1.5em;font-weight:500}.estado.error{color:#FFC9AE}
+.listo{grid-column:1/-1}.listo:focus{outline:0}.lista [hidden],.fija[hidden]{display:none}
 .trampa{position:absolute;left:-9999px}
 footer{background:var(--verde);display:flex;flex-wrap:wrap;gap:4px 32px;padding:18px var(--pad) 30px;border-top:1px solid #ffffff4d}
 footer a{display:flex;align-items:center;min-height:44px}

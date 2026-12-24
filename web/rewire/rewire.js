@@ -4,19 +4,30 @@
 
   /* ---------- Lista de espera ---------- */
   const form = $('form-lista'), D = form.dataset, di = (c, t) => { $('estado').className = 'estado ancho ' + c; $('estado').textContent = t; };
+  const EN = document.documentElement.lang === 'en', recuerda = () => { try { localStorage.setItem('rewire', EN ? 'en' : 'es'); } catch {} };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const mal = [form.nombre, form.apellido, form.correo].find(c => !c.value.trim() || !c.validity.valid);
+    const mal = [form.FIRSTNAME, form.LASTNAME, form.EMAIL].find(c => !c.value.trim() || !c.validity.valid);
     if (mal) { mal.focus(); return di('error', D.mal); }
     if (!/(^|\.)evohumanscience\.com$/.test(location.hostname)) return di('', D.previa);
-    const b = form.querySelector('.accion'); b.disabled = true; di('', D.enviando);
+    const b = form.querySelector('.accion'); b.disabled = true; di('', D.enviando); recuerda();
+    let r;
+    try { r = await fetch(form.action + '?isAjax=1', { method: 'POST', body: new FormData(form) }); }
+    catch { b.disabled = false; return form.submit(); } // si el navegador no deja enviarlo desde aquí, va por la página de Brevo
     try {
-      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }), d = await r.json();
-      if (!r.ok || !d.ok) throw new Error(d.error);
+      const d = await r.json(); if (!r.ok || !d.success) throw 0;
       form.reset(); di('', D.recibido);
     } catch { di('error', D.fallo); }
     b.disabled = false;
   });
+  // El correo de Brevo trae aquí, siempre en español, a quien confirma: pasa al inglés si se apuntó en inglés
+  if (new URLSearchParams(location.search).get('lista') === 'confirmada') {
+    let idioma; try { idioma = localStorage.getItem('rewire'); } catch {}
+    if (idioma === 'en' && !EN) return location.replace('../en/rewire/?lista=confirmada');
+    $('invita').hidden = form.hidden = true; $('listo').hidden = false;
+    document.querySelector('.fija').hidden = true;
+    addEventListener('load', () => { $('lista').scrollIntoView({ behavior: 'instant' }); $('listo').focus({ preventScroll: true }); });
+  }
   // El botón fijo sobra mientras se ve el de la portada o el formulario
   const vistos = new Set(), ojo = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? vistos.add(x.target) : vistos.delete(x.target)); document.querySelector('.fija').classList.toggle('no', vistos.size > 0); });
   [document.querySelector('.hero .accion'), form].forEach(x => ojo.observe(x));

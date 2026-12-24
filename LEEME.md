@@ -39,7 +39,7 @@ Vive en `/rewire/` y `/en/rewire/`: los cinco días tema por tema y la lista de 
 - Las dos páginas se generan; no se editan a mano. Textos en los dos idiomas: `herramientas/textos-rewire.mjs`. Plantilla: `herramientas/rewire.mjs`. Después de cualquier cambio corre `node herramientas/rewire.mjs`.
 - Los estudios se citan por su clave de `web/contenido.js`.
 - Si cambia `rewire.css` o `rewire.js`, sube `V` en `herramientas/rewire.mjs`.
-- La lista de espera usa `solicitud.php`: cada registro llega a hola@ con el asunto «Lista de espera Rewire». El sitio no guarda nada.
+- La lista de espera es un formulario de Brevo («EvoHuman - Lista de espera Rewire», lista n.º 15). Cada persona confirma por correo (plantilla 48) y llega a `/rewire/?lista=confirmada`: no cambies esa dirección. El sitio no guarda nada.
 
 ## Diagnósticos
 

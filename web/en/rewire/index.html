@@ -120,22 +120,26 @@
 </section>
 
 <section class="lista" id="lista">
-  <div>
+  <div id="invita">
     <h2>Waitlist</h2>
     <p class="cuando">First cohort: Costa Rica, November 2027.</p>
     <p>We will write to you once the dates, the venue and the way to take part are set. People on the list hear first.</p>
     <p>Joining the list does not commit you to anything.</p>
   </div>
-  <form id="form-lista" action="../../solicitud.php" method="post" novalidate data-mal="Please check your first name, last name and email." data-enviando="Sending…" data-recibido="You are on the list. We will write to you when there are dates." data-fallo="We couldn’t add you. Please write to hola@evohumanscience.com." data-previa="Preview: your details were not sent. The form will work once the page is live.">
-    <input type="hidden" name="idioma" value="inglés"><input type="hidden" name="interes" value="Rewire, lista de espera (noviembre de 2027)">
-    <div class="campo"><label for="f-nombre">First name</label><input id="f-nombre" name="nombre" required maxlength="80" autocomplete="given-name"></div>
-    <div class="campo"><label for="f-apellido">Last name</label><input id="f-apellido" name="apellido" required maxlength="80" autocomplete="family-name"></div>
-    <div class="campo ancho"><label for="f-correo">Email</label><input id="f-correo" type="email" name="correo" required maxlength="160" autocomplete="email"></div>
-    <div class="campo"><label for="f-pais">Country <small>optional</small></label><input id="f-pais" name="pais" maxlength="60" autocomplete="country-name"></div>
-    <div class="campo"><label for="f-rol">Your role <small>optional</small></label><input id="f-rol" name="rol" maxlength="80" autocomplete="organization-title"></div>
-    <div class="campo ancho"><label for="f-msj">What would you like to change in your team’s work? <small>optional</small></label><textarea id="f-msj" name="mensaje" maxlength="2000" rows="3"></textarea></div>
-    <div class="trampa" aria-hidden="true"><label for="f-sitio">Leave blank</label><input id="f-sitio" type="text" name="sitio_web" tabindex="-1" autocomplete="off"></div>
-    <p class="permiso ancho">We will use these details only to write to you about Rewire. To leave the list, write to hola@evohumanscience.com.</p>
+  <div class="listo" id="listo" tabindex="-1" hidden>
+    <h2>You are on the list</h2>
+    <p>Your email is confirmed. We will write to you once the dates, the venue and the way to take part are set.</p>
+  </div>
+  <form id="form-lista" action="https://8cfcf2f1.sibforms.com/serve/MUIFALITjfizVEpLXVxi2DtsDfh2X0TGUd5bEXWM5N9-8LF746MVzbANuig3gyBpL0YFJz6byNyUQtjdSaF1madsjaRDAZFks829uK2G99nwNgOUPlHDnldkKd2T2UWkwYj8AjwDZQ2uktTqtfBkUbVQjqAGNEztmKc8rT4Sg9BfCFXh_13eFFD5zoIva4HQEDtFJ4bPPkCWofE0fw==" method="post" novalidate data-mal="Please check your first name, last name and email." data-enviando="Sending…" data-recibido="We sent you an email. Open it and confirm to join the list." data-fallo="We couldn’t add you. Please write to hola@evohumanscience.com." data-previa="Preview: your details were not sent. The form will work once the page is live.">
+    <input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple">
+    <div class="campo"><label for="f-nombre">First name</label><input id="f-nombre" name="FIRSTNAME" required maxlength="80" autocomplete="given-name"></div>
+    <div class="campo"><label for="f-apellido">Last name</label><input id="f-apellido" name="LASTNAME" required maxlength="80" autocomplete="family-name"></div>
+    <div class="campo ancho"><label for="f-correo">Email</label><input id="f-correo" type="email" name="EMAIL" required maxlength="160" autocomplete="email"></div>
+    <div class="campo"><label for="f-pais">Country <small>optional</small></label><input id="f-pais" name="REWIRE_PAIS" maxlength="60" autocomplete="country-name"></div>
+    <div class="campo"><label for="f-rol">Your role <small>optional</small></label><input id="f-rol" name="JOB_TITLE" maxlength="80" autocomplete="organization-title"></div>
+    <div class="campo ancho"><label for="f-msj">What would you like to change in your team’s work? <small>optional</small></label><textarea id="f-msj" name="REWIRE_CAMBIO" maxlength="500" rows="3"></textarea></div>
+    <div class="trampa" aria-hidden="true"><label for="f-sitio">Leave blank</label><input id="f-sitio" type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
+    <p class="permiso ancho">We will use these details only to write to you about Rewire. We will email you to confirm, and you can leave the list at any time.</p>
     <div class="ancho"><button class="accion" type="submit">Join the waitlist</button></div>
     <p class="estado ancho" id="estado" role="status"></p>
   </form>
