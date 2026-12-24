@@ -1,5 +1,5 @@
 <?php
-// Recibe el formulario de contacto de index.html y lo envía por correo.
+// Recibe el formulario de contacto de index.html y la lista de espera de rewire/ y los envía por correo.
 // No guarda nada en el servidor. Destino: hola@evohumanscience.com (cámbialo en $DESTINO).
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -27,6 +27,7 @@ $correo   = campo('correo', 160);
 $whatsapp = campo('whatsapp', 40);
 $rol      = campo('rol', 80);
 $interes  = campo('interes', 80);
+$pais     = campo('pais', 60);
 $mensaje  = campo('mensaje', 2000);
 $idioma   = campo('idioma', 20);
 
@@ -47,11 +48,12 @@ $cuerpo = "Nueva solicitud desde evohumanscience.com\n\n"
         . "Nombre: " . $una_linea("$nombre $apellido") . "\n"
         . "Correo: $correo\n"
         . "WhatsApp: " . $una_linea($whatsapp) . "\n"
+        . "País: " . $una_linea($pais) . "\n"
         . "Rol: " . $una_linea($rol) . "\n"
         . "Le interesa: " . $una_linea($interes) . "\n"
         . "Escribe desde la web en: " . $una_linea($idioma) . "\n\n"
         . "Mensaje:\n$mensaje\n";
-$asunto = '=?UTF-8?B?' . base64_encode('Solicitud EvoHuman: ' . $una_linea("$nombre $apellido")) . '?=';
+$asunto = '=?UTF-8?B?' . base64_encode((strpos($interes, 'Rewire, lista') === 0 ? 'Lista de espera Rewire: ' : 'Solicitud EvoHuman: ') . $una_linea("$nombre $apellido")) . '?=';
 $cabeceras = "From: EvoHuman <$REMITENTE>\r\n"
            . "Reply-To: $correo\r\n"
            . "MIME-Version: 1.0\r\n"
