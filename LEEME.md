@@ -32,6 +32,15 @@ Vive en `evohumanscience.com/en/` y se cambia con el selector ES / EN, que conse
 - Los factores, elementos y estudios se traducen en `web/en/textos.js`, en el mismo orden que `web/contenido.js`.
 - El correo del formulario indica desde qué idioma escribieron.
 
+## Página de Rewire
+
+Vive en `/rewire/` y `/en/rewire/`: los cinco días tema por tema y la lista de espera de la primera cohorte (Costa Rica, noviembre de 2027).
+
+- Las dos páginas se generan; no se editan a mano. Textos en los dos idiomas: `herramientas/textos-rewire.mjs`. Plantilla: `herramientas/rewire.mjs`. Después de cualquier cambio corre `node herramientas/rewire.mjs`.
+- Los estudios se citan por su clave de `web/contenido.js`.
+- Si cambia `rewire.css` o `rewire.js`, sube `V` en `herramientas/rewire.mjs`.
+- La lista de espera es un formulario de Brevo («EvoHuman - Lista de espera Rewire», lista n.º 15). Cada persona confirma por correo (plantilla 48) y llega a `/rewire/?lista=confirmada`: no cambies esa dirección. El sitio no guarda nada.
+
 ## Diagnósticos
 
 Viven en `/diagnostico/` y `/en/diagnostico/`. Con `#persona` u `#organizacion` se entra directo a uno de los dos.
