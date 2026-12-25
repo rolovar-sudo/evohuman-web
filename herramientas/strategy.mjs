@@ -22,7 +22,7 @@ const ESTADOS = ['por hacer', 'en curso', 'espera', 'hecho', 'aparcado'];
 const QUIEN = ['Rolando', 'Agente', 'Aliado', 'Por definir'];
 const vistos = new Set();
 for (const a of plan.acciones) {
-  if (!/^E\d{2,3}$/.test(a.id) || vistos.has(a.id)) throw new Error(`Id repetido o no válido: ${a.id}`);
+  if (!/^[A-Z]\d{2,3}$/.test(a.id) || vistos.has(a.id)) throw new Error(`Id repetido o no válido: ${a.id}`);
   vistos.add(a.id);
   for (const c of ['linea', 'que', 'hecho']) if (!a[c]) throw new Error(`${a.id}: falta ${c}`);
   if (!ESTADOS.includes(a.estado)) throw new Error(`${a.id}: estado «${a.estado}»`);
@@ -32,14 +32,17 @@ for (const a of plan.acciones) {
 for (const f of [plan.actualizado, ...plan.cambios.map(c => c.fecha)]) if (isNaN(new Date(f))) throw new Error(`Fecha no válida: ${f}`);
 
 const acciones = [...plan.acciones].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
+const finDeMes = f => new Date(Date.UTC(+f.slice(0, 4), +f.slice(5, 7), 0)).toISOString().slice(0, 10);
+// soloMes: ni el texto ni los atributos dejan ver el día
+const dia = a => a.soloMes ? { ver: fecha(a.fecha, { month: 'short' }).replace('.', ''), iso: a.fecha.slice(0, 7), vence: finDeMes(a.fecha) } : { ver: corta(a.fecha), iso: a.fecha, vence: a.fecha };
 const trimestre = f => `${['Enero a marzo', 'Abril a junio', 'Julio a septiembre', 'Octubre a diciembre'][Math.floor((+f.slice(5, 7) - 1) / 3)]} de ${f.slice(0, 4)}`;
 const grupos = Map.groupBy(acciones, a => trimestre(a.fecha));
 const cuenta = s => acciones.filter(a => a.estado === s).length;
 const seccion = `<section id="plan" class="plan">
-<h2>El plan, acción por acción</h2>
-<p class="entrada">${acciones.length} acciones: ${cuenta('hecho')} hechas, ${cuenta('en curso')} en curso, ${cuenta('espera')} en espera y ${cuenta('aparcado')} en pausa. Actualizado el ${larga(plan.actualizado)}.</p>
-<div class="filtro" role="group" aria-label="Ver acciones de"><button type="button" data-quien="" aria-pressed="true">Todas</button>${QUIEN.filter(q => acciones.some(a => a.quien === q)).map(q => `<button type="button" data-quien="${q}" aria-pressed="false">${q}</button>`).join('')}</div>
-${[...grupos].map(([t, as]) => `<div class="grupo"><h3>${t}</h3><ul>${as.map(a => `<li data-quien="${a.quien}" data-fecha="${a.fecha}" data-estado="${a.estado}"><time datetime="${a.fecha}">${corta(a.fecha)}</time><div><p class="que">${e(a.que)}</p><p class="hecho">Listo cuando: ${e(a.hecho[0].toLowerCase() === a.hecho[0] || /^(Rolando|EEG)/.test(a.hecho) ? a.hecho : a.hecho[0].toLowerCase() + a.hecho.slice(1))}.</p></div><p class="de"><b>${a.quien}</b>${e(a.linea)}, ${a.id}</p><p class="estado">${a.estado}</p></li>`).join('')}</ul></div>`).join('\n')}
+<h2>${e(plan.titulo || 'El plan, acción por acción')}</h2>
+<p class="entrada">${acciones.length} tareas: ${cuenta('hecho')} hechas, ${cuenta('en curso')} en curso, ${cuenta('espera')} en espera y ${cuenta('aparcado')} en pausa.${plan.entrada ? ' ' + e(plan.entrada) : ''}</p>
+<div class="filtro" role="group" aria-label="Ver tareas de"><button type="button" data-quien="" aria-pressed="true">Todas</button>${QUIEN.filter(q => acciones.some(a => a.quien === q)).map(q => `<button type="button" data-quien="${q}" aria-pressed="false">${q}</button>`).join('')}</div>
+${[...grupos].map(([t, as]) => `<div class="grupo"><h3>${t}</h3><ul>${as.map(a => `<li data-quien="${a.quien}" data-fecha="${dia(a).vence}" data-estado="${a.estado}"><time datetime="${dia(a).iso}">${dia(a).ver}</time><div><p class="que">${e(a.que)}</p><p class="hecho">Listo cuando: ${e(a.hecho[0].toLowerCase() === a.hecho[0] || /^(Rolando|EEG)/.test(a.hecho) ? a.hecho : a.hecho[0].toLowerCase() + a.hecho.slice(1))}.</p></div><p class="de"><b>${a.quien}</b>${e(a.linea)}, ${a.id}</p><p class="estado">${a.estado}</p></li>`).join('')}</ul></div>`).join('\n')}
 <div class="cambios"><h3>Últimos cambios</h3><dl>${plan.cambios.slice(0, 8).map(c => `<dt>${larga(c.fecha)}</dt><dd>${e(c.texto)}</dd>`).join('')}</dl></div>
 </section>`;
 

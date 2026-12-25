@@ -24,7 +24,7 @@
 
   // Los saltos internos no tocan la dirección: ahí vive la clave.
   const ir = id => { const d = $(id); if (!d) return; d.scrollIntoView(); d.tabIndex = -1; d.focus({ preventScroll: true }); };
-  const NOMBRES = { vision: 'Visión', horizontes: 'Horizontes', lineas: 'Líneas', detalle: 'Detalle', instituto: 'Instituto', mercado: 'Mercado', modelo: 'Ingresos', hoy: 'Hoy', plan: 'Plan', riesgos: 'Riesgos', inversion: 'Inversión', fuentes: 'Fuentes' };
+  const NOMBRES = { vision: 'Visión', esencia: 'EvoHuman', sistema: 'Piezas', horizontes: 'Horizontes', mercado: 'Por qué ahora', rewire: 'Rewire', comunidad: 'Comunidad', instituto: 'Instituto', ideas: 'Ideas', modelo: 'Ingresos', hoy: 'Hoy', plan: 'Plan', riesgos: 'Riesgos', inversion: 'Inversión', fuentes: 'Fuentes' };
   const nav = $('indice');
   nav.innerHTML = [...main.querySelectorAll('section[id]')].map(s => `<a href="#${s.id}">${NOMBRES[s.id] || s.querySelector('h2').textContent}</a>`).join('');
   nav.hidden = false;
@@ -51,7 +51,4 @@
     filas.forEach(l => { l.hidden = b.dataset.quien && l.dataset.quien !== b.dataset.quien; });
     main.querySelectorAll('.grupo').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); });
   }));
-  let cerradas = [];
-  addEventListener('beforeprint', () => { cerradas = [...main.querySelectorAll('details:not([open])')]; cerradas.forEach(d => { d.open = true; }); });
-  addEventListener('afterprint', () => cerradas.forEach(d => { d.open = false; }));
 })();
