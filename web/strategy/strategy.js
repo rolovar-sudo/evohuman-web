@@ -7,7 +7,8 @@
 
   let doc;
   try {
-    const r = await fetch('datos.bin', { cache: 'no-cache' });
+    // Cloudflare guarda los .bin cuatro horas: el minuto en la dirección trae siempre la última versión
+    const r = await fetch(`datos.bin?t=${Math.floor(Date.now() / 60000)}`);
     if (!r.ok) throw new Error('red');
     const b = await r.arrayBuffer();
     const llave = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('strategy:' + clave)), 'AES-GCM', false, ['decrypt']);
