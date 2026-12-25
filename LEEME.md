@@ -61,6 +61,20 @@ Vive en `/protocolos/`, solo en español y con registro. La persona crea su cuen
 - Los textos son propios; no se copia el libro ni el podcast. No se publican dosis de suplementos ni de fármacos.
 - Las reglas del coach están en `api/coach.txt`. Si cambia qué datos se guardan o quién los procesa, cambia también `privacidad.html`.
 
+### Diario de sueño
+
+Pestaña «Sueño» de la plataforma, en `sueno.js`. Se abre directo con `/protocolos/#sueno`.
+
+- Pide un permiso aparte (`perfil/yo.sueno`). Cada noche se guarda en el día en que la persona despierta, `dias/{fecha}.sueno`, así que no cambia `firestore.rules`.
+- Las preguntas son propias. No copies cuestionarios validados (ISI, PSQI, PROMIS) sin permiso escrito de quien los administra.
+- No pone nota, no diagnostica y no propone dormir menos. Sugiere un solo hábito, y solo con cinco noches anotadas.
+
+## Explicación del sueño
+
+`/sueno/` y `/en/sleep/` se generan: `node herramientas/sueno.mjs`. Los textos y los estudios están en `herramientas/textos-sueno.mjs`; no edites el HTML. Se abre desde el factor «Sueño» de la portada (campo `mas` en `contenido.js` y `en/textos.js`).
+
+- Si cambian `sueno.css` o `sueno.js`, sube su `?v=` en `herramientas/sueno.mjs`.
+
 ## Guías por enlace
 
 Viven en `/guias/`. Quien comenta la palabra clave de una publicación recibe por mensaje un enlace como `/guias/?g=foco-<clave>`, y solo con él se abre la guía o su PDF. Sin enlace, la página dice cómo conseguirlo y no lista nada.

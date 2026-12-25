@@ -94,7 +94,7 @@ const PERSONA = [
     cambia: ['Horarios que dejen espacio para entrenar.', 'Reuniones caminando y puestos que permitan cambiar de postura.', 'Pausas activas dentro del turno, no después.'],
     gana: 'Personas con mejor condición física, que faltan menos y sienten menos estrés laboral.',
     dice: [['conn', 'Los programas de actividad física en el trabajo mejoraron la condición física, la asistencia y el estrés laboral. Los efectos fueron de pequeños a medianos y cambian mucho entre programas.']] },
-  { n: 'Sueño', g: 'Cuerpo', hmp: 1,
+  { n: 'Sueño', g: 'Cuerpo', hmp: 1, mas: 'sueno/',
     nec: 0, atiende: 'Dormir es una necesidad del cuerpo que no se puede negociar ni compensar con ganas.',
     que: 'Mientras dormimos, el cerebro consolida lo aprendido y se recupera del día. Quien duerme mal llega con menos atención, menos paciencia y peores reflejos.',
     cambia: ['Noches sin mensajes ni llamadas, empezando por los jefes.', 'Turnos que roten con tiempo suficiente para adaptarse.', 'Ninguna decisión crítica al final de una jornada larga.'],
@@ -269,7 +269,7 @@ const TXT = {
   platter: 'Es una de las siete actividades del Healthy Mind Platter.',
   necesidad: 'Qué necesidad atiende', verNecesidades: 'Ver las cinco necesidades de Maslow', pone: 'Lo que pone la organización',
   gana: 'Qué gana la organización', cambia: 'Qué puede cambiar la organización', evidencia: 'Qué dice la evidencia',
-  anterior: 'Anterior', siguiente: 'Siguiente', verReferencias: 'Ver todas las referencias',
+  anterior: 'Anterior', siguiente: 'Siguiente', verReferencias: 'Ver todas las referencias', explicacion: 'Abrir la explicación completa',
   pilar: 'Pilar', ejemplo: 'Cómo se ve en la práctica', elementos: 'Elementos de la organización que reúne', cerebro: 'Qué cuida en cada persona', delPlatter: 'Necesidades diarias del cerebro, según el Healthy Mind Platter.', verModelo: 'Ver cómo encaja en el modelo',
   cierran: 'Bajo presión, se cierran.', crecen: 'Cuando las cuidas, crecen.',
   dias: [

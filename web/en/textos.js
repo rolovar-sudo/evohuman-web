@@ -4,7 +4,7 @@ Object.assign(TXT, {
   platter: 'One of the seven activities in the Healthy Mind Platter.',
   necesidad: 'The need it meets', verNecesidades: 'See Maslow’s five needs', pone: 'What the organization brings',
   gana: 'What the organization gains', cambia: 'What the organization can change', evidencia: 'What the evidence says',
-  anterior: 'Previous', siguiente: 'Next', verReferencias: 'See all references',
+  anterior: 'Previous', siguiente: 'Next', verReferencias: 'See all references', explicacion: 'Open the full explanation',
   pilar: 'Pillar', ejemplo: 'What it looks like in practice', elementos: 'Elements of the organization it brings together', cerebro: 'What it cares for in each person', delPlatter: 'Daily needs of the brain, according to the Healthy Mind Platter.', verModelo: 'See how it fits in the model',
   cierran: 'Under pressure, they close up.', crecen: 'Cared for, they grow.',
   dias: [
@@ -38,7 +38,7 @@ const EN = {
       cambia: ['Schedules that leave room for exercise.', 'Walking meetings and workstations that let people change posture.', 'Active breaks during the shift, not after it.'],
       gana: 'People in better physical condition, who miss fewer days and feel less job stress.',
       dice: ['Workplace physical activity programs improved fitness, attendance and job stress. Effects were small to medium and vary a lot between programs.'] },
-    { n: 'Sleep', atiende: 'Sleep is a need of the body that can’t be negotiated or made up for with willpower.',
+    { n: 'Sleep', mas: 'sleep/', atiende: 'Sleep is a need of the body that can’t be negotiated or made up for with willpower.',
       que: 'While we sleep, the brain consolidates what it learned and recovers from the day. People who sleep badly arrive with less attention, less patience and slower reflexes.',
       cambia: ['Evenings without messages or calls, starting with managers.', 'Shifts that rotate with enough time to adapt.', 'No critical decisions at the end of a long day.'],
       gana: 'Fewer accidents, fewer mistakes and better decisions.',
