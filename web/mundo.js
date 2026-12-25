@@ -38,7 +38,7 @@
     if (lista === PERSONA) { E.sentido = k; E.desde = performance.now(); } else { E.giro = E.elem = k; }
     const deP = lista === ORGANIZACION ? PILARES.findIndex(p => p.org.includes(t.f)) : -1;
     $('tema').innerHTML = `<span class="donde">${k + 1} ${TXT.de} ${n}${t.g ? ', ' + TXT.grupos[t.g].toLowerCase() : ''}</span>
-      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${lista === ORGANIZACION ? `<button type="button" class="enlace" ${deP < 0 ? `data-pieza="${MODELO.findIndex(m => m.id === 'cimiento')}"` : `data-pilar="${deP}"`}>${deP < 0 ? TXT.cimiento : `${TXT.pilar}: ${PILARES[deP].n}`}</button>` : ''}${t.hmp ? `<p>${TXT.platter}${sube('platter')}</p>` : ''}
+      <h3 id="t7">${t.n}</h3><p>${t.que}</p>${t.mas ? `<a class="accion" href="${t.mas}">${TXT.explicacion}</a>` : ''}${lista === ORGANIZACION ? `<button type="button" class="enlace" ${deP < 0 ? `data-pieza="${MODELO.findIndex(m => m.id === 'cimiento')}"` : `data-pilar="${deP}"`}>${deP < 0 ? TXT.cimiento : `${TXT.pilar}: ${PILARES[deP].n}`}</button>` : ''}${t.hmp ? `<p>${TXT.platter}${sube('platter')}</p>` : ''}
       ${t.atiende ? `<h4>${TXT.necesidad}</h4><p>${NECESIDADES[t.nec].n}. ${t.atiende}${sube('maslow')}</p><button type="button" class="enlace" data-panel="p-maslow">${TXT.verNecesidades}</button>` : ''}
       <h4>${TXT.gana}</h4><p class="gana">${t.gana}</p>
       <h4>${TXT.cambia}</h4><ul>${t.cambia.map(x => `<li>${x}</li>`).join('')}</ul>

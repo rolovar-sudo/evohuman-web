@@ -96,8 +96,11 @@ function lado(){
   const[q,t]=semana(),d=S.dias[dia]||{};
   return`<div class="lado"><h2>${t?`${q} de ${t}`:'Tu semana'}</h2><p>${t?'esta semana, de lunes a domingo.':'Aquí verás cuánto de tu plan vas cumpliendo.'}</p>
 <h3>¿Cómo ${dia===hoy()?'estás hoy':'estabas'}?</h3>${ESTADO.map(([k,n])=>`<div class="escala" role="group" aria-label="${n}"><span>${n}</span>${[1,2,3,4,5].map(v=>`<button data-siente="${k}" data-v="${v}" aria-pressed="${d[k]===v}">${v}</button>`).join('')}</div>`).join('')}
-<p class="pie">1 es muy baja y 5 muy alta. Con unos días, en Progreso verás si se mueve con tus hábitos.</p></div>`;
+<p class="pie">1 es muy baja y 5 muy alta. Con unos días, en Progreso verás si se mueve con tus hábitos.</p><button class="enlace" data-ir="sueno">${sueno.breve()}</button></div>`;
 }
+
+// Sueño: las cuentas y la vista están en sueno.js
+const sueno=Sueno({S,nodo,hoy,mas,dice,mayus,entre,fecha,esc,guarda,avisa,hecho,habitos,enMarcha,flojo:()=>flojo(),nivel,marca,TOPE});
 
 // Progreso
 function pintaProgreso(){
@@ -126,6 +129,7 @@ function pintaCoach(){
 }
 const resumen=()=>({hoy:hoy(),plan:habitos().map(h=>({protocolo:nodo[h.id].n,id:h.id,estado:h.estado==='instalado'?'ya es hábito':'en marcha',desde:h.desde,dias_en_plan:entre(h.desde,hoy())+1,meta_por_semana:h.meta||'cuando haga falta',lo_une_a:h.ancla||'nada todavía',cumplimiento_7_dias:cumple(h,7),cumplimiento_30_dias:cumple(h,30),racha:racha(h)||'ninguna'})),
   estado_ultimos_14_dias:[...Array(14)].map((_,i)=>mas(hoy(),i-13)).filter(d=>S.dias[d]&&ESTADO.some(([k])=>S.dias[d][k])).map(d=>({dia:d,energia:S.dias[d].energia,foco:S.dias[d].foco,animo:S.dias[d].animo})),
+  sueno_ultimas_14_noches:sueno.resumen(),
   cierre_de_semana:S.semanas[lunes(hoy())]||S.semanas[mas(lunes(hoy()),-7)]||null});
 async function pregunta(t){
   t=t.trim().slice(0,600);if(!t||pensando)return;
@@ -171,13 +175,15 @@ function pinta(){
   window.MIPLAN=new Set(habitos().map(h=>h.id));
   if(vista==='hoy'){const o=$('otro'),a=o&&o.open,y=$('hoy').scrollTop,f=document.activeElement&&document.activeElement.dataset;const sel=f&&(f.marca?`[data-marca="${f.marca}"]`:f.siente?`[data-siente="${f.siente}"][data-v="${f.v}"]`:f.dia?`[data-dia="${f.dia}"]`:f.meta?`[data-meta="${f.meta}"]`:'');
     pintaHoy();if(a&&$('otro'))$('otro').open=true;$('hoy').scrollTop=y;if(sel){const b=$('hoy').querySelector(sel);if(b)b.focus({preventScroll:true})}}
+  if(vista==='sueno'&&!sueno.ocupado()){const f=document.activeElement&&document.activeElement.dataset,y=$('sueno').scrollTop,sel=f&&(f.ayer?`[data-ayer="${f.ayer}"]`:f.manana?`[data-manana="${f.manana}"]`:'');
+    pon($('sueno'),sueno.html());$('sueno').scrollTop=y;if(sel){const q=$('sueno').querySelector(sel);if(q)q.focus({preventScroll:true})}}
   if(vista==='progreso'&&!escribiendo())pintaProgreso();
   if(vista==='coach')pintaCoach();
   if(vista==='mapa'&&window.Red)Red.dibuja();
   pintaPanel();
 }
 function ir(v){
-  vista=v;['hoy','mapa','coach','progreso'].forEach(k=>$(k).hidden=k!==v);
+  vista=v;['hoy','sueno','mapa','coach','progreso'].forEach(k=>$(k).hidden=k!==v);
   document.querySelectorAll('nav button').forEach(b=>b.dataset.ir===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(window.Red){Red.cierra();if(v==='mapa')Red.mide()}
   if(v==='progreso'&&document.activeElement)document.activeElement.blur();
@@ -186,6 +192,7 @@ function ir(v){
 let seguro=0;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!lista)return;const d=b.dataset;
+  if(sueno.clic(b,d,pinta))return;
   if(d.ir)ir(d.ir);else if(d.marca)marca(d.marca,dia);else if(d.ver)Red.abre(d.ver);else if(d.agrega)agrega(d.agrega);
   else if(d.dia){dia=d.dia;pinta()}else if(d.meta){objetivo=+d.meta;pinta()}
   else if(d.siente)siente(d.siente,+d.v,dia);
@@ -203,6 +210,8 @@ async function borraTodo(){
     if(Nube.borrarCuenta)await Nube.borrarCuenta();location.reload()}
   catch(e){console.error(e);avisa(e&&e.code==='auth/requires-recent-login'?'Tus datos se borraron. Para borrar también la cuenta, cierra sesión, entra de nuevo y repite.':'No se pudo borrar todo. Vuelve a intentarlo.')}
 }
+$('sueno').oninput=e=>sueno.escribe(e);
+$('sueno').onsubmit=e=>{e.preventDefault();sueno.envia()};
 $('forma').onsubmit=e=>{e.preventDefault();pregunta($('texto').value)};
 $('texto').oninput=e=>{borrador=e.target.value};
 $('texto').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();pregunta(e.target.value)}};
@@ -215,7 +224,7 @@ async function abre(){
   try{await Nube.contenido()}catch(e){console.error(e);$('cargando').textContent=(e&&e.message)||'No se pudo cargar. Recarga la página.';return}
   NODOS.forEach(n=>nodo[n.id]=n);dia=hoy();lista=true;$('cargando').hidden=true;$('app').hidden=false;
   const h=location.hash.slice(1),v=window.__estado||{};if(v.borrador){borrador=v.borrador;$('texto').value=borrador}
-  ir(nodo[h]?'mapa':v.vista||'hoy');if(nodo[h])Red.abre(h);
+  ir(nodo[h]?'mapa':h==='sueno'?h:v.vista||'hoy');if(nodo[h])Red.abre(h);
 }
 window.App={
   // Se llama cuando hay sesión. Pide el consentimiento la primera vez
