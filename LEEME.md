@@ -70,3 +70,11 @@ Viven en `/guias/`. Quien comenta la palabra clave de una publicación recibe po
 - Quien tiene el enlace puede reenviarlo. Para cerrar uno, cambia su clave en `claves.json`, borra los `.bin` viejos y vuelve a generar. Si algún día se entregan con membresía, la sesión de `/protocolos/` ya sabe comprobar quién entra.
 - `conteo.php` dice cuántas veces se abrió cada guía por día, sin datos de personas. Pide una clave; aquí está solo su huella. El conteo se guarda en `privado/evohuman-guias.json`, fuera de la carpeta pública.
 - Si cambia `guias.css`, sube su `?v=` en `index.php`.
+
+## Página por enlace `/strategy/`
+
+Página privada: sin enlace completo no se abre, no aparece en buscadores y ninguna otra página lleva a ella. Igual que las guías, `web/strategy/datos.bin` va cifrado porque este repositorio es público. **No subas aquí el texto, el enlace ni la clave.**
+
+- El texto, el plan y la clave están en la carpeta del proyecto, `evohuman-strategy/`. Para actualizar: `node herramientas/strategy.mjs <esa carpeta>` y sube `datos.bin`.
+- Quien tiene el enlace puede reenviarlo. Para cerrarlo, cambia la clave en `clave.txt` y vuelve a generar.
+- Si cambian `strategy.css` o `strategy.js`, sube su `?v=` en `index.html`.
