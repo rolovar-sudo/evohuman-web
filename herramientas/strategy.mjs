@@ -37,7 +37,7 @@ const grupos = Map.groupBy(acciones, a => trimestre(a.fecha));
 const cuenta = s => acciones.filter(a => a.estado === s).length;
 const seccion = `<section id="plan" class="plan">
 <h2>El plan, acción por acción</h2>
-<p class="entrada">${acciones.length} acciones: ${cuenta('hecho')} hechas, ${cuenta('en curso')} en curso y ${cuenta('espera')} en espera. Actualizado el ${larga(plan.actualizado)}.</p>
+<p class="entrada">${acciones.length} acciones: ${cuenta('hecho')} hechas, ${cuenta('en curso')} en curso, ${cuenta('espera')} en espera y ${cuenta('aparcado')} en pausa. Actualizado el ${larga(plan.actualizado)}.</p>
 <div class="filtro" role="group" aria-label="Ver acciones de"><button type="button" data-quien="" aria-pressed="true">Todas</button>${QUIEN.filter(q => acciones.some(a => a.quien === q)).map(q => `<button type="button" data-quien="${q}" aria-pressed="false">${q}</button>`).join('')}</div>
 ${[...grupos].map(([t, as]) => `<div class="grupo"><h3>${t}</h3><ul>${as.map(a => `<li data-quien="${a.quien}" data-fecha="${a.fecha}" data-estado="${a.estado}"><time datetime="${a.fecha}">${corta(a.fecha)}</time><div><p class="que">${e(a.que)}</p><p class="hecho">Listo cuando: ${e(a.hecho[0].toLowerCase() === a.hecho[0] || /^(Rolando|EEG)/.test(a.hecho) ? a.hecho : a.hecho[0].toLowerCase() + a.hecho.slice(1))}.</p></div><p class="de"><b>${a.quien}</b>${e(a.linea)}, ${a.id}</p><p class="estado">${a.estado}</p></li>`).join('')}</ul></div>`).join('\n')}
 <div class="cambios"><h3>Últimos cambios</h3><dl>${plan.cambios.slice(0, 8).map(c => `<dt>${larga(c.fecha)}</dt><dd>${e(c.texto)}</dd>`).join('')}</dl></div>
